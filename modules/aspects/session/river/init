@@ -12,7 +12,11 @@ riverctl border-color-urgent 0xcc4444ff
 riverctl background-color 0x00000000
 
 # --- Input ---
-riverctl keyboard-layout @nixos:riverLayoutArgs@
+# @nixos:if keyboard.variant
+riverctl keyboard-layout -variant @nixos:keyboard.variant@ @nixos:keyboard.layout@
+# @nixos:else
+riverctl keyboard-layout @nixos:keyboard.layout@
+# @nixos:endif
 riverctl input type:touchpad tap enabled
 riverctl input type:touchpad natural-scroll enabled
 

@@ -24,19 +24,6 @@
             };
       };
 
-    includes = [
-      (
-        { host, user, ... }:
-        {
-          hjem =
-            { config, ... }:
-            {
-              xdg.config.files."hypr/hyprland.lua".text = config.splice.renderFileWith {
-                hyprlandMonitor = host.hyprland.monitor;
-              } ./hyprland/config.lua;
-            };
-        }
-      )
-    ];
+    hjem.splice.xdgConfigFiles."hypr/hyprland.lua" = ./hyprland/config.lua;
   };
 }

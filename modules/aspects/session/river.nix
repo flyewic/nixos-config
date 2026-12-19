@@ -18,25 +18,12 @@
             };
       };
 
-    includes = [
-      (
-        { host, user, ... }:
-        {
-          hjem =
-            { config, pkgs, ... }:
-            {
-              xdg.config.files."river/init".source = pkgs.writeScript "river-init" (
-                config.splice.renderFileWith {
-                  riverLayoutArgs =
-                    if host.keyboard.variant != "" then
-                      "-variant ${host.keyboard.variant} ${host.keyboard.layout}"
-                    else
-                      host.keyboard.layout;
-                } ./river/init
-              );
-            };
-        }
-      )
-    ];
+    hjem =
+      { config, pkgs, ... }:
+      {
+        xdg.config.files."river/init".source = pkgs.writeScript "river-init" (
+          config.splice.renderFile ./river/init
+        );
+      };
   };
 }

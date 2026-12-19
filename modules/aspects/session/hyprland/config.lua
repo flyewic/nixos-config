@@ -3,7 +3,8 @@
 -- closest equivalent or are dropped. Shell actions go through noctalia.
 -- `@nixos:*` markers are rendered per host by nix-splice.
 
-local mainMod = "@nixos:hyprland.mod|SUPER@"
+-- @nixos:next local mainMod = "@nixos:hyprland.mod@"
+local mainMod = "SUPER"
 
 hl.config({
     general = {
@@ -16,8 +17,10 @@ hl.config({
         rounding = 12,
     },
     input = {
-        kb_layout = "@nixos:keyboard.layout@",
-        kb_variant = "@nixos:keyboard.variant?@",
+        -- @nixos:next kb_layout = "@nixos:keyboard.layout@",
+        kb_layout = "us",
+        -- @nixos:next kb_variant = "@nixos:keyboard.variant?@",
+        kb_variant = "",
         numlock_by_default = true,
         sensitivity = 1.0,
         accel_profile = "flat",
@@ -179,5 +182,5 @@ hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
 -- === System Controls ===
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.dpms())
 
--- @nixos:hyprlandMonitor?
+-- @nixos:hyprland.monitor?
 -- @nixos:hyprlandExtra?

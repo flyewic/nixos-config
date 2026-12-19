@@ -3,7 +3,8 @@
 # start via graphical-session.target.
 
 [general]
-mod_key = "@nixos:umbriel.modKey|Super@"
+# @nixos:next mod_key = "@nixos:umbriel.modKey@"
+mod_key = "Super"
 show_cheatsheet = false
 focus_on_activate = true
 
@@ -25,12 +26,17 @@ contrast = 0.9
 saturation = 1.1
 
 [input.cursor]
-hardware_cursor = @nixos:umbriel.hardwareCursor@
+# @nixos:next hardware_cursor = @nixos:umbriel.hardwareCursor@
+hardware_cursor = true
 
 [input.keyboard]
 numlock_toggle = true
-layout = "@nixos:keyboard.layout@"
-# @nixos:keyboardVariant?
+# @nixos:next layout = "@nixos:keyboard.layout@"
+layout = "us"
+# @nixos:if keyboard.variant
+# @nixos:next variant = "@nixos:keyboard.variant@"
+variant = ""
+# @nixos:endif
 
 [input.touchpad]
 tap = true

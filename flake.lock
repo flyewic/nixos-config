@@ -354,11 +354,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797716557,
-        "narHash": "sha256-zji6lfxXZNhiLJDDNr/+I4tL5KO22J4es50J2KGLH44=",
+        "lastModified": 1797718375,
+        "narHash": "sha256-H+SiBh6UuDDCo2o3SZ/HDoraYFgdnXW3HwSFvsEdJ7s=",
         "owner": "flyewic",
         "repo": "nix-splice",
-        "rev": "5e8d2cba8ddd3c72914d376902d50fbdff4d228b",
+        "rev": "2273861a0dfe84d1cb24c1928bafd4bf106c37b7",
         "type": "github"
       },
       "original": {

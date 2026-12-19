@@ -91,44 +91,61 @@ let
   };
 
   # Shared host behavior driven by typed host metadata.
+  flakeConfig = config;
+
   hostDefaults =
     { host, ... }:
     {
       includes = lib.optional (host.compositor != null) den.aspects.${host.compositor};
 
-      nixos = {
-        networking.hostName = lib.mkDefault (if host.hostName != null then host.hostName else host.name);
-        time.timeZone = lib.mkDefault (
-          if host.timeZone != null then host.timeZone else config.identity.timeZone
-        );
-        # Inject hjem-rum and nix-splice modules into every host's hjem evaluation
-        # and allow declarative files to replace stale unmanaged files.
-        hjem = {
-          clobberByDefault = true;
-          extraModules = [
-            inputs.hjem-rum.hjemModules.default
-            inputs.nix-splice.hjemModules.default
-          ];
+      nixos =
+        { config, ... }:
+        let
+          osConfig = config;
+        in
+        {
+          networking.hostName = lib.mkDefault (if host.hostName != null then host.hostName else host.name);
+          time.timeZone = lib.mkDefault (
+            if host.timeZone != null then host.timeZone else flakeConfig.identity.timeZone
+          );
+          # Inject hjem-rum and nix-splice modules into every host's hjem evaluation,
+          # expose live host + NixOS config facts in `splice.vars`, and allow
+          # declarative files to replace stale unmanaged files.
+          hjem = {
+            clobberByDefault = true;
+            extraModules = [
+              inputs.hjem-rum.hjemModules.default
+              inputs.nix-splice.hjemModules.default
+              {
+                splice = {
+                  prefix = lib.mkDefault "nixos";
+                  vars = {
+                    hostName = lib.mkDefault osConfig.networking.hostName;
+                    timeZone = lib.mkDefault osConfig.time.timeZone;
+                    compositor = lib.mkDefault host.compositor;
+                    isVm = lib.mkDefault osConfig.services.qemuGuest.enable;
+                    isLaptop = lib.mkDefault osConfig.services.power-profiles-daemon.enable;
+                    hasNvidia = lib.mkDefault (lib.elem "nvidia" osConfig.services.xserver.videoDrivers);
+                    isPrimeOffload = lib.mkDefault (osConfig.hardware.nvidia.prime.offload.enable or false);
+                    keyboard = lib.mkDefault host.keyboard;
+                    umbriel = lib.mkDefault host.umbriel;
+                    niri = lib.mkDefault host.niri;
+                    hyprland = lib.mkDefault host.hyprland;
+                  };
+                };
+              }
+            ];
+          };
         };
-      };
     };
 
-  # Forward the host's selected compositor aspect and shared nix-splice vars
-  # into the user (hjem) scope.
+  # Forward the host's selected compositor aspect into the user (hjem) scope.
+  # Required because den.batteries.host-aspects only walks den.aspects.<host>,
+  # not den.schema.host.includes (hostDefaults).
   userCompositor =
     { host, user, ... }:
     {
       includes = lib.optional (host.compositor != null) den.aspects.${host.compositor};
-
-      hjem.splice = {
-        prefix = lib.mkDefault "nixos";
-        vars = {
-          keyboard = host.keyboard;
-          umbriel = host.umbriel;
-          niri = host.niri;
-          hyprland = host.hyprland;
-        };
-      };
     };
 in
 {

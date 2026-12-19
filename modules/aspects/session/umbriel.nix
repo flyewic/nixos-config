@@ -18,20 +18,6 @@
             };
       };
 
-    includes = [
-      (
-        { host, user, ... }:
-        {
-          hjem =
-            { config, ... }:
-            {
-              xdg.config.files."umbriel/config.toml".text = config.splice.renderFileWith {
-                keyboardVariant =
-                  if host.keyboard.variant != "" then ''variant = "${host.keyboard.variant}"'' else null;
-              } ./umbriel/config.toml;
-            };
-        }
-      )
-    ];
+    hjem.splice.xdgConfigFiles."umbriel/config.toml" = ./umbriel/config.toml;
   };
 }

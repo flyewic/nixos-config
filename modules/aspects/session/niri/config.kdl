@@ -14,11 +14,16 @@ gestures {
 // @nixos:niriMonitors?
 
 input {
-    // @nixos:niriModKey?
+    // @nixos:if niri.modKey
+    mod-key "@nixos:niri.modKey@"
+    // @nixos:endif
     keyboard {
         xkb {
-            layout "@nixos:keyboard.layout@"
-            variant "@nixos:keyboard.variant?@"
+            // @nixos:next layout "@nixos:keyboard.layout@"
+            layout "us"
+            // @nixos:if keyboard.variant
+            variant "@nixos:keyboard.variant@"
+            // @nixos:endif
         }
         numlock
     }
@@ -174,7 +179,9 @@ window-rule {
 }
 
 debug {
-    // @nixos:niriCursorPlane?
+    // @nixos:if niri.disableCursorPlane
+    disable-cursor-plane
+    // @nixos:endif
     honor-xdg-activation-with-invalid-serial
 }
 

@@ -18,20 +18,6 @@
             };
       };
 
-    includes = [
-      (
-        { host, user, ... }:
-        {
-          hjem =
-            { config, ... }:
-            {
-              xdg.config.files."niri/config.kdl".text = config.splice.renderFileWith {
-                niriModKey = if host.niri.modKey != null then ''mod-key "${host.niri.modKey}"'' else null;
-                niriCursorPlane = if host.niri.disableCursorPlane then "disable-cursor-plane" else null;
-              } ./niri/config.kdl;
-            };
-        }
-      )
-    ];
+    hjem.splice.xdgConfigFiles."niri/config.kdl" = ./niri/config.kdl;
   };
 }
