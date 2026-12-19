@@ -1,45 +1,39 @@
-# nixos
+# nixos-config
 
-NixOS configuration in the dendritic pattern. flake-parts is the top-level module system. import-tree loads every file under `modules/` as a flake-parts module. A file owns one feature and can contribute to both the `nixos` and `homeManager` classes.
+Dendritic NixOS configuration built on `denful/den`, `denful/import-tree`, `denful/flake-file`, `hjem` + `hjem-rum`, and `nix-wrapper-modules`.
 
-Hosts import presets. Presets import aspects. A file existing does not enable a feature. home-manager is a NixOS module, so user config is part of the system generation.
+## Architecture
 
-Current presets are `common`, `dev`, `graphical`, `apps`, `workstation`, `laptop`, `vm`, `server`, and `builder`. `workstation` includes NVIDIA, Steam, Gamemode, Faugus, Lutris, Heroic, ProtonPlus, Goverlay, and MangoHud. `laptop` does not. The `laptop-nvidia` host imports `laptop` and `nvidia-prime`. `vm` is `common`, `dev`, and `graphical` for a local QEMU box. `workstation`, `laptop`, and `vm` use oo7 for the secret portal. Hyprland, niri, and river are separate aspects. The host imports one.
-
-Host modules are namespaced `<name>-host` (`desktop-host`, `laptop-host`, `laptop-nvidia-host`, `vm-host`) so a host never collides with a preset of the same name. One `machines` map in `modules/hosts.nix` feeds both `nixosConfigurations` and `colmenaHive`. Real hosts and the VM log in through greetd with the tuigreet greeter.
-
-Disks are disko, LUKS2, stateful btrfs, declared per host. The ESP stays clear. Secrets are sops-nix with age. Remote deploy is colmena. Local switch after install is `nh os switch`.
-
-Design notes are in `docs/nixos-dendritic-implementation.md`. Install order is in `docs/nixos-deploy.md`. `AGENTS.md` is the edit contract.
+- **Aspects & presets (`den`)**: Every file under `modules/aspects/` defines one `den.aspects.<name>` contributing to `nixos` and/or `hjem`. Aspects are included once on a preset or host, and `den.batteries.host-aspects` automatically projects `hjem` config to users.
+- **Per-aspect inputs (`flake-file`)**: Feature inputs (`disko`, `nix-flatpak`, `zol`) are declared inside the aspect that uses them. `flake.nix` is generated with `just write-flake`.
+- **No Home Manager (`hjem` + `hjem-rum`)**: User dotfiles and desktop configs are managed with `hjem` and `hjem-rum` directly as a NixOS module.
+- **Portable wrappers (`nix-wrapper-modules`)**: `fish`, `neovim`, and `zellij` are wrapped as standalone packages (`nix run .#fish`, `nix run .#neovim`, `nix run .#zellij`) that work on any Linux machine with Nix.
+- **Auto-discovered packages**: Drop custom packages in `packages/<name>/package.nix` and they are exposed under `packages` and `overlays.default`.
+- **Forkable layout**: `modules/aspects/` and `modules/presets/` are generic. To fork, edit `modules/identity.nix` and `modules/hosts/`.
+- **Provisioning & deploy**: Fresh installs use `nixos-anywhere` (`just install <host> <ip>`). Day-to-day local and remote switches use `nh`.
 
 ## Test VM
 
-The `vm` host boots the shared aspects in QEMU/KVM without touching a real machine or reading any disk by-id. It is `common`, `dev`, and `graphical` plus the Hyprland aspect, and it is not a colmena target.
+Boot the `vm` host locally in QEMU/KVM (works from any Linux host with Nix + `/dev/kvm`):
 
 ```bash
-# Build the run script (no NixOS host required, just Nix + KVM).
-nix build .#nixosConfigurations.vm.config.system.build.vm
-
-# Boot it. tuigreet asks for the flye password, then pick Hyprland.
-./result/bin/run-nixos-vm-vm
-# or: just run-vm
+just run-vm
+# or: nix build .#nixosConfigurations.vm.config.system.build.vm && ./result/bin/run-nixos-vm-vm
 ```
 
-- Login: tuigreet as `flye`. That account's password is the sops hash. Root's password is `nixos`. Wheel sudo does not ask.
-- Disk: `./nixos-vm.qcow2` persists between runs and is gitignored. Delete it to start clean.
-- Throwaway disk: `NIX_DISK_IMAGE=/tmp/other.qcow2 ./result/bin/run-nixos-vm-vm`.
-- Modifier: the shared Hyprland binds use the new Lua config (the 26.05 default) with a Lua `mod` local; the VM forces it to `ALT` so the host's Super bindings are not intercepted. The real hosts keep `SUPER`. Terminal is `Alt+Return` (kitty).
+- Login: autologins into `flye` (`nixos`); logging out drops to `noctalia-greeter` (`root` password is also `nixos`). Wheel sudo is passwordless in the VM.
+- Default compositor in the VM is `umbriel` (swap `compositor` in `modules/hosts/vm/default.nix` to test `niri`, `hyprland`, or `river`).
 
-## Development
+## Common Commands
 
 ```bash
-nix develop          # sops, age, ssh-to-age, colmena, nh, just, treefmt
-just --list          # the recipes below mirror the AGENTS.md commands
-nix flake check      # evaluates every host, then builds the checks
-nix flake check --no-build   # evaluate only, build nothing
-nix fmt
+nix develop                       # admin tools: nixos-anywhere, nh, just, treefmt
+just write-flake                  # regenerate flake.nix after changing flake-file.inputs
+just fmt                          # format Nix and justfile
+just check                        # nix flake check (all hosts, wrappers, treefmt, flake-file)
+just install <host> <ip>          # fresh install via nixos-anywhere
+just switch <host>                # local nh os switch
+just deploy <host> <target>       # remote nh os switch --target-host
 ```
 
-The `justfile` wraps the commands in `AGENTS.md` (`fmt`, `check`, `eval`, `switch`, `rebuild`, `deploy`, `deploy-dry`, `sops`, `rekey`) plus the VM (`build-vm`, `run-vm`). Run `just` with no recipe to list them.
-
-`nix flake check` evaluates each `nixosConfigurations.*` toplevel (so a broken host fails the check) and builds the `checks.*` outputs, including `nixos-eval-*` and the treefmt check. It does not build the host systems.
+See `docs/nixos-deploy.md` for the install walkthrough, and `AGENTS.md` for the repo contract.
