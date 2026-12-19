@@ -2,7 +2,7 @@
 # Ported from the curated niri config so the compositors feel the same.
 # River's layout differs (views in a stack), so niri's column actions map to
 # the closest equivalent or are dropped. Shell actions go through noctalia.
-# `@KB_LAYOUT@`/`@KB_VARIANT@` are filled from the `keyboard` option.
+# `@nixos:*` markers are rendered per host by nix-splice.
 
 # --- Appearance ---
 riverctl border-width 1
@@ -12,8 +12,11 @@ riverctl border-color-urgent 0xcc4444ff
 riverctl background-color 0x00000000
 
 # --- Input ---
-riverctl keyboard-layout @KB_LAYOUT@
-riverctl keyboard-variant @KB_VARIANT@
+# @nixos:if keyboard.variant
+riverctl keyboard-layout -variant @nixos:keyboard.variant@ @nixos:keyboard.layout@
+# @nixos:else
+riverctl keyboard-layout @nixos:keyboard.layout@
+# @nixos:endif
 riverctl input type:touchpad tap enabled
 riverctl input type:touchpad natural-scroll enabled
 

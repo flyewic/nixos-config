@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.nixos.devtools = { pkgs, ... }: {
+  den.aspects.devtools.nixos = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
       go
       rustup

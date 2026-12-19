@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.nixos.vim = { pkgs, ... }: {
+  den.aspects.vim.nixos = { pkgs, ... }: {
     environment.systemPackages = [ pkgs.vim ];
   };
 }

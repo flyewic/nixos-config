@@ -1,7 +1,7 @@
 { ... }:
 {
-  flake.modules.homeManager.fuzzel = {
-    programs.fuzzel = {
+  den.aspects.fuzzel.hjem = {
+    rum.programs.fuzzel = {
       enable = true;
       settings = {
         border = {

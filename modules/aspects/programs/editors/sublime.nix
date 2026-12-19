@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.nixos.sublime = { pkgs, ... }: {
+  den.aspects.sublime.nixos = { pkgs, ... }: {
     nixpkgs.config.allowUnfree = true;
     environment.systemPackages = [
       pkgs.sublime4

@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.nixos.zed = { pkgs, ... }: {
+  den.aspects.zed.nixos = { pkgs, ... }: {
     environment.systemPackages = [ pkgs."zed-editor" ];
   };
 }

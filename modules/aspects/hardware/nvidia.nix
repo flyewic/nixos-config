@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.nixos.nvidia = { config, ... }: {
+  den.aspects.nvidia.nixos = { config, ... }: {
     nixpkgs.config.allowUnfree = true;
     hardware.graphics.enable = true;
     services.xserver.videoDrivers = [ "nvidia" ];

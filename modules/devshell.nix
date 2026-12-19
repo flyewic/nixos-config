@@ -1,18 +1,21 @@
+{ inputs, ... }:
 {
   perSystem =
-    { config, pkgs, ... }:
     {
-      # Admin-machine tooling. NixOS hosts already carry these in the system
-      # closure; this shell is for a non-NixOS checkout (and the VM workflow).
+      config,
+      pkgs,
+      system,
+      ...
+    }:
+    {
+      # Admin-machine tooling for non-NixOS checkouts (e.g., CachyOS) and
+      # initial provisioning with nixos-anywhere.
       devShells.default = pkgs.mkShell {
         packages = [
           config.treefmt.build.wrapper
-          pkgs.age
-          pkgs.colmena
+          inputs.nixos-anywhere.packages.${system}.default
           pkgs.just
           pkgs.nh
-          pkgs.sops
-          pkgs.ssh-to-age
         ];
       };
     };

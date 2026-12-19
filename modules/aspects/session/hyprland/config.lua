@@ -1,8 +1,9 @@
 -- Ported from the curated niri config so the compositors feel the same.
 -- Hyprland's layout is dwindle/master, so niri's column actions map to the
 -- closest equivalent or are dropped. Shell actions go through noctalia.
--- `@KB_LAYOUT@`/`@KB_VARIANT@` are filled from the `keyboard` option.
+-- `@nixos:*` markers are rendered per host by nix-splice.
 
+-- @nixos:next local mainMod = "@nixos:hyprland.mod@"
 local mainMod = "SUPER"
 
 hl.config({
@@ -16,8 +17,10 @@ hl.config({
         rounding = 12,
     },
     input = {
-        kb_layout = "@KB_LAYOUT@",
-        kb_variant = "@KB_VARIANT@",
+        -- @nixos:next kb_layout = "@nixos:keyboard.layout@",
+        kb_layout = "us",
+        -- @nixos:next kb_variant = "@nixos:keyboard.variant?@",
+        kb_variant = "",
         numlock_by_default = true,
         sensitivity = 1.0,
         accel_profile = "flat",
@@ -97,7 +100,7 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("noctalia msg brightness-down 5
 
 -- === Window Management ===
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
-hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = 1 }))
+hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "maximized" }))
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen())
 hl.bind(mainMod .. " + SHIFT + T", hl.dsp.window.float({ action = "toggle" }))
 
@@ -178,3 +181,6 @@ hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
 
 -- === System Controls ===
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.dpms())
+
+-- @nixos:hyprland.monitor?
+-- @nixos:hyprlandExtra?

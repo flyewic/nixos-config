@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.modules.nixos.nix = {
+  den.aspects.nix.nixos = {
     nixpkgs.hostPlatform = "x86_64-linux";
     nix.settings = {
       experimental-features = [
@@ -13,6 +13,9 @@
       nix-path = [ "nixpkgs=${inputs.nixpkgs.outPath}" ];
     };
     nix.channel.enable = false;
+    # Skip NixOS manual and man-db cache generation to speed up builds and activation.
+    documentation.nixos.enable = false;
+    documentation.man.cache.enable = false;
     # nh clean is the collector. These settings are the fallback if nh is dropped.
     nix.gc = {
       automatic = false;

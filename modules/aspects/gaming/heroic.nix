@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.nixos.heroic = { pkgs, ... }: {
+  den.aspects.heroic.nixos = { pkgs, ... }: {
     environment.systemPackages = [ pkgs.heroic ];
   };
 }

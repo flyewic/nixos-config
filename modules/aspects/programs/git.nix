@@ -1,15 +1,14 @@
-{ ... }:
+{ config, ... }:
+let
+  gitId = config.identity.git;
+in
 {
-  flake.modules.nixos.git = { pkgs, ... }: {
-    environment.systemPackages = [ pkgs.git ];
-  };
-
-  flake.modules.homeManager.git = {
-    programs.git = {
+  den.aspects.git.hjem = {
+    rum.programs.git = {
       enable = true;
       settings.user = {
-        name = "flyewic";
-        email = "22092995+flyewic@users.noreply.github.com";
+        name = gitId.name;
+        email = gitId.email;
       };
     };
   };

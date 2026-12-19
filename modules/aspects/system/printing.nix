@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.nixos.printing = { pkgs, ... }: {
+  den.aspects.printing.nixos = { pkgs, ... }: {
     services.printing = {
       enable = true;
       drivers = with pkgs; [

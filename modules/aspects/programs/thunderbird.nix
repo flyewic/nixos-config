@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.nixos.thunderbird = { pkgs, ... }: {
+  den.aspects.thunderbird.nixos = { pkgs, ... }: {
     environment.systemPackages = [ pkgs.thunderbird ];
   };
 }

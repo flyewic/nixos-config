@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.nixos.goofcord = {
+  den.aspects.goofcord.nixos = {
     services.flatpak.packages = [ "io.github.milkshiift.GoofCord" ];
   };
 }

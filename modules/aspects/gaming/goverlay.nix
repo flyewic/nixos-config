@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.nixos.goverlay = { pkgs, ... }: {
+  den.aspects.goverlay.nixos = { pkgs, ... }: {
     environment.systemPackages = [ pkgs.goverlay ];
   };
 }

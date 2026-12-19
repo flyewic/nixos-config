@@ -1,11 +1,12 @@
-{ inputs, ... }:
+{ den, self, ... }:
 {
-  flake.modules.nixos.dev = { pkgs, ... }: {
-    imports = with inputs.self.modules.nixos; [
+  den.aspects.preset-dev = {
+    includes = with den.aspects; [
       fish
       zsh
       nushell
       git
+      starship
       neovim
       zed
       zol
@@ -16,26 +17,18 @@
       kate
       micro
       vim
-    ];
-    # The login shell is chosen here, not in the users aspect.
-    users.defaultUserShell = pkgs.fish;
-    # TODO: build tools
-  };
-
-  flake.modules.homeManager.dev = {
-    imports = with inputs.self.modules.homeManager; [
-      fish
-      zsh
-      nushell
-      git
-      starship
       ghostty
       kitty
       alacritty
       zellij
       herdr
-      oh-my-pi
-      devenv
     ];
+
+    nixos =
+      { pkgs, ... }:
+      {
+        # The login shell is our wrapped portable fish.
+        users.defaultUserShell = self.packages.${pkgs.stdenv.hostPlatform.system}.fish;
+      };
   };
 }

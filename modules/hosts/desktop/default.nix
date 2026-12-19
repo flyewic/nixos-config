@@ -1,34 +1,24 @@
-{ inputs, config, ... }:
+{ config, den, ... }:
 let
-  user = config.username;
-  # Swap this one line to change compositors: hyprland | niri | river.
-  # Both classes read it, so the NixOS and home-manager imports stay in sync.
-  compositor = "hyprland";
+  user = config.identity.username;
 in
 {
-  flake.modules.nixos."desktop-host" = {
-    imports = [
-      ./_disk.nix
-      ./_hardware.nix
-      inputs.self.modules.nixos.workstation
-      inputs.self.modules.nixos.${compositor}
+  den.hosts.x86_64-linux.desktop = {
+    hostName = "bropor";
+    timeZone = "Europe/Stockholm";
+    compositor = "umbriel";
+    users.${user} = { };
+  };
+
+  den.aspects.desktop = {
+    includes = with den.aspects; [
+      disko
+      preset-workstation
     ];
 
-    networking.hostName = "bropor";
-    time.timeZone = "Europe/Stockholm";
-
-    deployment = {
-      targetHost = "TODO_DESKTOP_HOST"; # tailscale name or IP
-      targetUser = "root";
-      tags = [
-        "workstation"
-        "desktop"
-      ];
-    };
-
-    home-manager.users.${user}.imports = [
-      inputs.self.modules.homeManager.workstation
-      inputs.self.modules.homeManager.${compositor}
+    nixos.imports = [
+      ./_disk.nix
+      ./_hardware.nix
     ];
   };
 }

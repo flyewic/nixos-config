@@ -1,6 +1,8 @@
 { ... }:
 {
-  flake.modules.nixos.bitwarden = { pkgs, ... }: {
-    environment.systemPackages = [ pkgs.bitwarden-desktop ];
-  };
+  den.aspects.bitwarden.nixos =
+    { pkgs, ... }:
+    {
+      environment.systemPackages = [ pkgs.bitwarden-desktop ];
+    };
 }

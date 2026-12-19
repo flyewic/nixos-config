@@ -1,32 +1,31 @@
-{ ... }:
+{ config, lib, ... }:
+let
+  user = config.identity.username;
+in
 {
-  # A text login manager. tuigreet lists the installed Wayland sessions, so this
-  # aspect stays compositor-agnostic: the host picks hyprland, niri, or river and
-  # the greeter offers whatever is present.
-  flake.modules.nixos.greetd =
+  # Graphical greetd greeter from Noctalia. Automatically picks up installed
+  # Wayland sessions (niri, hyprland, river) and respects per-host keyboard
+  # layout and default compositor.
+  den.aspects.greetd =
+    { host, ... }:
     {
-      config,
-      lib,
-      pkgs,
-      ...
-    }:
-    {
-      # tuigreet reads the kernel keymap, so the console setup has to finish first.
-      systemd.services.greetd = {
-        after = [ "systemd-vconsole-setup.service" ];
-        wants = [ "systemd-vconsole-setup.service" ];
-      };
-
-      services.greetd = {
-        enable = true;
-        useTextGreeter = true;
-        settings.default_session.command = lib.concatStringsSep " " [
-          (lib.getExe pkgs.tuigreet)
-          "--time"
-          "--remember"
-          "--sessions"
-          "${config.services.displayManager.sessionData.desktops}/share/wayland-sessions"
-        ];
+      nixos = {
+        services.displayManager.noctalia-greeter = {
+          enable = true;
+          passwordlessSyncUsers = [ user ];
+          settings = {
+            user.default = user;
+            session = lib.optionalAttrs (host.compositor != null) {
+              default = host.compositor;
+            };
+            keyboard = {
+              layout = host.keyboard.layout;
+            }
+            // lib.optionalAttrs (host.keyboard.variant != "") {
+              variant = host.keyboard.variant;
+            };
+          };
+        };
       };
     };
 }
