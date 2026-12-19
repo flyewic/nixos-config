@@ -18,9 +18,7 @@
           enable = ready;
           enableOffloadCmd = ready;
         };
-        # Keep fine-grained D3cold PM off: it races with early boot/backlight probes
-        # on hybrid nvidia-open laptops and can hang boot.
-        hardware.nvidia.powerManagement.finegrained = false;
+        hardware.nvidia.powerManagement.finegrained = ready;
         # On PRIME offload laptops the internal panel is driven by the iGPU
         # (intel_backlight / amdgpu_bl), not nvidia_0.
         systemd.services."systemd-backlight@backlight:nvidia_0".enable = lib.mkIf ready false;
