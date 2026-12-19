@@ -11,6 +11,7 @@
       zed
       zol
       opencode
+      antigravity-cli
       devtools
       devenv
       sublime
