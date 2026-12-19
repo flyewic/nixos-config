@@ -1,21 +1,24 @@
-{ inputs, ... }:
+{ den, ... }:
 {
-  # Hybrid laptop: import the NVIDIA driver, then PRIME offload.
+  # Hybrid laptop: include the NVIDIA driver, then PRIME offload.
   # The integrated GPU drives the session. `nvidia-offload` runs one program
   # on the NVIDIA GPU. Offload stays disabled until the host sets nvidiaBusId
-  # and exactly one of intelBusId or amdgpuBusId. NixOS rejects PRIME without them.
-  flake.modules.nixos."nvidia-prime" =
-    { config, lib, ... }:
-    let
-      prime = config.hardware.nvidia.prime;
-      ready = prime.nvidiaBusId != "" && (prime.intelBusId != "" || prime.amdgpuBusId != "");
-    in
-    {
-      imports = [ inputs.self.modules.nixos.nvidia ];
+  # and exactly one of intelBusId or amdgpuBusId.
+  den.aspects."nvidia-prime" = {
+    includes = [ den.aspects.nvidia ];
 
-      hardware.nvidia.prime.offload = {
-        enable = ready;
-        enableOffloadCmd = ready;
+    nixos =
+      { config, ... }:
+      let
+        prime = config.hardware.nvidia.prime;
+        ready = prime.nvidiaBusId != "" && (prime.intelBusId != "" || prime.amdgpuBusId != "");
+      in
+      {
+        hardware.nvidia.prime.offload = {
+          enable = ready;
+          enableOffloadCmd = ready;
+        };
+        hardware.nvidia.powerManagement.finegrained = ready;
       };
-    };
+  };
 }
