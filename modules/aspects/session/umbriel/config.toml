@@ -66,7 +66,7 @@ enabled = false
 "Mod+Shift+Slash" = { action = "cheatsheet-toggle", repeat = false }
 
 # === Application Launchers ===
-"Mod+Return" = { action = "spawn kitty", repeat = false }
+"Mod+Return" = { action = "spawn foot", repeat = false }
 "Mod+E" = { action = "spawn luciole", repeat = false }
 "Mod+B" = { action = "spawn flatpak run app.zen_browser.zen", repeat = false }
 "Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }

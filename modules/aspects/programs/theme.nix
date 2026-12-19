@@ -158,6 +158,30 @@ in
           source = json.generate "dark-discord.json" noctaliaPaletteFile;
         };
 
+        rum.programs.foot.settings.colors = {
+          background = c.base00;
+          foreground = c.base05;
+          cursor = "${c.base00} ${c.base05}";
+          selection-foreground = c.base06;
+          selection-background = c.base02;
+          regular0 = c.base01;
+          regular1 = c.base08;
+          regular2 = c.base0B;
+          regular3 = c.base0A;
+          regular4 = c.base0D;
+          regular5 = c.base0F;
+          regular6 = c.base0C;
+          regular7 = c.base06;
+          bright0 = c.base03;
+          bright1 = c.base08;
+          bright2 = c.base0B;
+          bright3 = c.base0A;
+          bright4 = c.base0D;
+          bright5 = c.base0E;
+          bright6 = c.base0C;
+          bright7 = c.base07;
+        };
+
         rum.programs.kitty.settings = {
           background = "#${c.base00}";
           foreground = "#${c.base05}";

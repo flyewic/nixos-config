@@ -21,7 +21,7 @@ riverctl input type:touchpad tap enabled
 riverctl input type:touchpad natural-scroll enabled
 
 # --- Application Launchers ---
-riverctl map normal Super Return spawn kitty
+riverctl map normal Super Return spawn foot
 riverctl map normal Super B spawn "flatpak run app.zen_browser.zen"
 riverctl map normal Super Space spawn "noctalia msg panel-toggle launcher"
 riverctl map normal Super V spawn "noctalia msg panel-toggle clipboard"

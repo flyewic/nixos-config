@@ -17,9 +17,7 @@
       kate
       micro
       vim
-      ghostty
-      kitty
-      alacritty
+      foot
       zellij
       herdr
     ];
