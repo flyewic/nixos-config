@@ -22,10 +22,10 @@ in
     ];
 
     hjem.splice.vars.umbrielMonitors = ''
-      [output.eDP-1]
+      [output.eDP-2]
       mode = "3072x1920@165.002"
       position = [0, 0]
-      scale = 1.8
+      scale = 1.5
       vrr = "always"
     '';
 
