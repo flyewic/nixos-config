@@ -25,7 +25,7 @@ in
       [output.eDP-1]
       mode = "3072x1920@165.002"
       position = [0, 0]
-      scale = 1.6
+      scale = 2.0
       vrr = "always"
     '';
 

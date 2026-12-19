@@ -158,7 +158,7 @@ in
           source = json.generate "dark-discord.json" noctaliaPaletteFile;
         };
 
-        rum.programs.foot.settings.colors = {
+        rum.programs.foot.settings.colors-dark = {
           background = c.base00;
           foreground = c.base05;
           cursor = "${c.base00} ${c.base05}";
