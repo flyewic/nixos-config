@@ -1,0 +1,10 @@
+{
+  "place": "none",
+  "title": "File Preview",
+  "link_handlers": [
+    {
+      "kind": "file",
+      "pattern": "(?i)\\.(md|markdown|mdx|txt|json|jsonc|toml|yaml|yml|rs|ts|tsx|js|jsx|mjs|cjs|py|go|zig|c|h|cpp|hpp|css|scss|html|sh|fish|zsh|bash|sql|nix|lua|rb|java|kt|swift|env|conf|ini|lock|log)$"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "zoom": 1.2,
+  "sounds": {
+    "enabled": false
+  },
+  "font_ligatures": false,
+  "ui_font": "JetBrains Mono",
+  "telemetry": false,
+  "minimum_contrast": 1.0,
+  "theme": "discord-dark"
+}
