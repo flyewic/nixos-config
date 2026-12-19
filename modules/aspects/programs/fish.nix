@@ -33,6 +33,7 @@ in
       runtimePkgs = with pkgs; [
         bat
         fzf
+        nix-your-shell
         pkgs."flow-control"
         starship
         zoxide
@@ -49,6 +50,7 @@ in
           set fish_greeting
           zoxide init fish | source
           starship init fish | source
+          nix-your-shell fish | source
           if command -q direnv
             direnv hook fish | source
           end
