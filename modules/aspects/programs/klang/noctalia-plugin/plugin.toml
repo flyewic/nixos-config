@@ -1,0 +1,20 @@
+id = "klang/klang"
+name = "Klang"
+version = "0.1.0"
+plugin_api = 63
+author = "klang"
+license = "MIT"
+dependencies = ["klang"]
+tags = ["audio", "pipewire", "klang"]
+icon = "volume-2"
+description = "Control klangd profiles, virtual sinks/sources, and launch klang-gui."
+
+[[widget]]
+id = "bar"
+entry = "widget.luau"
+
+[[panel]]
+id = "panel"
+entry = "panel.luau"
+width = 380
+height = 460
