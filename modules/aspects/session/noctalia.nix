@@ -1,7 +1,18 @@
-{ ... }:
+{ config, lib, ... }:
+let
+  user = config.identity.username;
+in
 {
   den.aspects.noctalia.nixos =
-    { pkgs, ... }:
+    { config, pkgs, ... }:
+    let
+      xdgFiles = config.hjem.users.${user}.xdg.config.files;
+      watchFiles = [
+        "noctalia/config.toml"
+        "noctalia/klang.toml"
+        "noctalia/palettes/dark-discord.json"
+      ];
+    in
     {
       services.upower.enable = true;
       xdg.sounds.enable = true;
@@ -14,6 +25,8 @@
         wantedBy = [ "graphical-session.target" ];
         # Expose system binaries so Noctalia plugins and launcher actions find them.
         path = [ "/run/current-system/sw" ];
+        # Restart Noctalia automatically when its declarative config or palette changes.
+        restartTriggers = lib.concatMap (f: lib.optional (xdgFiles ? ${f}) xdgFiles.${f}.source) watchFiles;
         serviceConfig = {
           ExecStart = "${pkgs.noctalia}/bin/noctalia";
           Restart = "on-failure";
