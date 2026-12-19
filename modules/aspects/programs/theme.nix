@@ -118,6 +118,7 @@ in
         services.displayManager.noctalia-greeter.settings.appearance = {
           scheme = "Synced";
           theme_mode = "dark";
+          hide_logo = true;
           font_family = "JetBrainsMono Nerd Font";
           palette = noctaliaPalette;
         };
@@ -135,6 +136,12 @@ in
         xdg.config.files = {
           "noctalia/config.toml".source = toml.generate "noctalia-config.toml" {
             shell.setup_wizard_enabled = false;
+            wallpaper = {
+              enabled = true;
+              fill_mode = "crop";
+              fill_color = "#${c.base00}";
+              directory = "~/Pictures/Wallpapers";
+            };
             theme = {
               mode = "dark";
               shell_mode = "follow";
