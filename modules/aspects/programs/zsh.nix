@@ -1,10 +1,12 @@
 { ... }:
 {
-  flake.modules.nixos.zsh = {
-    programs.zsh.enable = true;
-  };
+  den.aspects.zsh = {
+    nixos = {
+      programs.zsh.enable = true;
+    };
 
-  flake.modules.homeManager.zsh = {
-    programs.zsh.enable = true;
+    hjem = {
+      rum.programs.zsh.enable = true;
+    };
   };
 }

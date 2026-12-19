@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.nixos.protonplus = { pkgs, ... }: {
+  den.aspects.protonplus.nixos = { pkgs, ... }: {
     environment.systemPackages = [ pkgs.protonplus ];
   };
 }

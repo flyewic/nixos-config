@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.nixos.faugus = { pkgs, ... }: {
+  den.aspects.faugus.nixos = { pkgs, ... }: {
     environment.systemPackages = [ pkgs."faugus-launcher" ];
   };
 }

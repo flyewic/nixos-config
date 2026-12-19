@@ -2,6 +2,10 @@
 default:
     @just --list
 
+# Regenerate flake.nix from flake-file.inputs across modules/
+write-flake:
+    nix run .#write-flake
+
 # Format the tree with treefmt
 fmt:
     nix fmt
@@ -22,26 +26,32 @@ build-vm:
 run-vm: build-vm
     ./result/bin/run-nixos-vm-vm
 
-# nh os switch on the machine you are sitting at
+# Print internal disk by-id paths. Run on the installer; ignore the USB.
+by-id:
+    ls -l /dev/disk/by-id/ | grep -v -- '-part'
+
+# Print NixOS PRIME bus IDs (decimal) for the GPUs. Run on the hybrid target.
+prime-ids:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    lspci -D | while read -r addr rest; do
+      case "$rest" in
+        *VGA*|*3D*|*Display*) ;;
+        *) continue ;;
+      esac
+      IFS=':.' read -r domain bus device function <<<"$addr"
+      printf 'PCI:%d@%d:%d:%d  %s\n' \
+        "$((16#$bus))" "$((16#$domain))" "$((16#$device))" "$((16#$function))" "$rest"
+    done
+
+# Local switch on the machine you are sitting at
 switch host="desktop":
-    nh os switch -H {{ host }}
+    nh os switch . -H {{ host }}
 
-# Installer and rescue only: nixos-rebuild on the target
-rebuild host="desktop":
-    sudo nixos-rebuild switch --flake .#{{ host }}
+# Remote switch over SSH via nh (no colmena required)
+deploy host target:
+    nh os switch . -H {{ host }} --target-host {{ target }}
 
-# Colmena dry run for a host or preset tag
-deploy-dry target="desktop":
-    colmena apply --on @{{ target }} --dry-run
-
-# Colmena apply for a host or preset tag
-deploy target="desktop":
-    colmena apply --on @{{ target }}
-
-# Edit the encrypted secrets file
-sops:
-    SOPS_AGE_KEY_FILE="$HOME/age/admin.txt" sops secrets/secrets.yaml
-
-# Rekey secrets to the current .sops.yaml recipients
-rekey:
-    SOPS_AGE_KEY_FILE="$HOME/age/admin.txt" sops updatekeys secrets/secrets.yaml
+# Fresh install over SSH via nixos-anywhere
+install host target:
+    nix develop -c nixos-anywhere --flake ".#{{ host }}" "root@{{ target }}"

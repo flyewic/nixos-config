@@ -1,7 +1,17 @@
 { self, ... }:
 {
   perSystem =
-    { pkgs, ... }:
+    {
+      lib,
+      pkgs,
+      system,
+      ...
+    }:
+    let
+      hostsForSystem = lib.filterAttrs (
+        _: cfg: cfg.pkgs.stdenv.hostPlatform.system == system
+      ) self.nixosConfigurations;
+    in
     {
       # Force the full module system (including assertions) to evaluate without
       # building a host. `system.build.vm` is used as the target because the
@@ -13,6 +23,6 @@
         pkgs.runCommandLocal "nixos-eval-${name}" { } ''
           echo ${builtins.unsafeDiscardStringContext cfg.config.system.build.vm.drvPath} > $out
         ''
-      ) self.nixosConfigurations;
+      ) hostsForSystem;
     };
 }

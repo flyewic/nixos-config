@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.nixos.telegram-desktop = { pkgs, ... }: {
+  den.aspects.telegram-desktop.nixos = { pkgs, ... }: {
     environment.systemPackages = [ pkgs.telegram-desktop ];
   };
 }

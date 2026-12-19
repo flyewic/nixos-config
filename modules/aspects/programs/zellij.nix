@@ -1,17 +1,29 @@
-{ ... }:
+{ self, ... }:
+let
+  # Minimal zellij overrides on top of the built-in defaults.
+  zellijConfig = ''
+    default_mode "locked"
+    session_serialization false
+    show_startup_tips false
+  '';
+in
 {
-  flake.modules.homeManager.zellij = {
-    programs.zellij = {
-      enable = true;
-      # The old config.kdl is a zellij dump with clear-defaults. These are
-      # the options that differ from the built-in config. Fish integration
-      # stays off because ghostty's startup.sh is what attaches the session.
-      enableFishIntegration = false;
-      settings = {
-        default_mode = "locked";
-        session_serialization = false;
-        show_startup_tips = false;
+  # Standalone portable Zellij wrapper (`nix run .#zellij` works anywhere).
+  flake.wrappers.zellij =
+    { pkgs, wlib, ... }:
+    {
+      imports = [ wlib.modules.default ];
+      package = pkgs.zellij;
+      flags = {
+        "--config" = toString (pkgs.writeText "zellij-config.kdl" zellijConfig);
       };
     };
+
+  den.aspects.zellij = {
+    nixos =
+      { pkgs, ... }:
+      {
+        environment.systemPackages = [ self.packages.${pkgs.stdenv.hostPlatform.system}.zellij ];
+      };
   };
 }

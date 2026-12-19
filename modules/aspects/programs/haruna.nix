@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.nixos.haruna = { pkgs, ... }: {
+  den.aspects.haruna.nixos = { pkgs, ... }: {
     environment.systemPackages = [ pkgs.haruna ];
   };
 }

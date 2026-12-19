@@ -1,27 +1,20 @@
-{ inputs, ... }:
+{ den, ... }:
 {
-  flake.modules.nixos.laptop = {
-    imports = with inputs.self.modules.nixos; [
-      common
-      dev
-      graphical
-      apps
-      oo7
+  den.aspects.preset-laptop = {
+    includes = with den.aspects; [
+      preset-common
+      preset-dev
+      preset-graphical
+      preset-apps
       printing
       bluetooth
       mullvad
       greetd
       hibernate
     ];
-    services.power-profiles-daemon.enable = true;
-    # TODO: tlp vs power-profiles-daemon, wireless backend
-  };
 
-  flake.modules.homeManager.laptop = {
-    imports = with inputs.self.modules.homeManager; [
-      common
-      dev
-      graphical
-    ];
+    nixos = {
+      services.power-profiles-daemon.enable = true;
+    };
   };
 }

@@ -1,13 +1,12 @@
 { ... }:
 {
-  flake.modules.nixos.nushell = {
-    programs.nushell.enable = true;
-  };
+  den.aspects.nushell = {
+    nixos = {
+      programs.nushell.enable = true;
+    };
 
-  flake.modules.homeManager.nushell = {
-    programs.nushell = {
-      enable = true;
-      loadSessionVariables = true;
+    hjem = {
+      rum.programs.nushell.enable = true;
     };
   };
 }

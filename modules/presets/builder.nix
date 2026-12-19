@@ -1,20 +1,16 @@
-{ inputs, ... }:
+{ den, ... }:
 {
-  flake.modules.nixos.builder = {
-    imports = with inputs.self.modules.nixos; [
-      common
-      dev
+  den.aspects.preset-builder = {
+    includes = with den.aspects; [
+      preset-common
+      preset-dev
     ];
-    nix.settings.trusted-users = [
-      "root"
-      "@wheel"
-    ];
-  };
 
-  flake.modules.homeManager.builder = {
-    imports = with inputs.self.modules.homeManager; [
-      common
-      dev
-    ];
+    nixos = {
+      nix.settings.trusted-users = [
+        "root"
+        "@wheel"
+      ];
+    };
   };
 }

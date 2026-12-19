@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.nixos.kate = { pkgs, ... }: {
+  den.aspects.kate.nixos = { pkgs, ... }: {
     environment.systemPackages = [ pkgs.kdePackages.kate ];
   };
 }

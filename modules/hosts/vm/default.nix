@@ -1,42 +1,80 @@
-{ inputs, config, ... }:
+{
+  config,
+  den,
+  lib,
+  ...
+}:
 let
-  user = config.username;
-  # Swap this one line to change compositors: hyprland | niri | river.
-  # Both classes read it, so the NixOS and home-manager imports stay in sync.
-  compositor = "hyprland";
+  user = config.identity.username;
 in
 {
-  flake.modules.nixos."vm-host" =
-    {
-      config,
-      lib,
-      ...
-    }:
-    {
+  den.hosts.x86_64-linux.vm = {
+    hostName = "nixos-vm";
+    compositor = "umbriel";
+    # The host compositor owns Super, so the VM uses Alt as Mod.
+    # Disable the hardware cursor plane to avoid QEMU virgl's flipped/double cursor.
+    umbriel = {
+      modKey = "Alt";
+      hardwareCursor = false;
+    };
+    niri = {
+      modKey = "Alt";
+      disableCursorPlane = true;
+    };
+    # Kept for quick swapping back to Hyprland in the VM.
+    hyprland = {
+      mod = "ALT";
+      monitor = ''
+        hl.monitor({
+            output = "",
+            mode = "1920x1080@60",
+            position = "auto",
+            scale = 1,
+        })
+      '';
+    };
+    users.${user} = { };
+  };
+
+  den.aspects.vm = {
+    includes = [ den.aspects.preset-vm ];
+
+    nixos = {
       imports = [
         ./_hardware.nix
         ./_qemu.nix
-        inputs.self.modules.nixos.vm
-        inputs.self.modules.nixos.${compositor}
       ];
 
-      networking.hostName = "nixos-vm";
-
-      # Login password comes from secrets.yaml. Root has no sops hash, so it
-      # keeps the known VM password. Wheel sudo stays passwordless.
-      sops.secrets.user-password.neededForUsers = true;
-      users.users.${user}.hashedPasswordFile = config.sops.secrets.user-password.path;
+      # Known VM passwords; wheel sudo stays passwordless.
+      users.users.${user}.initialPassword = "nixos";
       users.users.root.initialPassword = "nixos";
       security.sudo.wheelNeedsPassword = lib.mkForce false;
 
-      # QEMU/KVM. `virtualisation.*` QEMU options only exist in the vmVariant
-      # submodule in this nixpkgs, so configure them there. virtio-vga-gl gives
-      # the guest a virgl renderer; without it Hyprland cannot create a
-      # renderer on virtio-gpu and cannot set the monitor mode. The wrapped
-      # qemu package is in ./_qemu.nix.
+      # Autologin straight into the selected compositor on first boot in the VM;
+      # logging out drops back to noctalia-greeter.
+      services.greetd.settings.initial_session =
+        let
+          sessionCmds = {
+            umbriel = "start-umbriel";
+            niri = "niri-session";
+            hyprland = "start-hyprland";
+            river = "river";
+          };
+          comp = config.den.hosts.x86_64-linux.vm.compositor;
+        in
+        {
+          command = sessionCmds.${comp};
+          inherit user;
+        };
+
+      # Disable wlroots hardware cursors for noctalia-greeter under QEMU virgl.
+      environment.sessionVariables.WLR_NO_HARDWARE_CURSORS = "1";
+      systemd.services.greetd.environment.WLR_NO_HARDWARE_CURSORS = "1";
+
+      # QEMU/KVM with virgl GL acceleration.
       virtualisation.vmVariant.virtualisation = {
-        memorySize = 4096;
-        cores = 4;
+        memorySize = 8192;
+        cores = 8;
         diskSize = 8192;
         graphics = true;
         qemu.options = [
@@ -45,42 +83,9 @@ in
           "-device"
           "virtio-vga-gl"
           "-display"
-          "gtk,gl=on"
+          "sdl,gl=on"
         ];
-        # Host age identity, mounted before activation. key.txt in `source`
-        # is not part of this repo. It is mode 0600 in a 0700 directory.
-        # virtiofsd runs as
-        # the user who launched qemu (--sandbox=none) and guest root is not
-        # remapped onto a host uid: the host:65534:0:1 translate only decides
-        # how ownership is displayed in the guest. So the daemon reads as that
-        # user, and mode 0600 is enough.
-        sharedDirectories.sops-age = {
-          source = "/home/${user}/age/vm";
-          target = "/var/lib/sops-nix";
-        };
-      };
-
-      home-manager.users.${user} = {
-        imports = [
-          inputs.self.modules.homeManager.vm
-          inputs.self.modules.homeManager.${compositor}
-        ];
-
-        # Host-private Hyprland overrides, applied after the shared aspect so
-        # lib.mkForce wins. The host compositor owns Super, so the VM uses Alt
-        # for the shared binds. 1920x1080 is in the guest's mode list and is
-        # fast under virgl; 3840x2160 with scale 2 is sharper but slower.
-        wayland.windowManager.hyprland.settings = {
-          mod = lib.mkForce {
-            _var = "ALT";
-          };
-          monitor = lib.mkForce {
-            output = "";
-            mode = "1920x1080@60";
-            position = "auto";
-            scale = 1;
-          };
-        };
       };
     };
+  };
 }

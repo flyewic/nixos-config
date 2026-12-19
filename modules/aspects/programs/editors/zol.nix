@@ -1,12 +1,16 @@
 { inputs, ... }:
 {
-  flake.modules.nixos.zol =
+  flake-file.inputs.zol = {
+    url = "github:flyewic/zol-releases";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
+
+  den.aspects.zol.nixos =
     { lib, pkgs, ... }:
     let
       # zol's window backend (wio) dlopens its window-system libraries instead of
-      # linking them, so autoPatchelfHook cannot see them. The upstream package
-      # only puts the Vulkan loader on the RPATH, which is why zol starts but
-      # cannot connect to Wayland or X11. Add every dlopen'd backend here.
+      # linking them, so autoPatchelfHook cannot see them. Add every dlopen'd
+      # backend here so zol can connect to Wayland or X11.
       backendLibs = with pkgs; [
         libdecor
         libx11
@@ -25,11 +29,10 @@
       imports = [ inputs.zol.nixosModules.default ];
 
       # zol's binary is proprietary, so nixpkgs blocks it until it is allowed.
-      # Allow this one package rather than every unfree package.
       nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [ "zol" ];
 
-      # The overlay supplies `pkgs.zol`, built from the host's package set so the
-      # unfree predicate above applies to it.
+      # The overlay supplies `pkgs.zol`, built from the host's package set so
+      # the unfree predicate above applies to it.
       nixpkgs.overlays = [ inputs.zol.overlays.default ];
 
       programs.zol = {

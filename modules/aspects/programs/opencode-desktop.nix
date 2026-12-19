@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.nixos.opencode-desktop = { pkgs, ... }: {
+  den.aspects.opencode-desktop.nixos = { pkgs, ... }: {
     environment.systemPackages = [ pkgs.opencode-desktop ];
   };
 }

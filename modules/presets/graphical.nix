@@ -1,21 +1,22 @@
-{ inputs, ... }:
+{ den, ... }:
 {
-  flake.modules.nixos.graphical = { pkgs, ... }: {
-    imports = with inputs.self.modules.nixos; [
+  den.aspects.preset-graphical = {
+    includes = with den.aspects; [
       pipewire
       noctalia
       theme
-    ];
-    services.xserver.enable = false;
-    xdg.portal.enable = true;
-    fonts.packages = [ pkgs.nerd-fonts."jetbrains-mono" ];
-  };
-
-  flake.modules.homeManager.graphical = {
-    imports = with inputs.self.modules.homeManager; [
       fuzzel
-      noctalia
+      luciole
+      klang
     ];
-    # TODO: cursor, gtk theme once a compositor is chosen
+
+    nixos =
+      { pkgs, ... }:
+      {
+        services.xserver.enable = false;
+        xdg.portal.enable = true;
+        environment.systemPackages = [ pkgs.wl-clipboard ];
+        fonts.packages = [ pkgs.nerd-fonts."jetbrains-mono" ];
+      };
   };
 }

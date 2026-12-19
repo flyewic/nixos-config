@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.nixos.kdeconnect = {
+  den.aspects.kdeconnect.nixos = {
     programs.kdeconnect.enable = true;
   };
 }

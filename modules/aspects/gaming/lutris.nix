@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.nixos.lutris = { pkgs, ... }: {
+  den.aspects.lutris.nixos = { pkgs, ... }: {
     environment.systemPackages = [ pkgs.lutris ];
   };
 }

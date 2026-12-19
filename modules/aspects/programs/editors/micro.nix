@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.nixos.micro = { pkgs, ... }: {
+  den.aspects.micro.nixos = { pkgs, ... }: {
     environment.systemPackages = [ pkgs.micro ];
   };
 }
