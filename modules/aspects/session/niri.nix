@@ -1,29 +1,37 @@
-{ config, ... }:
+{ lib, ... }:
 {
-  flake.modules.nixos.niri =
-    { config, lib, ... }:
-    {
-      programs.niri.enable = true;
-      environment.sessionVariables = lib.mkIf (lib.elem "nvidia" config.services.xserver.videoDrivers) {
-        LIBVA_DRIVER_NAME = "nvidia";
-        __GLX_VENDOR_LIBRARY_NAME = "nvidia";
-        NVD_BACKEND = "direct";
+  den.aspects.niri = {
+    nixos =
+      { config, ... }:
+      {
+        programs.niri.enable = true;
+        environment.sessionVariables =
+          lib.mkIf
+            (
+              lib.elem "nvidia" config.services.xserver.videoDrivers
+              && !(config.hardware.nvidia.prime.offload.enable or false)
+            )
+            {
+              LIBVA_DRIVER_NAME = "nvidia";
+              __GLX_VENDOR_LIBRARY_NAME = "nvidia";
+              NVD_BACKEND = "direct";
+            };
       };
-    };
 
-  flake.modules.homeManager.niri =
-    { lib, ... }:
-    {
-      wayland.windowManager.niri = {
-        enable = true;
-        # config.kdl is curated from the old DMS setup; shell actions go through
-        # noctalia. The keyboard option fills the xkb layout so niri does not
-        # depend on org.freedesktop.locale1.
-        extraConfig =
-          lib.replaceStrings
-            [ "@KB_LAYOUT@" "@KB_VARIANT@" ]
-            [ config.keyboard.layout config.keyboard.variant ]
-            (builtins.readFile ./niri/config.kdl);
-      };
-    };
+    includes = [
+      (
+        { host, user, ... }:
+        {
+          hjem =
+            { config, ... }:
+            {
+              xdg.config.files."niri/config.kdl".text = config.splice.renderFileWith {
+                niriModKey = if host.niri.modKey != null then ''mod-key "${host.niri.modKey}"'' else null;
+                niriCursorPlane = if host.niri.disableCursorPlane then "disable-cursor-plane" else null;
+              } ./niri/config.kdl;
+            };
+        }
+      )
+    ];
+  };
 }

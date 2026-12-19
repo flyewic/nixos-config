@@ -1,6 +1,6 @@
 // Curated from the old DMS niri config. DMS-specific bits are gone; shell
-// actions go through Noctalia's IPC. `@KB_LAYOUT@`/`@KB_VARIANT@` are filled
-// in from the `keyboard` option by the niri aspect.
+// actions go through Noctalia's IPC. `@nixos:*` markers are rendered per host
+// by nix-splice.
 config-notification {
     disable-failed
 }
@@ -11,18 +11,14 @@ gestures {
     }
 }
 
-output "eDP-1" {
-    mode "3072x1920@165.002"
-    position x=0 y=0
-    scale 1.6
-    variable-refresh-rate
-}
+// @nixos:niriMonitors?
 
 input {
+    // @nixos:niriModKey?
     keyboard {
         xkb {
-            layout "@KB_LAYOUT@"
-            variant "@KB_VARIANT@"
+            layout "@nixos:keyboard.layout@"
+            variant "@nixos:keyboard.variant?@"
         }
         numlock
     }
@@ -178,6 +174,7 @@ window-rule {
 }
 
 debug {
+    // @nixos:niriCursorPlane?
     honor-xdg-activation-with-invalid-serial
 }
 
@@ -367,3 +364,5 @@ binds {
     Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
     Mod+Shift+P { power-off-monitors; }
 }
+
+// @nixos:niriExtra?

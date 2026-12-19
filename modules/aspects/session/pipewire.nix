@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.nixos.pipewire = {
+  den.aspects.pipewire.nixos = {
     security.rtkit.enable = true;
     services.pipewire = {
       enable = true;
