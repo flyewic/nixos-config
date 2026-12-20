@@ -2,8 +2,10 @@
 let
   appDir = ./herdr/herdr-app;
 
-  # Recursively map every file under a subdirectory of ./herdr/herdr-app
+  # Recursively copy every file under a subdirectory of ./herdr/herdr-app
   # into `xdg.config.files."herdr-app/<subDir>/<rel>"`.
+  # Copy instead of symlinking because herdr-app rejects paths that
+  # canonicalize outside `~/.config/herdr-app` (e.g. into `/nix/store`).
   mapSubDir =
     subDir:
     let
@@ -15,6 +17,8 @@ let
       map (f: {
         name = "herdr-app/${subDir}/${lib.removePrefix rootStr (toString f)}";
         value = {
+          type = "copy";
+          permissions = "0644";
           source = f;
         };
       }) files
@@ -36,13 +40,15 @@ in
 
     hjem.xdg.config.files = {
       "herdr-core/config.toml".source = ./herdr/herdr-core/config.toml;
-      # Copy mutable JSON configs so herdr-app can still save UI changes cleanly.
+      # Copy mutable JSON configs as writable so herdr-app can save UI changes cleanly.
       "herdr-app/settings.json" = {
         type = "copy";
+        permissions = "0644";
         source = ./herdr/herdr-app/settings.json;
       };
       "herdr-app/keys.json" = {
         type = "copy";
+        permissions = "0644";
         source = ./herdr/herdr-app/keys.json;
       };
     }
