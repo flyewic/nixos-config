@@ -1,0 +1,80 @@
+[settings]
+default_task = "tasks"
+
+[tasks.tasks]
+desc = "List available tasks"
+run = "malm tasks"
+
+[tasks.write-flake]
+desc = "Regenerate flake.nix from flake-file.inputs across modules/"
+run = "nix run .#write-flake"
+
+[tasks.fmt]
+desc = "Format the tree with treefmt"
+run = "nix fmt"
+
+[tasks.check]
+desc = "Evaluate every host and build the flake checks"
+run = "nix flake check"
+
+[tasks.eval]
+desc = "Evaluate only, build nothing"
+run = "nix flake check --no-build"
+
+[tasks.fast-check]
+desc = "Evaluate checks in parallel with nix-fast-build (Lix)"
+run = "nix develop -c nix-fast-build --flake .#checks --skip-cached"
+
+[tasks.facter]
+desc = "Generate nixos-facter hardware report for a host (run on that machine)"
+args = [{ name = "host", desc = "Host directory name under modules/hosts/" }]
+run = "sudo nix run nixpkgs#nixos-facter -- -o modules/hosts/{{host}}/_facter.json"
+
+[tasks.build-vm]
+desc = "Build the QEMU test VM runner"
+run = "nix build .#nixosConfigurations.vm.config.system.build.vm"
+
+[tasks.vm]
+desc = "Build and boot the QEMU test VM"
+depends = ["build-vm"]
+run = "./result/bin/run-nixos-vm-vm"
+
+[tasks.by-id]
+desc = "Print internal disk by-id paths (run on the installer; ignore the USB)"
+run = "ls -l /dev/disk/by-id/ | grep -v -- '-part'"
+
+[tasks.prime-ids]
+desc = "Print NixOS PRIME bus IDs (decimal) for the GPUs (run on the hybrid target)"
+run = """
+set -euo pipefail
+lspci -D | while read -r addr rest; do
+  case "$rest" in
+    *VGA*|*3D*|*Display*) ;;
+    *) continue ;;
+  esac
+  IFS=':.' read -r domain bus device function <<<"$addr"
+  printf 'PCI:%d@%d:%d:%d  %s\n' \
+    "$((16#$bus))" "$((16#$domain))" "$((16#$device))" "$((16#$function))" "$rest"
+done
+"""
+
+[tasks.switch]
+desc = "Local switch on the machine you are sitting at (defaults to current host)"
+args = [{ name = "host", default = "", desc = "Host name override" }]
+run = 'host={{host}}; if [ -n "$host" ]; then nh os switch . -H "$host"; else nh os switch .; fi'
+
+[tasks.deploy]
+desc = "Remote switch over SSH via nh"
+args = [
+  { name = "host", desc = "Host name" },
+  { name = "target", desc = "SSH target" },
+]
+run = "nh os switch . -H {{host}} --target-host {{target}}"
+
+[tasks.install]
+desc = "Fresh install over SSH via nixos-anywhere (writes _facter.json)"
+args = [
+  { name = "host", desc = "Host name" },
+  { name = "target", desc = "Target IP or host" },
+]
+run = "nix develop -c nixos-anywhere --generate-hardware-config nixos-facter modules/hosts/{{host}}/_facter.json --flake .#{{host}} root@{{target}}"

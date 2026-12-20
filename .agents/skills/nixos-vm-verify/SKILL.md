@@ -9,7 +9,7 @@ description: Verification, packaging, and QEMU VM debugging workflow for this Ni
 Do not tell the user something is fixed until you have verified the generated output AND rebuilt:
 1. `nix fmt`
 2. `nix flake check` (evaluates all 4 hosts, treefmt, and `check-flake-file`)
-3. `just build-vm` (`nix build .#nixosConfigurations.vm.config.system.build.vm`) whenever testing VM behavior
+3. `malm run build-vm` (`nix build .#nixosConfigurations.vm.config.system.build.vm`) whenever testing VM behavior
 
 If you edited a generated config (Niri, Noctalia, systemd units, greetd), inspect the built derivation or run the tool's own validator before asking the user to boot the VM.
 
@@ -25,4 +25,4 @@ If you edited a generated config (Niri, Noctalia, systemd units, greetd), inspec
 
 ## 4. QEMU/KVM + Virgl Wayland specifics
 - Use `-display sdl,gl=on` (not `gtk,gl=on`), `WLR_NO_HARDWARE_CURSORS=1`, and Niri's `debug { disable-cursor-plane }` to prevent flipped/double hardware cursors under Virgl.
-- Keep `modules/hosts/vm/_qemu.nix` wrapping QEMU with Nix Mesa so `just run-vm` works from non-NixOS hosts (like CachyOS) where `/run/opengl-driver` does not exist.
+- Keep `modules/hosts/vm/_qemu.nix` wrapping QEMU with Nix Mesa so `malm run run-vm` works from non-NixOS hosts (like CachyOS) where `/run/opengl-driver` does not exist.

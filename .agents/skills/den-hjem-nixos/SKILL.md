@@ -33,5 +33,5 @@ Known upstream shifts on this pin:
 
 ## 4. Flake & repo hygiene
 - **Track new files before evaluating**: Flakes ignore untracked files. Run `git add -N <path>` immediately after creating any new `.nix` or asset file before running `nix flake check` or `nix build`.
-- **Never hand-edit `flake.nix`**: Declare inputs in `flake-file.inputs` inside the aspect that needs them and run `just write-flake`.
+- **Never hand-edit `flake.nix`**: Declare inputs in `flake-file.inputs` inside the aspect that needs them and run `malm run write-flake`.
 - **Keep aspects generic**: Never hardcode usernames (`flye`), hostnames, disk IDs, or timezones in `modules/aspects/` or `modules/presets/`. Read them from `config.identity` or `host.*`.

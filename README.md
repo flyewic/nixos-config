@@ -5,19 +5,19 @@ Dendritic NixOS configuration built on `denful/den`, `denful/import-tree`, `denf
 ## Architecture
 
 - **Aspects & presets (`den`)**: Every file under `modules/aspects/` defines one `den.aspects.<name>` contributing to `nixos` and/or `hjem`. Aspects are included once on a preset or host, and `den.batteries.host-aspects` automatically projects `hjem` config to users.
-- **Per-aspect inputs (`flake-file`)**: Feature inputs (`disko`, `nix-flatpak`, `zol`) are declared inside the aspect that uses them. `flake.nix` is generated with `just write-flake`.
+- **Per-aspect inputs (`flake-file`)**: Feature inputs (`disko`, `nix-flatpak`, `zol`) are declared inside the aspect that uses them. `flake.nix` is generated with `malm run write-flake`.
 - **No Home Manager (`hjem` + `hjem-rum`)**: User dotfiles and desktop configs are managed with `hjem` and `hjem-rum` directly as a NixOS module.
 - **Portable wrappers (`nix-wrapper-modules`)**: `fish`, `neovim`, and `zellij` are wrapped as standalone packages (`nix run .#fish`, `nix run .#neovim`, `nix run .#zellij`) that work on any Linux machine with Nix.
 - **Auto-discovered packages**: Drop custom packages in `packages/<name>/package.nix` and they are exposed under `packages` and `overlays.default`.
 - **Forkable layout**: `modules/aspects/` and `modules/presets/` are generic. To fork, edit `modules/identity.nix` and `modules/hosts/`.
-- **Provisioning & deploy**: Fresh installs use `nixos-anywhere` (`just install <host> <ip>`). Day-to-day local and remote switches use `nh`.
+- **Provisioning & deploy**: Fresh installs use `nixos-anywhere` (`malm run install <host> <ip>`). Day-to-day local and remote switches use `nh`.
 
 ## Test VM
 
 Boot the `vm` host locally in QEMU/KVM (works from any Linux host with Nix + `/dev/kvm`):
 
 ```bash
-just run-vm
+malm run run-vm
 # or: nix build .#nixosConfigurations.vm.config.system.build.vm && ./result/bin/run-nixos-vm-vm
 ```
 
@@ -27,13 +27,13 @@ just run-vm
 ## Common Commands
 
 ```bash
-nix develop                       # admin tools: nixos-anywhere, nh, just, treefmt
-just write-flake                  # regenerate flake.nix after changing flake-file.inputs
-just fmt                          # format Nix and justfile
-just check                        # nix flake check (all hosts, wrappers, treefmt, flake-file)
-just install <host> <ip>          # fresh install via nixos-anywhere
-just switch <host>                # local nh os switch
-just deploy <host> <target>       # remote nh os switch --target-host
+nix develop                       # admin tools: nixos-anywhere, nh, malm, treefmt
+malm run write-flake              # regenerate flake.nix after changing flake-file.inputs
+malm run fmt                      # format Nix files
+malm run check                    # nix flake check (all hosts, wrappers, treefmt, flake-file)
+malm run install <host> <ip>      # fresh install via nixos-anywhere
+malm run switch <host>            # local nh os switch
+malm run deploy <host> <target>   # remote nh os switch --target-host
 ```
 
 See `docs/nixos-deploy.md` for the install walkthrough, and `AGENTS.md` for the repo contract.

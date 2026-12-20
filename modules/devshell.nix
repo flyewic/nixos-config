@@ -14,8 +14,10 @@
         packages = [
           config.treefmt.build.wrapper
           inputs.nixos-anywhere.packages.${system}.default
-          pkgs.just
+          inputs.malm.packages.${system}.malm
           pkgs.nh
+          pkgs.lixPackageSets.latest.nix-eval-jobs
+          pkgs.lixPackageSets.latest.nix-fast-build
         ];
       };
     };
