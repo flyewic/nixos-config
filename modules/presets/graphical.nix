@@ -8,6 +8,7 @@
       fuzzel
       luciole
       klang
+      udev
     ];
 
     nixos =
