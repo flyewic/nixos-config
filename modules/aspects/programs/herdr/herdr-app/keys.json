@@ -51,7 +51,7 @@
     "ctrl-shift-n": "space.new",
     "ctrl-shift-t": "tab.new",
     "ctrl-shift-p": "app.palette",
-    "ctrl-k": "mod.open:bar",
+    "ctrl-p": "mod.open:bar",
     "ctrl-,": "app.settings",
     "ctrl-shift-o": "pane.split:right",
     "ctrl-shift-e": "pane.split:down",
