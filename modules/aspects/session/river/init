@@ -5,6 +5,10 @@
 # `@nixos:*` markers are rendered per host by nix-splice.
 
 # --- Appearance ---
+# @nixos:if kroma.cursor.name
+# @nixos:next riverctl xcursor-theme "@nixos:kroma.cursor.name@" @nixos:kroma.cursor.size@
+riverctl xcursor-theme "Bibata-Modern-Classic" 24
+# @nixos:endif
 riverctl border-width 1
 # @nixos:next riverctl border-color-focused 0x@nixos:kroma.semantic.accent|5197ed@ff
 riverctl border-color-focused 0x5197edff
@@ -108,6 +112,9 @@ riverctl map resize None J resize vertical +10
 riverctl map resize None Return leave-mode
 
 # --- Screenshots ---
+riverctl map normal None XF86SelectiveScreenshot spawn "noctalia msg screenshot-region"
+riverctl map normal Ctrl XF86SelectiveScreenshot spawn "noctalia msg screenshot-fullscreen"
+riverctl map normal Alt XF86SelectiveScreenshot spawn "noctalia msg screenshot-window"
 riverctl map normal Super P spawn "noctalia msg screenshot-region"
 riverctl map normal None Print spawn "noctalia msg screenshot-region"
 riverctl map normal Ctrl Print spawn "noctalia msg screenshot-fullscreen"

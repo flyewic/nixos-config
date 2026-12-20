@@ -29,6 +29,12 @@ contrast = 0.9
 saturation = 1.1
 
 [input.cursor]
+# @nixos:if kroma.cursor.name
+# @nixos:next theme = "@nixos:kroma.cursor.name@"
+theme = "Bibata-Modern-Classic"
+# @nixos:next size = @nixos:kroma.cursor.size@
+size = 24
+# @nixos:endif
 # @nixos:next hardware_cursor = @nixos:umbriel.hardwareCursor@
 hardware_cursor = true
 
@@ -234,6 +240,9 @@ enabled = false
 "Mod+Shift+Plus" = "window-modify-secondary-extent +0.10"
 
 # === Screenshots (via Noctalia) ===
+"XF86SelectiveScreenshot" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Ctrl+XF86SelectiveScreenshot" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Alt+XF86SelectiveScreenshot" = { action = "spawn noctalia msg screenshot-window", repeat = false }
 "XF86Launch1" = { action = "spawn noctalia msg screenshot-region", repeat = false }
 "Mod+P" = { action = "spawn noctalia msg screenshot-region", repeat = false }
 "Ctrl+XF86Launch1" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }

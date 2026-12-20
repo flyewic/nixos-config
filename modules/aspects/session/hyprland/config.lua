@@ -179,6 +179,9 @@ hl.bind(mainMod .. " + SHIFT + minus", hl.dsp.window.resize({ x = 0, y = -10, re
 hl.bind(mainMod .. " + SHIFT + equal", hl.dsp.window.resize({ x = 0, y = 10, relative = true }), { repeating = true })
 
 -- === Screenshots ===
+hl.bind("XF86SelectiveScreenshot", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
+hl.bind("CTRL + XF86SelectiveScreenshot", hl.dsp.exec_cmd("noctalia msg screenshot-fullscreen"))
+hl.bind("ALT + XF86SelectiveScreenshot", hl.dsp.exec_cmd("noctalia msg screenshot-window"))
 hl.bind("Print", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
 hl.bind("CTRL + Print", hl.dsp.exec_cmd("noctalia msg screenshot-fullscreen"))
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("noctalia msg screenshot-region"))

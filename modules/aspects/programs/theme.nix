@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, self, ... }:
 {
   flake-file.inputs.kroma = {
     url = "github:flyewic/kroma";
@@ -25,6 +25,11 @@
               package = pkgs.nerd-fonts."jetbrains-mono";
             };
             sizes.terminal = 13;
+          };
+          cursor = {
+            name = "Bibata-Modern-Classic";
+            package = self.packages.${pkgs.stdenv.hostPlatform.system}.bibata-modern-classic;
+            size = 24;
           };
         };
 

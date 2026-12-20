@@ -11,6 +11,15 @@ gestures {
     }
 }
 
+// @nixos:if kroma.cursor.name
+cursor {
+    // @nixos:next xcursor-theme "@nixos:kroma.cursor.name@"
+    xcursor-theme "Bibata-Modern-Classic"
+    // @nixos:next xcursor-size @nixos:kroma.cursor.size@
+    xcursor-size 24
+}
+// @nixos:endif
+
 // @nixos:niriMonitors?
 
 input {
@@ -364,6 +373,9 @@ binds {
     Mod+Shift+Plus { set-window-height "+10%"; }
 
     // === Screenshots ===
+    XF86SelectiveScreenshot { screenshot; }
+    Ctrl+XF86SelectiveScreenshot { screenshot-screen; }
+    Alt+XF86SelectiveScreenshot { screenshot-window; }
     XF86Launch1 { screenshot; }
     Mod+P { screenshot; }
     Ctrl+XF86Launch1 { screenshot-screen; }
