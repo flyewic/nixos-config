@@ -30,6 +30,10 @@ in
     {
       imports = [ wlib.wrapperModules.fish ];
 
+      # Let Fish load its built-in syntax/autosuggestion theme, NixOS completions,
+      # and user fish_variables while still sourcing our wrapped config via --init-command.
+      flags."--no-config" = false;
+
       runtimePkgs = with pkgs; [
         bat
         fzf
@@ -48,6 +52,7 @@ in
         set -p fish_function_path ${functionDir}
         if status is-interactive
           set fish_greeting
+          set -g fish_color_autosuggestion 84848c
           zoxide init fish | source
           starship init fish | source
           nix-your-shell fish | source
