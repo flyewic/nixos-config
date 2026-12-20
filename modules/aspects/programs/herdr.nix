@@ -52,6 +52,7 @@ in
         source = ./herdr/herdr-app/keys.json;
       };
     }
+    // mapSubDir "layouts"
     // mapSubDir "mods";
   };
 }
