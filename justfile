@@ -44,9 +44,9 @@ prime-ids:
         "$((16#$bus))" "$((16#$domain))" "$((16#$device))" "$((16#$function))" "$rest"
     done
 
-# Local switch on the machine you are sitting at
-switch host="desktop":
-    nh os switch . -H {{ host }}
+# Local switch on the machine you are sitting at (defaults to current host)
+switch host="":
+    nh os switch . {{ if host != "" { "-H " + host } else { "" } }}
 
 # Remote switch over SSH via nh (no colmena required)
 deploy host target:

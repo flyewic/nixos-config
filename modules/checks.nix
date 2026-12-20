@@ -1,4 +1,4 @@
-{ self, ... }:
+{ config, self, ... }:
 {
   perSystem =
     {
@@ -8,8 +8,9 @@
       ...
     }:
     let
+      canonicalNames = builtins.attrNames (config.den.hosts.${system} or { });
       hostsForSystem = lib.filterAttrs (
-        _: cfg: cfg.pkgs.stdenv.hostPlatform.system == system
+        name: cfg: builtins.elem name canonicalNames && cfg.pkgs.stdenv.hostPlatform.system == system
       ) self.nixosConfigurations;
     in
     {

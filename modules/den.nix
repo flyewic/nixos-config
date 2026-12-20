@@ -172,4 +172,18 @@ in
     den.batteries.mutual-provider
     hostDefaults
   ];
+
+  # Expose hostname aliases (e.g. `kolbo` -> `laptop-nvidia`, `bropor` -> `desktop`)
+  # so bare `nh os switch` and `nixos-rebuild switch --flake .` resolve the current machine.
+  flake.nixosConfigurations = lib.concatMapAttrs (
+    _arch: hosts:
+    lib.concatMapAttrs (
+      name: host:
+      lib.optionalAttrs
+        (host.hostName != null && host.hostName != name && !(lib.hasPrefix "TODO" host.hostName))
+        {
+          ${host.hostName} = config.flake.nixosConfigurations.${name};
+        }
+    ) hosts
+  ) config.den.hosts;
 }
