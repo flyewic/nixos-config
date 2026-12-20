@@ -331,6 +331,26 @@
         "type": "github"
       }
     },
+    "nix-agents": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797725132,
+        "narHash": "sha256-ksHEPa03Cl+zh6XzbVBut1tpbofkxdQZXKGyulDrnVc=",
+        "owner": "flyewic",
+        "repo": "nix-agents",
+        "rev": "8ad2eab86e83310e1db655d63b867354349259ee",
+        "type": "github"
+      },
+      "original": {
+        "owner": "flyewic",
+        "repo": "nix-agents",
+        "type": "github"
+      }
+    },
     "nix-flatpak": {
       "locked": {
         "lastModified": 1791644091,
@@ -508,6 +528,7 @@
         ],
         "hjem-rum": "hjem-rum",
         "import-tree": "import-tree",
+        "nix-agents": "nix-agents",
         "nix-flatpak": "nix-flatpak",
         "nix-splice": "nix-splice",
         "nixos-anywhere": "nixos-anywhere",

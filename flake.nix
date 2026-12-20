@@ -24,6 +24,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     import-tree.url = "github:denful/import-tree";
+    nix-agents = {
+      url = "github:flyewic/nix-agents";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nix-flatpak.url = "github:gmodena/nix-flatpak/v0.8.0";
     nix-splice = {
       url = "github:flyewic/nix-splice";

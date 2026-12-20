@@ -116,6 +116,7 @@ let
             extraModules = [
               inputs.hjem-rum.hjemModules.default
               inputs.nix-splice.hjemModules.default
+              inputs.nix-agents.hjemModules.default
               {
                 splice = {
                   prefix = lib.mkDefault "nixos";

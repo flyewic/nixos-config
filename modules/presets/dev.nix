@@ -12,6 +12,7 @@
       zol
       opencode
       antigravity-cli
+      agents
       devtools
       devenv
       sublime
