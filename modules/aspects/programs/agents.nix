@@ -83,6 +83,50 @@ in
               useG1Credits = true;
             };
           };
+
+          gemini = {
+            enable = true;
+            settings = {
+              security.auth.selectedType = "oauth-personal";
+            };
+          };
+
+          omp = {
+            enable = true;
+            settings = {
+              setupVersion = 3;
+              modelRoles.default = "opencode-go/deepseek-v4.1-flash:high";
+              theme.dark = "anthracite";
+              update.auto = false;
+              claudeResets.autoRedeem5h = "yes";
+              dev.autoqaConsent = "denied";
+            };
+          };
+
+          grok = {
+            enable = true;
+            settings = {
+              cli.installer = "internal";
+              marketplace = {
+                default_skills_installs_purged = true;
+                official_marketplace_auto_installed = true;
+                sources = [
+                  {
+                    name = "xAI Official";
+                    git = "https://github.com/xai-org/plugin-marketplace.git";
+                  }
+                ];
+              };
+              ui = {
+                max_thoughts_width = 120;
+                fork_secondary_model = "grok-4.6";
+                yolo = false;
+                compact_mode = false;
+                permission_mode = "always-approve";
+              };
+              privacy.privacy_banner_acked = "2026-09-04T17:38:53Z";
+            };
+          };
         };
       };
     };
