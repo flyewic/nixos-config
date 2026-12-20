@@ -238,11 +238,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1797774444,
-        "narHash": "sha256-Hmmv1vYhbNyyesyOfemVPTbxlfU1KvlDUCG26Mhmx9E=",
+        "lastModified": 1797775628,
+        "narHash": "sha256-0Hfj2cQ/wgp3sBlbs4Yz5RIMTP1fERH7ijeodFcjlnE=",
         "owner": "flyewic",
         "repo": "malm",
-        "rev": "3fa13eeacda8b72bcd5e183b267dc1c783364be1",
+        "rev": "79e5cf567dec5613306f25458679971ed2311c61",
         "type": "github"
       },
       "original": {
