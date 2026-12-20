@@ -7,6 +7,11 @@
 
     services.flatpak = {
       enable = true;
+      packages = [ "org.gtk.Gtk3theme.adw-gtk3-dark" ];
+      overrides.settings.global.Context.filesystems = [
+        "xdg-config/gtk-3.0:ro"
+        "xdg-config/gtk-4.0:ro"
+      ];
       update = {
         onActivation = false;
         auto = {

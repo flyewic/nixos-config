@@ -6,10 +6,14 @@
 
 # --- Appearance ---
 riverctl border-width 1
-riverctl border-color-focused 0x707070ff
-riverctl border-color-unfocused 0xd0d0d0ff
-riverctl border-color-urgent 0xcc4444ff
-riverctl background-color 0x00000000
+# @nixos:next riverctl border-color-focused 0x@nixos:kroma.semantic.accent|5197ed@ff
+riverctl border-color-focused 0x5197edff
+# @nixos:next riverctl border-color-unfocused 0x@nixos:kroma.semantic.border|323238@ff
+riverctl border-color-unfocused 0x323238ff
+# @nixos:next riverctl border-color-urgent 0x@nixos:kroma.semantic.error|cb7676@ff
+riverctl border-color-urgent 0xcb7676ff
+# @nixos:next riverctl background-color 0x@nixos:kroma.semantic.bg|1a1a1e@
+riverctl background-color 0x1a1a1e
 
 # --- Input ---
 # @nixos:if keyboard.variant

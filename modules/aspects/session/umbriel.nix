@@ -20,21 +20,26 @@ in
               NVD_BACKEND = "direct";
             };
 
-        # Live-reload Umbriel whenever its spliced config.toml changes on `nh os switch`.
-        systemd.user.services.umbriel-reload = {
-          description = "Reload Umbriel config after NixOS switch";
-          after = [ "umbriel-session.target" ];
-          wantedBy = [ "umbriel-session.target" ];
-          reloadTriggers = [
-            config.hjem.users.${user}.xdg.config.files."umbriel/config.toml".source
-          ];
-          serviceConfig = {
-            Type = "oneshot";
-            RemainAfterExit = true;
-            ExecStart = "${pkgs.coreutils}/bin/true";
-            ExecReload = "-${config.programs.umbriel.package}/bin/umbriel msg config-reload";
+        # Live-reload Umbriel whenever its config or kroma theme changes on `nh os switch`.
+        systemd.user.services.umbriel-reload =
+          let
+            xdgFiles = config.hjem.users.${user}.xdg.config.files;
+          in
+          {
+            description = "Reload Umbriel config after NixOS switch";
+            after = [ "umbriel-session.target" ];
+            wantedBy = [ "umbriel-session.target" ];
+            reloadTriggers = lib.concatMap (f: lib.optional (xdgFiles ? ${f}) xdgFiles.${f}.source) [
+              "umbriel/config.toml"
+              "umbriel/kroma.toml"
+            ];
+            serviceConfig = {
+              Type = "oneshot";
+              RemainAfterExit = true;
+              ExecStart = "${pkgs.coreutils}/bin/true";
+              ExecReload = "-${config.programs.umbriel.package}/bin/umbriel msg config-reload";
+            };
           };
-        };
       };
 
     hjem.splice.xdgConfigFiles."umbriel/config.toml" = ./umbriel/config.toml;

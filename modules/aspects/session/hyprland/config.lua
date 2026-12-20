@@ -11,6 +11,10 @@ hl.config({
         gaps_in = 4,
         gaps_out = 4,
         border_size = 1,
+        -- @nixos:next ["col.active_border"] = "rgb(@nixos:kroma.semantic.accent|5197ed@)",
+        ["col.active_border"] = "rgb(5197ed)",
+        -- @nixos:next ["col.inactive_border"] = "rgb(@nixos:kroma.semantic.border|323238@)",
+        ["col.inactive_border"] = "rgb(323238)",
         layout = "dwindle",
     },
     decoration = {

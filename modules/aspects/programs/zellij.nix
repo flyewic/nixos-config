@@ -1,10 +1,21 @@
-{ self, ... }:
+{ inputs, self, ... }:
 let
-  # Minimal zellij overrides on top of the built-in defaults.
+  palette = inputs.kroma.lib.mkPalette {
+    scheme = inputs.kroma.lib.palettes.dark-discord;
+    name = "dark-discord";
+  };
+  zellijTheme = inputs.kroma.lib.targets.mkZellijTheme {
+    inherit palette;
+    name = "dark-discord";
+  };
+  # Minimal zellij overrides + kroma theme on top of built-in defaults.
   zellijConfig = ''
     default_mode "locked"
     session_serialization false
     show_startup_tips false
+    theme "dark-discord"
+
+    ${zellijTheme}
   '';
 in
 {

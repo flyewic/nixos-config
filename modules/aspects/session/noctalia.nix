@@ -7,10 +7,11 @@ in
     { config, pkgs, ... }:
     let
       xdgFiles = config.hjem.users.${user}.xdg.config.files;
+      paletteName = if config ? kroma then config.kroma.name else "dark-discord";
       watchFiles = [
         "noctalia/config.toml"
         "noctalia/klang.toml"
-        "noctalia/palettes/dark-discord.json"
+        "noctalia/palettes/${paletteName}.json"
       ];
     in
     {

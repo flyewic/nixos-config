@@ -1,6 +1,12 @@
-{ self, ... }:
+{ inputs, self, ... }:
 let
   functionDir = ./fish/functions;
+  palette = inputs.kroma.lib.mkPalette {
+    scheme = inputs.kroma.lib.palettes.dark-discord;
+    name = "dark-discord";
+  };
+  fishColors = inputs.kroma.lib.targets.mkFishColors palette;
+  fzfOpts = inputs.kroma.lib.targets.mkFzfOpts palette;
 in
 {
   # Standalone portable Fish wrapper (`nix run .#fish` works anywhere with
@@ -52,7 +58,8 @@ in
         set -p fish_function_path ${functionDir}
         if status is-interactive
           set fish_greeting
-          set -g fish_color_autosuggestion 84848c
+          ${fishColors}
+          set -gx FZF_DEFAULT_OPTS "${fzfOpts}"
           zoxide init fish | source
           starship init fish | source
           nix-your-shell fish | source

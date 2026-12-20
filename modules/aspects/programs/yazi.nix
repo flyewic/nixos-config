@@ -1,8 +1,6 @@
 { ... }:
 {
-  den.aspects.yazi.nixos =
-    { pkgs, ... }:
-    {
-      environment.systemPackages = [ pkgs.yazi ];
-    };
+  den.aspects.yazi.hjem = {
+    rum.programs.yazi.enable = true;
+  };
 }

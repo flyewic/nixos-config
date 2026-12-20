@@ -1,4 +1,12 @@
-{ ... }:
+{ inputs, lib, ... }:
+let
+  fallbackPalette = inputs.kroma.lib.targets.mkStarshipPalette (
+    inputs.kroma.lib.mkPalette {
+      scheme = inputs.kroma.lib.palettes.dark-discord;
+      name = "dark-discord";
+    }
+  );
+in
 {
   den.aspects.starship.hjem = {
     rum.programs.starship = {
@@ -8,24 +16,13 @@
         zsh.enable = true;
       };
       settings = {
-        palette = "dark_discord";
         add_newline = true;
+        # Fallback for hosts without `theme` (e.g. preset-builder); overridden by kroma's mkDefault.
+        palette = lib.mkOptionDefault "dark-discord";
+        palettes."dark-discord" = lib.mapAttrs (_: lib.mkOptionDefault) fallbackPalette;
 
         format = "$username$hostname$directory$git_branch$git_state$git_status$line_break$character";
         right_format = "$jobs$nix_shell$python$cmd_duration";
-
-        palettes.dark_discord = {
-          blue = "#5197ed";
-          cyan = "#5eaab5";
-          green = "#4d9375";
-          yellow = "#e6cc77";
-          orange = "#d4976c";
-          red = "#cb7676";
-          purple = "#b08ed8";
-          rose = "#d9739f";
-          muted = "#84848c";
-          fg = "#c8c7c7";
-        };
 
         username = {
           show_always = false;

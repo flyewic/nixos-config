@@ -59,6 +59,10 @@ layout {
     }
     focus-ring {
         width 1
+        // @nixos:next active-color "@nixos:kroma.semanticWithHash.accent|#5197ed@"
+        active-color "#5197ed"
+        // @nixos:next inactive-color "@nixos:kroma.semanticWithHash.border|#323238@"
+        inactive-color "#323238"
     }
     shadow {
         softness 30

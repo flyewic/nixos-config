@@ -24,6 +24,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     import-tree.url = "github:denful/import-tree";
+    kroma = {
+      url = "github:flyewic/kroma";
+      inputs = {
+        nix-splice.follows = "nix-splice";
+        nixpkgs.follows = "nixpkgs";
+      };
+    };
     malm = {
       url = "github:flyewic/malm";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -42,10 +49,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    stylix = {
-      url = "github:nix-community/stylix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";

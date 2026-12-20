@@ -10,7 +10,6 @@
         enable = true;
         settings = {
           main = {
-            font = "JetBrainsMono Nerd Font:size=13";
             pad = "8x8";
           };
           scrollback = {

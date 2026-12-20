@@ -17,7 +17,6 @@
         services.xserver.enable = false;
         xdg.portal.enable = true;
         environment.systemPackages = [ pkgs.wl-clipboard ];
-        fonts.packages = [ pkgs.nerd-fonts."jetbrains-mono" ];
       };
   };
 }

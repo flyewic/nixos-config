@@ -2,6 +2,9 @@
 # `@nixos:*` markers are rendered per host by nix-splice. Noctalia and klangd
 # start via graphical-session.target.
 
+[include.optional]
+files = ["kroma.toml"]
+
 [general]
 # @nixos:next mod_key = "@nixos:umbriel.modKey@"
 mod_key = "Super"
