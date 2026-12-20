@@ -16,6 +16,7 @@ in
 
   den.aspects.laptop-nvidia = {
     includes = with den.aspects; [
+      boot
       disko
       preset-laptop
       nvidia-prime

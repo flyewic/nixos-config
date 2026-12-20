@@ -19,5 +19,6 @@
     mullvad
     greetd
     hibernate
+    scx
   ];
 }

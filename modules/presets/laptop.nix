@@ -11,6 +11,7 @@
       mullvad
       greetd
       hibernate
+      scx
     ];
 
     nixos = {

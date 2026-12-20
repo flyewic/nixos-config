@@ -1,9 +1,5 @@
 {
-  # From nixos-generate-config on kolbo. disko owns fileSystems and swap.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-  # ~60M per generation; keep the 1G ESP from filling.
-  boot.loader.systemd-boot.configurationLimit = 5;
+  # From nixos-generate-config on kolbo. disko owns fileSystems and swap; den.aspects.boot owns the loader.
   boot.initrd.availableKernelModules = [
     "xhci_pci"
     "thunderbolt"

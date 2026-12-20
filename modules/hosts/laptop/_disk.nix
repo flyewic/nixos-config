@@ -25,7 +25,10 @@
             name = "cryptroot";
             # disko asks for this passphrase twice while formatting. The initrd
             # asks again at boot. It is not stored in the repo.
-            settings.allowDiscards = true;
+            settings = {
+              allowDiscards = true;
+              bypassWorkqueues = true;
+            };
             content = {
               type = "btrfs";
               extraArgs = [ "-f" ];
@@ -46,7 +49,10 @@
                 };
                 "/home" = {
                   mountpoint = "/home";
-                  mountOptions = [ "compress=zstd" ];
+                  mountOptions = [
+                    "compress=zstd"
+                    "noatime"
+                  ];
                 };
                 # TODO: swap subvolume, sized to this machine's RAM.
                 # disko only accepts a size like 32G, so the subvolume waits for that number.

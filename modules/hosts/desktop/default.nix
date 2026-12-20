@@ -12,6 +12,7 @@ in
 
   den.aspects.desktop = {
     includes = with den.aspects; [
+      boot
       disko
       preset-workstation
     ];

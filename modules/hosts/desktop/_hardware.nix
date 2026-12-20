@@ -1,8 +1,6 @@
 {
-  # TODO: replace with nixos-generate-config, or import a nixos-hardware profile.
+  # TODO: replace with `malm run facter desktop` and `hardware.facter.reportPath = ./_facter.json;`.
   # virtio modules let the same file boot a QEMU VM before the generated file exists.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
   boot.initrd.availableKernelModules = [
     "nvme"
     "xhci_pci"

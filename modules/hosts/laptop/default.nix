@@ -15,6 +15,7 @@ in
 
   den.aspects.laptop = {
     includes = with den.aspects; [
+      boot
       disko
       preset-laptop
     ];

@@ -1,7 +1,5 @@
 {
-  # TODO: replace with nixos-generate-config, or import a nixos-hardware profile.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
+  # TODO: replace with `malm run facter laptop` and `hardware.facter.reportPath = ./_facter.json;`.
   boot.initrd.availableKernelModules = [
     "nvme"
     "xhci_pci"
