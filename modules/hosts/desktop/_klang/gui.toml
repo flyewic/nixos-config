@@ -1,0 +1,10 @@
+view = "mixer"
+density = "broadcast"
+port_grouping = "bundled"
+fx_floating = true
+folded_chains = ["alsa_input.usb-3142_fifine_Microphone-00.analog-stereo"]
+
+[window]
+width = 1106
+height = 913
+maximized = false

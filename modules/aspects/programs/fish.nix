@@ -10,29 +10,9 @@ let
 in
 {
   # Standalone portable Fish wrapper (`nix run .#fish` works anywhere with
-  # custom functions, zoxide, fzf, bat, gwt, and fwt baked in).
+  # custom functions, zoxide, fzf, bat, delta, and worktrunk baked in).
   flake.wrappers.fish =
     { pkgs, wlib, ... }:
-    let
-      gwt = pkgs.writeShellApplication {
-        name = "gwt";
-        runtimeInputs = with pkgs; [
-          coreutils
-          git
-        ];
-        text = builtins.readFile ./fish/gwt.sh;
-      };
-      fwt = pkgs.writeShellApplication {
-        name = "fwt";
-        runtimeInputs = with pkgs; [
-          coreutils
-          fzf
-          gawk
-          git
-        ];
-        text = builtins.readFile ./fish/fwt.sh;
-      };
-    in
     {
       imports = [ wlib.wrapperModules.fish ];
 
@@ -42,13 +22,13 @@ in
 
       runtimePkgs = with pkgs; [
         bat
+        delta
         fzf
         nix-your-shell
         pkgs."flow-control"
         starship
+        worktrunk
         zoxide
-        gwt
-        fwt
       ];
 
       configFile.content = ''
@@ -68,6 +48,9 @@ in
           end
           if command -q malm
             malm activate fish | source
+          end
+          if command -q wt
+            complete --keep-order --exclusive --command wt --arguments '(test -n "$WORKTRUNK_BIN"; or set -l WORKTRUNK_BIN (type -P wt 2>/dev/null); and COMPLETE=fish $WORKTRUNK_BIN -- (commandline --current-process --tokenize --cut-at-cursor) (commandline --current-token))'
           end
         end
       '';

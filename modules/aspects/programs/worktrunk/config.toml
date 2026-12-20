@@ -1,0 +1,13 @@
+worktree-path = "~/Projects/.worktrees/{{ repo }}/{{ branch | sanitize }}"
+
+[switch.picker]
+pager = "delta --paging=never --width=$COLUMNS"
+
+[post-start]
+# Reflink gitignored caches (target/, node_modules/, .env) on btrfs for warm builds.
+# Add --require-include if you prefer per-repo opt-in via .worktreeinclude.
+copy = "wt step copy-ignored"
+
+[post-remove]
+# Trim stale global Cargo caches in the background after removing a Rust worktree.
+cargo-cache = "test -f Cargo.toml && cargo-cache --autoclean || true"

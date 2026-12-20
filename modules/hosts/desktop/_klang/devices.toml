@@ -1,0 +1,191 @@
+[devices.headset]
+kind = "sink"
+node_name = "alsa_output.usb-Audeze_LLC_Audeze_Maxwell_Dongle*.analog-stereo"
+fallback = ["speakers", "headphones"]
+
+[[devices.headset.dsp_chain]]
+slot_id = "slot-1"
+effect = "parametric_eq"
+bypassed = false
+
+[devices.headset.dsp_chain.params]
+preamp_db = -2.5
+
+[[devices.headset.dsp_chain.params.bands]]
+enabled = true
+kind = "low-shelf"
+freq_hz = 105.0
+gain_db = 1.48
+q = 0.7
+
+[[devices.headset.dsp_chain.params.bands]]
+enabled = true
+kind = "peaking"
+freq_hz = 1533.9
+gain_db = -0.83
+q = 3.47
+
+[[devices.headset.dsp_chain.params.bands]]
+enabled = true
+kind = "peaking"
+freq_hz = 2199.6
+gain_db = 0.8
+q = 3.48
+
+[[devices.headset.dsp_chain.params.bands]]
+enabled = true
+kind = "peaking"
+freq_hz = 2759.5
+gain_db = -3.07
+q = 6.0
+
+[[devices.headset.dsp_chain.params.bands]]
+enabled = true
+kind = "peaking"
+freq_hz = 3602.0
+gain_db = -1.0
+q = 4.71
+
+[[devices.headset.dsp_chain.params.bands]]
+enabled = true
+kind = "peaking"
+freq_hz = 4222.0
+gain_db = 1.2
+q = 6.0
+
+[[devices.headset.dsp_chain.params.bands]]
+enabled = true
+kind = "peaking"
+freq_hz = 4813.5
+gain_db = 3.1
+q = 3.76
+
+[[devices.headset.dsp_chain.params.bands]]
+enabled = true
+kind = "peaking"
+freq_hz = 5712.6
+gain_db = -4.6
+q = 1.7
+
+[[devices.headset.dsp_chain.params.bands]]
+enabled = true
+kind = "peaking"
+freq_hz = 8547.8
+gain_db = -2.6
+q = 2.59
+
+[[devices.headset.dsp_chain.params.bands]]
+enabled = true
+kind = "high-shelf"
+freq_hz = 10000.0
+gain_db = -4.4
+q = 0.7
+
+[devices.speakers]
+kind = "sink"
+node_name = "alsa_output.usb-Generic_USB_Audio*Speaker*"
+
+[devices.headphones]
+kind = "sink"
+node_name = "alsa_output.usb-Generic_USB_Audio*Headphones*"
+
+[devices.mic]
+kind = "source"
+node_name = "alsa_input.usb-3142_fifine_Microphone*"
+
+[[devices.mic.dsp_chain]]
+slot_id = "slot-1"
+effect = "noise_suppression"
+bypassed = false
+
+[devices.mic.dsp_chain.params]
+vad_threshold = 0.0
+mix = 1.0
+
+[[devices.mic.dsp_chain]]
+slot_id = "slot-2"
+effect = "noise_gate"
+bypassed = false
+
+[devices.mic.dsp_chain.params]
+threshold_db = -48.0
+ratio = 10.0
+attack_ms = 1.0
+hold_ms = 200.0
+release_ms = 350.0
+
+[[devices.mic.dsp_chain]]
+slot_id = "slot-3"
+effect = "compressor"
+bypassed = false
+
+[devices.mic.dsp_chain.params]
+threshold_db = -20.0
+ratio = 4.0
+knee_db = 6.0
+attack_ms = 5.0
+release_ms = 75.0
+makeup_db = 0.0
+
+[[devices.mic.dsp_chain]]
+slot_id = "slot-4"
+effect = "limiter"
+bypassed = false
+
+[devices.mic.dsp_chain.params]
+ceiling_db = -1.0
+release_ms = 5.0
+
+[[devices.mic.dsp_chain]]
+slot_id = "slot-5"
+effect = "parametric_eq"
+bypassed = false
+
+[devices.mic.dsp_chain.params]
+preamp_db = 0.0
+
+[[devices.mic.dsp_chain.params.bands]]
+enabled = true
+kind = "high-pass"
+freq_hz = 50.0
+gain_db = 0.0
+q = 0.7
+
+[[devices.mic.dsp_chain.params.bands]]
+enabled = true
+kind = "low-shelf"
+freq_hz = 90.0
+gain_db = 9.71
+q = 0.7
+
+[[devices.mic.dsp_chain.params.bands]]
+enabled = true
+kind = "peaking"
+freq_hz = 425.0
+gain_db = -6.13
+q = 1.0
+
+[[devices.mic.dsp_chain.params.bands]]
+enabled = true
+kind = "peaking"
+freq_hz = 3500.0
+gain_db = -1.23
+q = 0.7
+
+[[devices.mic.dsp_chain.params.bands]]
+enabled = true
+kind = "high-shelf"
+freq_hz = 9000.0
+gain_db = 5.42
+q = 0.7
+
+[[devices.mic.dsp_chain]]
+slot_id = "slot-6"
+effect = "de_esser"
+bypassed = false
+
+[devices.mic.dsp_chain.params]
+threshold_db = -20.0
+freq_hz = 5000.0
+ratio = 5.0
+max_reduction_db = 12.0

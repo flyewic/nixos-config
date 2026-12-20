@@ -1,0 +1,688 @@
+enabled_ports = ["SZ-MINICONTROL MIDI 1"]
+idle_deadband = 2
+
+[[bindings]]
+id = "midi-1"
+label = "Desktop Fader"
+enabled = true
+
+[bindings.matcher]
+type = "cc"
+channel = 0
+controller = 3
+
+[bindings.action]
+type = "gain"
+target = "desktop"
+min_db = -60.0
+max_db = 12.0
+taper = "audio_db"
+takeover = "immediate"
+
+[[bindings]]
+id = "midi-2"
+label = "Desktop Bass"
+enabled = true
+
+[bindings.matcher]
+type = "cc"
+channel = 0
+controller = 14
+
+[bindings.action]
+type = "dsp_param"
+target = "desktop"
+slot_id = "slot-1"
+param = "band.0.gain_db"
+min = -12.0
+max = 12.0
+takeover = "pickup"
+
+[[bindings]]
+id = "midi-3"
+label = "Desktop Mute"
+enabled = true
+
+[bindings.matcher]
+type = "cc"
+channel = 0
+controller = 23
+
+[bindings.action]
+type = "mute"
+target = "desktop"
+mode = "toggle"
+
+[[bindings]]
+id = "midi-4"
+label = "Comms Fader"
+enabled = true
+
+[bindings.matcher]
+type = "cc"
+channel = 0
+controller = 4
+
+[bindings.action]
+type = "gain"
+target = "comms"
+min_db = -60.0
+max_db = 12.0
+taper = "audio_db"
+takeover = "immediate"
+
+[[bindings]]
+id = "midi-5"
+label = "Comms Bass"
+enabled = true
+
+[bindings.matcher]
+type = "cc"
+channel = 0
+controller = 15
+
+[bindings.action]
+type = "dsp_param"
+target = "comms"
+slot_id = "slot-1"
+param = "band.0.gain_db"
+min = -12.0
+max = 12.0
+takeover = "pickup"
+
+[[bindings]]
+id = "midi-6"
+label = "Comms Mute"
+enabled = true
+
+[bindings.matcher]
+type = "cc"
+channel = 0
+controller = 24
+
+[bindings.action]
+type = "mute"
+target = "comms"
+mode = "toggle"
+
+[[bindings]]
+id = "midi-7"
+label = "Music Fader"
+enabled = true
+
+[bindings.matcher]
+type = "cc"
+channel = 0
+controller = 5
+
+[bindings.action]
+type = "gain"
+target = "music"
+min_db = -60.0
+max_db = 12.0
+taper = "audio_db"
+takeover = "immediate"
+
+[[bindings]]
+id = "midi-8"
+label = "Music Bass"
+enabled = true
+
+[bindings.matcher]
+type = "cc"
+channel = 0
+controller = 16
+
+[bindings.action]
+type = "dsp_param"
+target = "music"
+slot_id = "slot-1"
+param = "band.0.gain_db"
+min = -12.0
+max = 12.0
+takeover = "pickup"
+
+[[bindings]]
+id = "midi-9"
+label = "Music Mute"
+enabled = true
+
+[bindings.matcher]
+type = "cc"
+channel = 0
+controller = 25
+
+[bindings.action]
+type = "mute"
+target = "music"
+mode = "toggle"
+
+[[bindings]]
+id = "midi-10"
+label = "Output L/R Balance"
+enabled = true
+
+[bindings.matcher]
+type = "cc"
+channel = 0
+controller = 9
+
+[bindings.action]
+type = "pan"
+target = "master"
+takeover = "pickup"
+
+[[bindings]]
+id = "midi-11"
+label = "Undo (Rew)"
+enabled = true
+
+[bindings.matcher]
+type = "cc"
+channel = 0
+controller = 47
+
+[bindings.action]
+type = "undo"
+
+[[bindings]]
+id = "midi-12"
+label = "Redo (FF)"
+enabled = true
+
+[bindings.matcher]
+type = "cc"
+channel = 0
+controller = 48
+
+[bindings.action]
+type = "redo"
+
+[[bindings]]
+id = "midi-13"
+enabled = true
+device = "SZ-MINICONTROL MIDI 1"
+
+[bindings.matcher]
+type = "cc"
+channel = 0
+controller = 6
+
+[bindings.action]
+type = "gain"
+target = "master"
+min_db = -60.0
+max_db = 12.0
+taper = "audio_db"
+takeover = "immediate"
+
+[bindings.control]
+surface = "subzero-minicontrol"
+control = "fader-4"
+
+[[surfaces]]
+id = "subzero-minicontrol"
+name = "SubZero MiniControl"
+port_match = "SZ-MINICONTROL*"
+device = "SZ-MINICONTROL MIDI 1"
+
+[[surfaces.control]]
+id = "left-btn-1"
+label = "L1"
+kind = "button"
+col = 0
+row = 0
+confirmed = true
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 67
+
+[[surfaces.control]]
+id = "master-knob"
+label = "Master"
+kind = "knob"
+col = 1
+row = 0
+confirmed = false
+
+[[surfaces.control]]
+id = "left-btn-2"
+label = "L2"
+kind = "button"
+col = 2
+row = 0
+confirmed = true
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 64
+
+[[surfaces.control]]
+id = "crossfader"
+label = "A / B"
+kind = "fader"
+col = 0
+row = 1
+col_span = 3
+confirmed = true
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 9
+
+[[surfaces.control]]
+id = "bank-btn-1"
+label = "1"
+kind = "button"
+col = 1
+row = 3
+confirmed = true
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 1
+
+[[surfaces.control]]
+id = "bank-btn-2"
+label = "2"
+kind = "button"
+col = 2
+row = 3
+confirmed = true
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 2
+
+[[surfaces.control]]
+id = "knob-1"
+kind = "knob"
+col = 3
+row = 0
+confirmed = true
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 14
+
+[[surfaces.control]]
+id = "fader-1"
+kind = "fader"
+col = 3
+row = 1
+confirmed = true
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 3
+
+[[surfaces.control]]
+id = "button-1"
+kind = "button"
+col = 3
+row = 2
+confirmed = true
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 23
+
+[[surfaces.control]]
+id = "knob-2"
+kind = "knob"
+col = 4
+row = 0
+confirmed = true
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 15
+
+[[surfaces.control]]
+id = "fader-2"
+kind = "fader"
+col = 4
+row = 1
+confirmed = true
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 4
+
+[[surfaces.control]]
+id = "button-2"
+kind = "button"
+col = 4
+row = 2
+confirmed = true
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 24
+
+[[surfaces.control]]
+id = "knob-3"
+kind = "knob"
+col = 5
+row = 0
+confirmed = true
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 16
+
+[[surfaces.control]]
+id = "fader-3"
+kind = "fader"
+col = 5
+row = 1
+confirmed = true
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 5
+
+[[surfaces.control]]
+id = "button-3"
+kind = "button"
+col = 5
+row = 2
+confirmed = true
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 25
+
+[[surfaces.control]]
+id = "knob-4"
+kind = "knob"
+col = 6
+row = 0
+confirmed = true
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 17
+
+[[surfaces.control]]
+id = "fader-4"
+kind = "fader"
+col = 6
+row = 1
+confirmed = true
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 6
+
+[[surfaces.control]]
+id = "button-4"
+kind = "button"
+col = 6
+row = 2
+confirmed = true
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 26
+
+[[surfaces.control]]
+id = "knob-5"
+kind = "knob"
+col = 7
+row = 0
+confirmed = false
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 18
+
+[[surfaces.control]]
+id = "fader-5"
+kind = "fader"
+col = 7
+row = 1
+confirmed = false
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 7
+
+[[surfaces.control]]
+id = "button-5"
+kind = "button"
+col = 7
+row = 2
+confirmed = false
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 27
+
+[[surfaces.control]]
+id = "knob-6"
+kind = "knob"
+col = 8
+row = 0
+confirmed = false
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 19
+
+[[surfaces.control]]
+id = "fader-6"
+kind = "fader"
+col = 8
+row = 1
+confirmed = false
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 8
+
+[[surfaces.control]]
+id = "button-6"
+kind = "button"
+col = 8
+row = 2
+confirmed = false
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 28
+
+[[surfaces.control]]
+id = "knob-7"
+kind = "knob"
+col = 9
+row = 0
+confirmed = false
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 20
+
+[[surfaces.control]]
+id = "fader-7"
+kind = "fader"
+col = 9
+row = 1
+confirmed = false
+
+[[surfaces.control]]
+id = "button-7"
+kind = "button"
+col = 9
+row = 2
+confirmed = false
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 29
+
+[[surfaces.control]]
+id = "knob-8"
+kind = "knob"
+col = 10
+row = 0
+confirmed = false
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 21
+
+[[surfaces.control]]
+id = "fader-8"
+kind = "fader"
+col = 10
+row = 1
+confirmed = false
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 10
+
+[[surfaces.control]]
+id = "button-8"
+kind = "button"
+col = 10
+row = 2
+confirmed = false
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 30
+
+[[surfaces.control]]
+id = "knob-9"
+kind = "knob"
+col = 11
+row = 0
+confirmed = false
+
+[[surfaces.control]]
+id = "fader-9"
+kind = "fader"
+col = 11
+row = 1
+confirmed = false
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 11
+
+[[surfaces.control]]
+id = "button-9"
+kind = "button"
+col = 11
+row = 2
+confirmed = false
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 31
+
+[[surfaces.control]]
+id = "loop"
+label = "⟳"
+kind = "button"
+col = 6
+row = 3
+confirmed = true
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 47
+
+[[surfaces.control]]
+id = "rewind"
+label = "◀◀"
+kind = "button"
+col = 7
+row = 3
+confirmed = false
+
+[[surfaces.control]]
+id = "forward"
+label = "▶▶"
+kind = "button"
+col = 8
+row = 3
+confirmed = false
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 48
+
+[[surfaces.control]]
+id = "stop"
+label = "■"
+kind = "button"
+col = 9
+row = 3
+confirmed = false
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 46
+
+[[surfaces.control]]
+id = "play"
+label = "▶"
+kind = "button"
+col = 10
+row = 3
+confirmed = false
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 45
+
+[[surfaces.control]]
+id = "record"
+label = "●"
+kind = "button"
+col = 11
+row = 3
+confirmed = false
+
+[surfaces.control.matcher]
+type = "cc"
+channel = 0
+controller = 44

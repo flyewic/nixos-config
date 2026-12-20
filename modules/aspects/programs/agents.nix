@@ -13,19 +13,7 @@ in
   };
 
   den.aspects.agents.hjem =
-    { config, pkgs, ... }:
-    let
-      agyStatusline = pkgs.writeShellApplication {
-        name = "agy-statusline";
-        runtimeInputs = [
-          pkgs.coreutils
-          pkgs.gnused
-          pkgs.jq
-          pkgs.sqlite
-        ];
-        text = builtins.readFile ./agents/agy-statusline.sh;
-      };
-    in
+    { config, ... }:
     {
       agents = {
         enable = true;
@@ -69,12 +57,6 @@ in
               ];
               runningLightSpeed = "fast";
               showFeedbackSurvey = false;
-              statusLine = {
-                type = "command";
-                command = "${agyStatusline}/bin/agy-statusline";
-                enabled = true;
-                stack_with_default = true;
-              };
               toolPermission = "always-proceed";
               trustedWorkspaces = [
                 "${config.directory}/Projects"

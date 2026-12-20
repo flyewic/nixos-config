@@ -19,6 +19,5 @@
     mullvad
     greetd
     hibernate
-    easyeffects
   ];
 }

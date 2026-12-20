@@ -72,6 +72,21 @@ stdenv.mkDerivation rec {
     runHook postInstall
   '';
 
+  postPhases = [ "generateSkillPhase" ];
+  generateSkillPhase = ''
+    mkdir -p "$out/share/klang/skills/klang"
+    {
+      cat <<'EOF'
+    ---
+    name: klang
+    description: Control klangd PipeWire audio routing, virtual sinks/sources, mixer controls, profiles, DSP effects, AutoEQ, and Luau scripts via the `klang` CLI. Use when managing audio routing, volumes, profiles, or PipeWire DSP on a host running klangd.
+    ---
+
+    EOF
+      "$out/bin/klang" --skill
+    } > "$out/share/klang/skills/klang/SKILL.md"
+  '';
+
   meta = {
     description = "Daemon-first Linux PipeWire audio router, virtual device manager, and real-time DSP platform";
     homepage = "https://github.com/flyewic/klang";

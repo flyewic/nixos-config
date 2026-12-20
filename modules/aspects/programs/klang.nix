@@ -40,9 +40,12 @@
     hjem =
       { pkgs, ... }:
       let
+        klang = self.packages.${pkgs.stdenv.hostPlatform.system}.klang;
         toml = pkgs.formats.toml { };
       in
       {
+        agents.skills.klang = "${klang}/share/klang/skills/klang";
+
         xdg.data.files = {
           "noctalia/plugins/klang/plugin.toml".source = ./klang/noctalia-plugin/plugin.toml;
           "noctalia/plugins/klang/widget.luau".source = ./klang/noctalia-plugin/widget.luau;

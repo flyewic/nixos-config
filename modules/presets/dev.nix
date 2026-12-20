@@ -6,15 +6,18 @@
       zsh
       nushell
       git
+      worktrunk
       starship
       neovim
       zed
       zol
       opencode
+      openshell
       antigravity-cli
       agents
       devtools
       devenv
+      podman
       malm
       sublime
       kate

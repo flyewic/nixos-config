@@ -20,5 +20,30 @@ in
       ./_disk.nix
       ./_hardware.nix
     ];
+
+    hjem = {
+      xdg.config.files = {
+        "klang/config.toml" = {
+          source = ./_klang/config.toml;
+          type = "copy";
+        };
+        "klang/devices.toml" = {
+          source = ./_klang/devices.toml;
+          type = "copy";
+        };
+        "klang/gui.toml" = {
+          source = ./_klang/gui.toml;
+          type = "copy";
+        };
+        "klang/midi.toml" = {
+          source = ./_klang/midi.toml;
+          type = "copy";
+        };
+        "klang/profiles/default.toml" = {
+          source = ./_klang/profiles/default.toml;
+          type = "copy";
+        };
+      };
+    };
   };
 }

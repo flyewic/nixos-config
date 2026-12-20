@@ -1,0 +1,352 @@
+[[virtual_nodes]]
+id = "desktop"
+label = "Desktop"
+kind = "sink"
+channels = 2
+color = "sky"
+gain_db = -8.1
+pan = 0.0
+muted = false
+solo = false
+mono = false
+
+[virtual_nodes.sends]
+master = 0.0
+
+[[virtual_nodes.dsp_chain]]
+slot_id = "slot-1"
+effect = "parametric_eq"
+bypassed = false
+
+[virtual_nodes.dsp_chain.params]
+preamp_db = 0.0
+
+[[virtual_nodes.dsp_chain.params.bands]]
+channel = "both"
+enabled = true
+freq_hz = 105.0
+gain_db = 0.0
+kind = "low-shelf"
+q = 0.699999988079071
+
+[[virtual_nodes]]
+id = "comms"
+label = "Comms"
+kind = "sink"
+channels = 2
+color = "violet"
+gain_db = -8.6
+pan = 0.0
+muted = false
+solo = false
+mono = false
+
+[virtual_nodes.sends]
+master = 0.0
+
+[[virtual_nodes.dsp_chain]]
+slot_id = "slot-1"
+effect = "parametric_eq"
+bypassed = false
+
+[virtual_nodes.dsp_chain.params]
+preamp_db = 0.0
+
+[[virtual_nodes.dsp_chain.params.bands]]
+channel = "both"
+enabled = true
+freq_hz = 105.0
+gain_db = 0.0
+kind = "low-shelf"
+q = 0.699999988079071
+
+[[virtual_nodes]]
+id = "music"
+label = "Music"
+kind = "sink"
+channels = 2
+color = "emerald"
+gain_db = -7.445221
+pan = 0.0
+muted = false
+solo = false
+mono = false
+
+[virtual_nodes.sends]
+master = 0.0
+
+[[virtual_nodes.dsp_chain]]
+slot_id = "slot-1"
+effect = "parametric_eq"
+bypassed = false
+
+[virtual_nodes.dsp_chain.params]
+preamp_db = 0.0
+
+[[virtual_nodes.dsp_chain.params.bands]]
+channel = "both"
+enabled = true
+freq_hz = 105.0
+gain_db = 0.0
+kind = "low-shelf"
+q = 0.699999988079071
+
+[[virtual_nodes]]
+id = "master"
+label = "Master Out"
+kind = "sink"
+channels = 2
+color = "amber"
+gain_db = -0.5
+pan = -0.4173228
+muted = false
+solo = false
+mono = false
+dsp_chain = []
+
+[virtual_nodes.sends]
+headset = 0.0
+
+[[rules]]
+id = "rule-1"
+match_field = "app_name"
+pattern = "*goofcord*"
+target = "comms"
+
+[[rules]]
+id = "rule-2"
+match_field = "binary"
+pattern = "*goofcord*"
+target = "comms"
+
+[[rules]]
+id = "rule-3"
+match_field = "app_name"
+pattern = "*spotify*"
+target = "music"
+
+[[rules]]
+id = "rule-4"
+match_field = "binary"
+pattern = "*spotify*"
+target = "music"
+
+[[rules]]
+id = "rule-5"
+match_field = "media_role"
+pattern = "Music"
+target = "music"
+
+[[rules]]
+id = "rule-6"
+match_field = "media_role"
+pattern = "Communication"
+target = "comms"
+
+[[rules]]
+id = "rule-7"
+match_field = "app_name"
+pattern = "Signal"
+target = "comms"
+
+[[rules]]
+id = "rule-8"
+match_field = "binary"
+pattern = "Signal"
+target = "comms"
+
+[[device_fx]]
+node_name = "alsa_input.usb-3142_fifine_Microphone-00.analog-stereo"
+
+[[device_fx.dsp_chain]]
+slot_id = "slot-1"
+effect = "noise_suppression"
+bypassed = false
+
+[device_fx.dsp_chain.params]
+mix = 1.0
+vad_threshold = 0.0
+
+[[device_fx.dsp_chain]]
+slot_id = "slot-2"
+effect = "noise_gate"
+bypassed = false
+
+[device_fx.dsp_chain.params]
+attack_ms = 1.0
+hold_ms = 200.0
+ratio = 10.0
+release_ms = 350.0
+threshold_db = -48.0
+
+[[device_fx.dsp_chain]]
+slot_id = "slot-3"
+effect = "compressor"
+bypassed = false
+
+[device_fx.dsp_chain.params]
+attack_ms = 5.0
+knee_db = 6.0
+makeup_db = 0.0
+ratio = 4.0
+release_ms = 75.0
+threshold_db = -20.0
+
+[[device_fx.dsp_chain]]
+slot_id = "slot-4"
+effect = "limiter"
+bypassed = false
+
+[device_fx.dsp_chain.params]
+ceiling_db = -1.0
+release_ms = 5.0
+
+[[device_fx.dsp_chain]]
+slot_id = "slot-5"
+effect = "parametric_eq"
+bypassed = false
+
+[device_fx.dsp_chain.params]
+preamp_db = 0.0
+
+[[device_fx.dsp_chain.params.bands]]
+channel = "both"
+enabled = true
+freq_hz = 50.0
+gain_db = 0.0
+kind = "high-pass"
+q = 0.699999988079071
+
+[[device_fx.dsp_chain.params.bands]]
+channel = "both"
+enabled = true
+freq_hz = 90.0
+gain_db = 9.710000038146973
+kind = "low-shelf"
+q = 0.699999988079071
+
+[[device_fx.dsp_chain.params.bands]]
+channel = "both"
+enabled = true
+freq_hz = 425.0
+gain_db = -6.130000114440918
+kind = "peaking"
+q = 1.0
+
+[[device_fx.dsp_chain.params.bands]]
+channel = "both"
+enabled = true
+freq_hz = 3500.0
+gain_db = -1.2300000190734863
+kind = "peaking"
+q = 0.699999988079071
+
+[[device_fx.dsp_chain.params.bands]]
+channel = "both"
+enabled = true
+freq_hz = 9000.0
+gain_db = 5.420000076293945
+kind = "high-shelf"
+q = 0.699999988079071
+
+[[device_fx.dsp_chain]]
+slot_id = "slot-6"
+effect = "de_esser"
+bypassed = true
+
+[device_fx.dsp_chain.params]
+freq_hz = 5000.0
+max_reduction_db = 12.0
+ratio = 5.0
+threshold_db = -20.0
+
+[[device_fx]]
+node_name = "alsa_output.usb-Audeze_LLC_Audeze_Maxwell_Dongle_0000000000000000-01.analog-stereo"
+
+[[device_fx.dsp_chain]]
+slot_id = "slot-1"
+effect = "parametric_eq"
+bypassed = false
+
+[device_fx.dsp_chain.params]
+preamp_db = -2.5
+
+[[device_fx.dsp_chain.params.bands]]
+channel = "both"
+enabled = true
+freq_hz = 123.0
+gain_db = 9.899999618530273
+kind = "low-shelf"
+q = 0.699999988079071
+
+[[device_fx.dsp_chain.params.bands]]
+channel = "both"
+enabled = true
+freq_hz = 1533.9000244140625
+gain_db = -0.8299999833106995
+kind = "peaking"
+q = 3.4700000286102295
+
+[[device_fx.dsp_chain.params.bands]]
+channel = "both"
+enabled = true
+freq_hz = 2199.60009765625
+gain_db = 0.800000011920929
+kind = "peaking"
+q = 3.4800000190734863
+
+[[device_fx.dsp_chain.params.bands]]
+channel = "both"
+enabled = true
+freq_hz = 2812.0
+gain_db = -1.100000023841858
+kind = "peaking"
+q = 6.0
+
+[[device_fx.dsp_chain.params.bands]]
+channel = "both"
+enabled = true
+freq_hz = 3602.0
+gain_db = -1.0
+kind = "peaking"
+q = 4.710000038146973
+
+[[device_fx.dsp_chain.params.bands]]
+channel = "both"
+enabled = true
+freq_hz = 4222.0
+gain_db = 1.2000000476837158
+kind = "peaking"
+q = 6.0
+
+[[device_fx.dsp_chain.params.bands]]
+channel = "both"
+enabled = true
+freq_hz = 5059.0
+gain_db = 0.8999999761581421
+kind = "peaking"
+q = 3.759999990463257
+
+[[device_fx.dsp_chain.params.bands]]
+channel = "both"
+enabled = true
+freq_hz = 5854.0
+gain_db = -0.6000000238418579
+kind = "peaking"
+q = 1.7000000476837158
+
+[[device_fx.dsp_chain.params.bands]]
+channel = "both"
+enabled = true
+freq_hz = 8312.0
+gain_db = -0.6000000238418579
+kind = "peaking"
+q = 2.5899999141693115
+
+[[device_fx.dsp_chain.params.bands]]
+channel = "both"
+enabled = true
+freq_hz = 14236.0
+gain_db = 1.2000000476837158
+kind = "high-shelf"
+q = 0.699999988079071
