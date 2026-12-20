@@ -16,9 +16,14 @@
             columns = 100;
             lines = 30;
           };
+          padding = {
+            x = 8;
+            y = 8;
+          };
           dynamic_padding = true;
-          decorations = "Full";
+          decorations = "None";
           opacity = 0.8;
+          blur = true;
           class = {
             instance = "Alacritty";
             general = "Alacritty";
@@ -26,28 +31,28 @@
         };
 
         scrolling = {
-          history = 10000;
+          history = 20000;
           multiplier = 3;
         };
 
         font = {
           normal = {
-            family = "monospace";
+            family = "JetBrainsMono Nerd Font";
             style = "Regular";
           };
           bold = {
-            family = "monospace";
+            family = "JetBrainsMono Nerd Font";
             style = "Bold";
           };
           italic = {
-            family = "monospace";
+            family = "JetBrainsMono Nerd Font";
             style = "Italic";
           };
           bold_italic = {
-            family = "monospace";
+            family = "JetBrainsMono Nerd Font";
             style = "Bold Italic";
           };
-          size = 12.0;
+          size = 13.0;
         };
 
         colors = {
@@ -61,11 +66,10 @@
 
         cursor = {
           style = {
-            shape = "Underline";
+            shape = "Block";
             blinking = "Off";
           };
           unfocused_hollow = true;
-          thickness = 0.15;
         };
 
         mouse = {

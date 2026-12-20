@@ -20,6 +20,7 @@
       micro
       vim
       foot
+      alacritty
       zellij
       herdr
     ];

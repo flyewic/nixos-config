@@ -338,11 +338,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797725132,
-        "narHash": "sha256-ksHEPa03Cl+zh6XzbVBut1tpbofkxdQZXKGyulDrnVc=",
+        "lastModified": 1797727232,
+        "narHash": "sha256-KDuNECDjyOmanKjSZZlwYSX0PC/m7KI1xea1YZxYMbg=",
         "owner": "flyewic",
         "repo": "nix-agents",
-        "rev": "8ad2eab86e83310e1db655d63b867354349259ee",
+        "rev": "2a5b32ab1fae0d28e895ac0f127cfedcb977285a",
         "type": "github"
       },
       "original": {
