@@ -47,7 +47,6 @@ in
       };
     }
     // mapSubDir "themes"
-    // mapSubDir "layouts"
     // mapSubDir "mods";
   };
 }

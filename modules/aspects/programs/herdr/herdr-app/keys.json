@@ -82,14 +82,5 @@
     "ctrl-shift-c": "terminal.copy",
     "ctrl-shift-v": "terminal.paste",
     "ctrl-v": "terminal.paste_image"
-  },
-  "layout:studio": {
-    "alt-f": "studio-topbar.scratch",
-    "alt-m": "studio-topbar.tools",
-    "alt-u": "studio-topbar.usage",
-    "alt-g": "studio-topbar.github",
-    "alt-o": "studio-topbar.notes",
-    "alt-a": "tab.settle",
-    "alt-p": "layout.toggle:panel"
   }
 }
