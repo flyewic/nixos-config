@@ -59,6 +59,9 @@ in
           if command -q direnv
             direnv hook fish | source
           end
+          if command -q malm
+            malm activate fish | source
+          end
         end
       '';
     };

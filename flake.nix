@@ -24,6 +24,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     import-tree.url = "github:denful/import-tree";
+    malm = {
+      url = "github:flyewic/malm";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nix-agents = {
       url = "github:flyewic/nix-agents";
       inputs.nixpkgs.follows = "nixpkgs";

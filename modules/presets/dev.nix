@@ -15,6 +15,7 @@
       agents
       devtools
       devenv
+      malm
       sublime
       kate
       micro
