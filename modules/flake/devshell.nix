@@ -16,6 +16,8 @@
           inputs.nixos-anywhere.packages.${system}.default
           inputs.malm.packages.${system}.malm
           pkgs.nh
+          pkgs.nixf-diagnose
+          pkgs.nvfetcher
           pkgs.lixPackageSets.latest.nix-eval-jobs
           pkgs.lixPackageSets.latest.nix-fast-build
         ];
