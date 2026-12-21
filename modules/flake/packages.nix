@@ -1,6 +1,6 @@
 { inputs, lib, ... }:
 let
-  packagesDir = ../packages;
+  packagesDir = ../../packages;
   entries =
     if builtins.pathExists packagesDir then
       lib.filterAttrs (

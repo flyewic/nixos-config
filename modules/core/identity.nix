@@ -1,6 +1,5 @@
 # Personal identity and defaults. Forking this repo? Edit this file and
-# modules/hosts/* — everything in modules/aspects/ and modules/presets/
-# stays generic.
+# modules/hosts/*: everything else in modules/ stays generic.
 { config, lib, ... }:
 {
   options.identity = {
