@@ -13,6 +13,10 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     den.url = "github:denful/den";
     flake-file.url = "github:denful/flake-file";
+    flake-compat = {
+      url = "https://git.lix.systems/lix-project/flake-compat/archive/main.tar.gz";
+      flake = false;
+    };
     import-tree.url = "github:denful/import-tree";
 
     hjem-rum = {

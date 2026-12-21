@@ -8,10 +8,18 @@
       url = "github:Axenide/Ambxst";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    chord = {
+      url = "github:flyewic/chord";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     den.url = "github:denful/den";
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+    flake-compat = {
+      url = "https://git.lix.systems/lix-project/flake-compat/archive/main.tar.gz";
+      flake = false;
     };
     flake-file.url = "github:denful/flake-file";
     flake-parts = {
@@ -55,10 +63,6 @@
     };
     wrappers = {
       url = "github:nix-community/nix-wrapper-modules";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    zol = {
-      url = "github:flyewic/zol-releases";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

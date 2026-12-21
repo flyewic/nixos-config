@@ -1,0 +1,47 @@
+{
+    "bibata-modern-classic": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "bibata-modern-classic",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-fTSVhk5bvvAvXnfedgspBZA7Y8cUlaeO9jBtGaO1Vtg=",
+            "type": "url",
+            "url": "https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Modern-Classic.tar.xz"
+        },
+        "version": "2.0.7"
+    },
+    "klang": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "klang",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-OOuQjYchqewDdDOYneO8maFroC0ocax2gEFTQ36W6YY=",
+            "type": "url",
+            "url": "https://github.com/flyewic/klang/releases/download/v0.3.2/klang-v0.3.2-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "version": "0.3.2"
+    },
+    "opencode-desktop": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "opencode-desktop",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-vjmWdwPIZq51uf58swvpZzFrO7qTpQZTb19X8T4/yYo=",
+            "type": "url",
+            "url": "https://github.com/anomalyco/opencode/releases/download/v2.6.6/opencode-desktop-linux-amd64.deb"
+        },
+        "version": "2.6.6"
+    }
+}

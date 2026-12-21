@@ -1,7 +1,8 @@
 {
   lib,
   stdenvNoCC,
-  fetchurl,
+  callPackage,
+  sources ? callPackage ../_sources/generated.nix { },
   python3,
   sizes ? [
     24
@@ -13,14 +14,8 @@
 let
   sizesCsv = lib.concatMapStringsSep "," toString sizes;
 in
-stdenvNoCC.mkDerivation rec {
-  pname = "bibata-modern-classic";
-  version = "2.0.7";
-
-  src = fetchurl {
-    url = "https://github.com/ful1e5/Bibata_Cursor/releases/download/v${version}/Bibata-Modern-Classic.tar.xz";
-    hash = "sha256-fTSVhk5bvvAvXnfedgspBZA7Y8cUlaeO9jBtGaO1Vtg=";
-  };
+stdenvNoCC.mkDerivation {
+  inherit (sources.bibata-modern-classic) pname version src;
 
   nativeBuildInputs = [ python3 ];
 

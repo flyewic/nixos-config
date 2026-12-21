@@ -1,0 +1,115 @@
+name: Update flake inputs and custom packages
+
+on:
+  schedule:
+    # Weekly on Monday at 06:00 UTC
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: weekly-update
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+            access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}
+
+      - name: Update custom packages with nvfetcher
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '[keys]\ngithub = "%s"\n' "$GITHUB_TOKEN" > /tmp/nvchecker-keys.toml
+          nix develop -c nvfetcher \
+            -c nvfetcher.toml \
+            -o packages/_sources \
+            -k /tmp/nvchecker-keys.toml \
+            -l /tmp/nvfetcher-changelog.txt
+          rm -f /tmp/nvchecker-keys.toml
+
+      - name: Update flake.lock
+        run: nix flake update
+
+      - name: Format Nix files
+        run: nix fmt
+
+      - name: Check for changes
+        id: diff
+        run: |
+          if git diff --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run flake checks
+        if: steps.diff.outputs.changed == 'true'
+        run: nix flake check
+
+      - name: Build custom packages
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          nix build --no-link \
+            .#bibata-modern-classic \
+            .#klang \
+            .#opencode-desktop
+
+      - name: Generate PR summary
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          {
+            echo "Automated weekly dependency update."
+            echo ""
+
+            if [ -s /tmp/nvfetcher-changelog.txt ]; then
+              echo "### Custom packages (nvfetcher)"
+              echo ""
+              sed 's/^/- /' /tmp/nvfetcher-changelog.txt
+              echo ""
+            fi
+
+            lock_diff="$(
+              jq -r --slurpfile old <(git show HEAD:flake.lock) '
+                . as $new
+                | $old[0] as $o
+                | $new.nodes[$new.root].inputs
+                | to_entries | sort_by(.key)[]
+                | select(.value | type == "string")
+                | .key as $name
+                | ($o.nodes[.value].locked.rev // "") as $orev
+                | ($new.nodes[.value].locked.rev // "") as $nrev
+                | select($orev != "" and $nrev != "" and $orev != $nrev)
+                | "- `\($name)`: `\($orev[0:7])` -> `\($nrev[0:7])`"
+              ' flake.lock
+            )"
+
+            if [ -n "$lock_diff" ]; then
+              echo "### Flake inputs"
+              echo ""
+              echo "$lock_diff"
+              echo ""
+            fi
+          } > /tmp/pr-body.md
+
+      - name: Open pull request
+        if: steps.diff.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/weekly-update
+          delete-branch: true
+          commit-message: "chore(deps): update flake inputs and custom packages"
+          title: "chore(deps): update flake inputs and custom packages"
+          body-path: /tmp/pr-body.md

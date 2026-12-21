@@ -1,7 +1,8 @@
 {
   lib,
   stdenv,
-  fetchurl,
+  callPackage,
+  sources ? callPackage ../_sources/generated.nix { },
   autoPatchelfHook,
   makeWrapper,
   alsa-lib,
@@ -40,14 +41,8 @@ let
     libxrandr
   ];
 in
-stdenv.mkDerivation rec {
-  pname = "klang";
-  version = "0.3.1";
-
-  src = fetchurl {
-    url = "https://github.com/flyewic/klang/releases/download/v${version}/klang-v${version}-x86_64-unknown-linux-gnu.tar.xz";
-    sha256 = "09bc77e5e87f267b143e8b8b08d7d1be8516c29b3e7dd9f6cbf485e314f2727d";
-  };
+stdenv.mkDerivation {
+  inherit (sources.klang) pname version src;
 
   nativeBuildInputs = [
     autoPatchelfHook

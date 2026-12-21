@@ -1,7 +1,8 @@
 {
   lib,
   stdenv,
-  fetchurl,
+  callPackage,
+  sources ? callPackage ../_sources/generated.nix { },
   autoPatchelfHook,
   dpkg,
   makeWrapper,
@@ -72,13 +73,7 @@ let
   ];
 in
 stdenv.mkDerivation rec {
-  pname = "opencode-desktop";
-  version = "2.6.5";
-
-  src = fetchurl {
-    url = "https://github.com/anomalyco/opencode/releases/download/v${version}/opencode-desktop-linux-amd64.deb";
-    sha256 = "560b1c5be8e11e9564a8a824bd5def0e96f0cec218bbd4b1e8203055ade458a0";
-  };
+  inherit (sources.opencode-desktop) pname version src;
 
   nativeBuildInputs = [
     autoPatchelfHook

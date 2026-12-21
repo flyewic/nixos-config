@@ -42,6 +42,26 @@
         "type": "github"
       }
     },
+    "chord": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797855257,
+        "narHash": "sha256-M4jH5x7LGTJZoRCUhPlMCEYC6BxahMyW3Lm5c5NoVT0=",
+        "owner": "flyewic",
+        "repo": "chord",
+        "rev": "e52df6b0d28c11ebbab12753ab0cdc584104395b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "flyewic",
+        "repo": "chord",
+        "type": "github"
+      }
+    },
     "crane": {
       "locked": {
         "lastModified": 1797626930,
@@ -112,6 +132,20 @@
         "ref": "master",
         "repo": "disko",
         "type": "github"
+      }
+    },
+    "flake-compat": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1777699697,
+        "narHash": "sha256-Eg9b/rq/ECYwNwEXs5i9wHyhxNI0JrYx2srdI2uZMaQ=",
+        "rev": "382052b74656a369c5408822af3f2501e9b1af81",
+        "type": "tarball",
+        "url": "https://git.lix.systems/api/v1/repos/lix-project/flake-compat/archive/382052b74656a369c5408822af3f2501e9b1af81.tar.gz?rev=382052b74656a369c5408822af3f2501e9b1af81"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://git.lix.systems/lix-project/flake-compat/archive/main.tar.gz"
       }
     },
     "flake-file": {
@@ -216,11 +250,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797731295,
-        "narHash": "sha256-zzeHcz+LKCekjybbVZM+0ei67Sdibfq3a8FeWhNZsqI=",
+        "lastModified": 1797851847,
+        "narHash": "sha256-t+JRdCeSjRh0DZEM2HrNVyIMwTg3tPgLzIEULouLdVs=",
         "owner": "flyewic",
         "repo": "kroma",
-        "rev": "147425219e0cc31c67e46412a31190b8fa82230b",
+        "rev": "3ee29e5309efb1bfd8d83dfcdc9e50cd9333aeb2",
         "type": "github"
       },
       "original": {
@@ -238,11 +272,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1797789668,
-        "narHash": "sha256-/on4ToPQE4hvr+3jxDcLQN3MfsSQv0iy6ocb9ZDaHe8=",
+        "lastModified": 1797853684,
+        "narHash": "sha256-HQ8+3zlpo9TkTcmtIwusXrFAHPlB2RZf8bk7MGbzurk=",
         "owner": "flyewic",
         "repo": "malm",
-        "rev": "61d818ab809d24acb5f2d86ec5d7b9970dbaf8c6",
+        "rev": "7bf2117ee7eb48e0b52c9858182aa78478e5a806",
         "type": "github"
       },
       "original": {
@@ -258,11 +292,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797727232,
-        "narHash": "sha256-KDuNECDjyOmanKjSZZlwYSX0PC/m7KI1xea1YZxYMbg=",
+        "lastModified": 1797853151,
+        "narHash": "sha256-x7LYxA8CWDOFLqipLylX1aR67aiKkPIlcfZxdzETDaA=",
         "owner": "flyewic",
         "repo": "nix-agents",
-        "rev": "2a5b32ab1fae0d28e895ac0f127cfedcb977285a",
+        "rev": "bd5a2604815ca63b9ed348b80533a131dea4d419",
         "type": "github"
       },
       "original": {
@@ -413,8 +447,10 @@
     "root": {
       "inputs": {
         "ambxst": "ambxst",
+        "chord": "chord",
         "den": "den",
         "disko": "disko",
+        "flake-compat": "flake-compat",
         "flake-file": "flake-file",
         "flake-parts": "flake-parts",
         "hjem": [
@@ -431,8 +467,7 @@
         "nixos-anywhere": "nixos-anywhere",
         "nixpkgs": "nixpkgs",
         "treefmt-nix": "treefmt-nix_2",
-        "wrappers": "wrappers",
-        "zol": "zol"
+        "wrappers": "wrappers"
       }
     },
     "rust-overlay": {
@@ -514,26 +549,6 @@
       "original": {
         "owner": "nix-community",
         "repo": "nix-wrapper-modules",
-        "type": "github"
-      }
-    },
-    "zol": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1791317631,
-        "narHash": "sha256-uJedO0gQOLs5FKvN1A4uZkDrAhG3lzGroxYXMbrXYQM=",
-        "owner": "flyewic",
-        "repo": "zol-releases",
-        "rev": "956515d4bd50b079b6d89a2e1fd49dacd4cf3c27",
-        "type": "github"
-      },
-      "original": {
-        "owner": "flyewic",
-        "repo": "zol-releases",
         "type": "github"
       }
     }

@@ -9,6 +9,31 @@ run = "malm tasks"
 desc = "Regenerate flake.nix from flake-file.inputs across modules/"
 run = "nix run .#write-flake"
 
+[tasks.update-packages]
+desc = "Update custom package sources in packages/_sources via nvfetcher"
+run = """
+set -euo pipefail
+token="${GITHUB_TOKEN:-${GH_TOKEN:-}}"
+if [ -n "$token" ]; then
+  keyfile="$(mktemp)"
+  trap 'rm -f "$keyfile"' EXIT
+  printf '[keys]\ngithub = "%s"\n' "$token" > "$keyfile"
+  nix develop -c nvfetcher -c nvfetcher.toml -o packages/_sources -k "$keyfile" "$@"
+else
+  nix develop -c nvfetcher -c nvfetcher.toml -o packages/_sources "$@"
+fi
+"""
+
+[tasks.update-flake]
+desc = "Update flake.lock (optionally for a single input)"
+args = [{ name = "input", default = "", desc = "Optional flake input name" }]
+run = 'input={{input}}; if [ -n "$input" ]; then nix flake update "$input"; else nix flake update; fi'
+
+[tasks.update]
+desc = "Update custom packages (nvfetcher), flake.lock, and format"
+depends = ["update-packages", "update-flake"]
+run = "nix fmt && git status -s"
+
 [tasks.fmt]
 desc = "Format the tree with treefmt"
 run = "nix fmt"
