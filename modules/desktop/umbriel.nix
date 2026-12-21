@@ -32,6 +32,7 @@ in
             reloadTriggers = lib.concatMap (f: lib.optional (xdgFiles ? ${f}) xdgFiles.${f}.source) [
               "umbriel/config.toml"
               "umbriel/kroma.toml"
+              "umbriel/chord.toml"
             ];
             serviceConfig = {
               Type = "oneshot";
@@ -42,6 +43,9 @@ in
           };
       };
 
-    hjem.splice.xdgConfigFiles."umbriel/config.toml" = ./umbriel/config.toml;
+    hjem = {
+      chord.targets.umbriel.enable = true;
+      splice.xdgConfigFiles."umbriel/config.toml" = ./umbriel/config.toml;
+    };
   };
 }

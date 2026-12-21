@@ -5,6 +5,7 @@
       pipewire
       noctalia
       theme
+      keymaps
       fuzzel
       luciole
       klang

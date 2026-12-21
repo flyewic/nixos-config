@@ -104,6 +104,8 @@ let
           osConfig = config;
         in
         {
+          imports = [ inputs.nix-agents.nixosModules.default ];
+
           networking.hostName = lib.mkDefault (if host.hostName != null then host.hostName else host.name);
           time.timeZone = lib.mkDefault (
             if host.timeZone != null then host.timeZone else flakeConfig.identity.timeZone
@@ -116,7 +118,6 @@ let
             extraModules = [
               inputs.hjem-rum.hjemModules.default
               inputs.nix-splice.hjemModules.default
-              inputs.nix-agents.hjemModules.default
               {
                 splice = {
                   prefix = lib.mkDefault "nixos";
@@ -144,7 +145,7 @@ let
   # Required because den.batteries.host-aspects only walks den.aspects.<host>,
   # not den.schema.host.includes (hostDefaults).
   userCompositor =
-    { host, user, ... }:
+    { host, ... }:
     {
       includes = lib.optional (host.compositor != null) den.aspects.${host.compositor};
     };

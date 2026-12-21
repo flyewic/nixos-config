@@ -10,7 +10,6 @@
       starship
       neovim
       zed
-      zol
       opencode
       openshell
       antigravity-cli

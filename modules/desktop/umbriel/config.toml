@@ -3,7 +3,7 @@
 # start via graphical-session.target.
 
 [include.optional]
-files = ["kroma.toml"]
+files = ["kroma.toml", "chord.toml"]
 
 [general]
 # @nixos:next mod_key = "@nixos:umbriel.modKey@"
@@ -69,68 +69,11 @@ default_extent_fraction = 0.5
 enabled = false
 
 [keybinds]
-# === System & Overview ===
-"Mod+D" = { action = "overview-toggle", repeat = false }
-"Mod+Tab" = { action = "overview-toggle", repeat = false }
+# Shared launchers, media, focus, move, and window binds live in `chord.toml`.
+# === Umbriel-Specific Binds ===
 "Mod+Shift+Slash" = { action = "cheatsheet-toggle", repeat = false }
-
-# === Application Launchers ===
-"Mod+Return" = { action = "spawn foot", repeat = false }
-"Mod+E" = { action = "spawn luciole", repeat = false }
-"Mod+B" = { action = "spawn flatpak run app.zen_browser.zen", repeat = false }
-"Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
-"Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
-"Mod+M" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
-"Mod+X" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
-"Mod+Comma" = { action = "spawn noctalia msg settings-toggle", repeat = false }
-"Mod+N" = { action = "spawn noctalia msg panel-toggle notifications", repeat = false }
-
-# === Security ===
-"Mod+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false }
-"Mod+Shift+E" = "session-quit"
-"Ctrl+Alt+Delete" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
-
-# === Audio Controls ===
-"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up 3", allow_when_locked = true }
-"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down 3", allow_when_locked = true }
-"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
-"XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
-"XF86AudioPause" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
-"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
-"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
-"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
-
-# === Brightness Controls ===
-"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up 5", allow_when_locked = true }
-"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down 5", allow_when_locked = true }
-
-# === Window Management ===
-"Mod+Q" = { action = "window-close", repeat = false }
-"Mod+F" = { action = "window-toggle-maximize", repeat = false }
-"Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
-"Mod+Shift+T" = { action = "window-toggle-floating", repeat = false }
 "Mod+Shift+V" = { action = "window-focus-switch-floating", repeat = false }
 "Mod+W" = { action = "column-toggle-tabbed", repeat = false }
-
-# === Focus Navigation ===
-"Mod+Left" = "window-focus-left"
-"Mod+Down" = "window-focus-down"
-"Mod+Up" = "window-focus-up"
-"Mod+Right" = "window-focus-right"
-"Mod+H" = "window-focus-left"
-"Mod+J" = "window-focus-down"
-"Mod+K" = "window-focus-up"
-"Mod+L" = "window-focus-right"
-
-# === Window Movement ===
-"Mod+Shift+Left" = "column-move-left"
-"Mod+Shift+Down" = "window-move-down"
-"Mod+Shift+Up" = "window-move-up"
-"Mod+Shift+Right" = "column-move-right"
-"Mod+Shift+H" = "column-move-left"
-"Mod+Shift+J" = "window-move-down"
-"Mod+Shift+K" = "window-move-up"
-"Mod+Shift+L" = "column-move-right"
 
 # === Column Navigation ===
 "Mod+Home" = "column-focus-first"
