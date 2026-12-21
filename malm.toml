@@ -88,6 +88,41 @@ desc = "Local switch on the machine you are sitting at (defaults to current host
 args = [{ name = "host", default = "", desc = "Host name override" }]
 run = 'host={{host}}; if [ -n "$host" ]; then nh os switch . -H "$host"; else nh os switch .; fi'
 
+[tasks.relink]
+desc = "Relink Hjem user configs and reload affected apps without rebuilding NixOS"
+args = [{ name = "host", default = "", desc = "Host name override (defaults to current hostname)" }]
+run = """
+set -eu
+host={{host}}
+case "$host" in
+  -*)
+    echo "relink: pass flags after '--' (e.g. malm run relink -- $host)" >&2
+    exit 2
+    ;;
+esac
+if [ -z "$host" ]; then
+  host="$(uname -n)"
+fi
+relink="$(nix build --no-link --print-out-paths ".#nixosConfigurations.${host}.config.system.build.hjemRelink")"
+"$relink/bin/hjem-relink" "$@"
+"""
+
+[tasks.watch-config]
+desc = "Watch modules/ and packages/ and automatically relink Hjem configs on save"
+args = [{ name = "host", default = "", desc = "Host name override (defaults to current hostname)" }]
+run = """
+set -eu
+host={{host}}
+case "$host" in
+  -*)
+    echo "watch-config: pass flags after '--' (e.g. malm run watch-config -- $host)" >&2
+    exit 2
+    ;;
+esac
+set -- --watch modules --watch packages --debounce 300ms --postpone --on-busy-update=queue --shell=none -- malm run relink ${host:+"$host"} ${1:+--} "$@"
+exec nix develop -c watchexec "$@"
+"""
+
 [tasks.deploy]
 desc = "Remote switch over SSH via nh"
 args = [

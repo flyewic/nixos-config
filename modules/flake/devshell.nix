@@ -18,6 +18,7 @@
           pkgs.nh
           pkgs.nixf-diagnose
           pkgs.nvfetcher
+          pkgs.watchexec
           pkgs.lixPackageSets.latest.nix-eval-jobs
           pkgs.lixPackageSets.latest.nix-fast-build
         ];
