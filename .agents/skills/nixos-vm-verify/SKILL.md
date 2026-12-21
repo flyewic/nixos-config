@@ -19,10 +19,11 @@ If you edited a generated config (Niri, Noctalia, systemd units, greetd), inspec
 - **Desktop app binaries**: Before wiring a launcher button or keybind, inspect the package's `.desktop` file (`Exec=`) to confirm the actual GUI binary name (e.g. `klang-gui`, not `klang-desktop`).
 
 ## 3. Custom packages & binary cache awareness
-- Prefer prebuilt release binaries (with `autoPatchelfHook` / `makeWrapper`) for personal tools (`herdr-core`, `herdr-app`, `klang`) over slow uncached Rust/Bun source builds.
+- Check `nixpkgs` first (e.g. `herdr-core`, `herdr-desktop`, and `worktrunk` are in `nixpkgs` and Hydra-cached, including upstream agent skills under `$out/share/skills/`).
+- For packages outside `nixpkgs` (like `klang`, `opencode-desktop`), prefer prebuilt release binaries (with `autoPatchelfHook` / `makeWrapper`) over slow uncached Rust/Bun source builds, and declare their sources in `nvfetcher.toml` (`malm run update-packages`) rather than hardcoding versions and hashes.
 - Before adding a flake input that compiles from source, check whether it has a binary cache or warn the user about build time first.
 - Verify packaged binaries actually run (`nix run .#<pkg> -- --version` or `ldd` on wrapped binaries) so missing shared libraries (like `alsa-lib`) are caught immediately.
 
 ## 4. QEMU/KVM + Virgl Wayland specifics
 - Use `-display sdl,gl=on` (not `gtk,gl=on`), `WLR_NO_HARDWARE_CURSORS=1`, and Niri's `debug { disable-cursor-plane }` to prevent flipped/double hardware cursors under Virgl.
-- Keep `modules/hosts/vm/_qemu.nix` wrapping QEMU with Nix Mesa so `malm run run-vm` works from non-NixOS hosts (like CachyOS) where `/run/opengl-driver` does not exist.
+- Keep `modules/hosts/vm/_qemu.nix` wrapping QEMU with Nix Mesa so `malm run vm` works from non-NixOS hosts (like CachyOS) where `/run/opengl-driver` does not exist.

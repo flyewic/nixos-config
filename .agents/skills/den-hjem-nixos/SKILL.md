@@ -23,8 +23,8 @@ Known upstream shifts on this pin:
 - Parametric functions `{ host, ... }:` on `den.aspects.<name>` only run in the **host (`nixos`) scope**. A `hjem` block returned inside `{ host, ... }:` will be silently dropped.
 - When `hjem` config depends on `host.*` metadata (like `host.compositor`, `host.niri.*`, `host.hyprland.*`):
   1. Put the user-scoped config in `includes = [ ({ host, user, ... }: { hjem = ...; }) ]`.
-  2. Wire the parametric selector in `den.schema.user.includes` inside `modules/den.nix` (see `userCompositor`).
-- Never re-declare `hostName` on `den.hosts.*` in `modules/den.nix`; `den` declares it natively.
+  2. Wire the parametric selector in `den.schema.user.includes` inside `modules/core/den.nix` (see `userCompositor`).
+- Never re-declare `hostName` on `den.hosts.*` in `modules/core/den.nix`; `den` declares it natively.
 
 ## 3. `hjem` file pitfalls
 - **Executable scripts**: `hjem` rejects `permissions` on symlinked files. Wrap scripts with `pkgs.writeScript` or `pkgs.writeShellScript` and pass `source = script;`.
@@ -32,6 +32,7 @@ Known upstream shifts on this pin:
 - **No `home-manager`**: Do not introduce `home-manager` options or inputs.
 
 ## 4. Flake & repo hygiene
-- **Track new files before evaluating**: Flakes ignore untracked files. Run `git add -N <path>` immediately after creating any new `.nix` or asset file before running `nix flake check` or `nix build`.
-- **Never hand-edit `flake.nix`**: Declare inputs in `flake-file.inputs` inside the aspect that needs them and run `malm run write-flake`.
-- **Keep aspects generic**: Never hardcode usernames (`flye`), hostnames, disk IDs, or timezones in `modules/aspects/` or `modules/presets/`. Read them from `config.identity` or `host.*`.
+- **Track new files before evaluating**: Flakes ignore untracked files. Run `git add -N <path>` immediately after creating any new `.nix`, generated source, or asset file before running `nix flake check` or `nix build`.
+- **Never hand-edit generated files**: Declare flake inputs in `flake-file.inputs` inside the aspect that needs them and run `malm run write-flake`. Declare custom package sources in `nvfetcher.toml` and run `malm run update-packages` instead of editing `packages/_sources/generated.{nix,json}` or hardcoding hashes in `packages/<name>/package.nix`.
+- **Agent skills (`nix-agents`)**: Prefer wiring upstream skills from `nixpkgs` packages (`${pkgs.<pkg>}/share/skills/...`) or generating them at build time from `<tool> --skill` (as `klang` and `malm` do) instead of vendoring static `SKILL.md` copies under `modules/agents/skills/`.
+- **Keep aspects generic**: Never hardcode usernames (`flye`), hostnames, disk IDs, or timezones outside `modules/core/identity.nix` and `modules/hosts/` (enforced by `modules/flake/layers.nix`). Read them from `config.identity` or `host.*`.
