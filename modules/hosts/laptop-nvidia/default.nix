@@ -16,7 +16,8 @@ in
 
   den.aspects.laptop-nvidia = {
     includes = with den.aspects; [
-      boot
+      limine-secure-boot
+      tpm2
       disko
       preset-laptop
       nvidia-prime
@@ -42,6 +43,9 @@ in
       hardware.nvidia.prime.nvidiaBusId = "PCI:1@0:0:0";
       hardware.nvidia.prime.intelBusId = "PCI:0@0:2:0";
       hardware.nvidia.prime.amdgpuBusId = "";
+
+      # Readable boot menu on the 3072x1920 panel.
+      boot.loader.limine.style.graphicalTerminal.font.scale = "2x2";
     };
   };
 }

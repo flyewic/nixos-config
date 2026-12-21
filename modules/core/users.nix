@@ -15,6 +15,11 @@ in
     };
 
     users.users.root.openssh.authorizedKeys.keys = keys;
-    security.sudo.wheelNeedsPassword = lib.mkDefault true;
+    security.sudo = {
+      wheelNeedsPassword = lib.mkDefault true;
+      extraConfig = ''
+        Defaults pwfeedback
+      '';
+    };
   };
 }

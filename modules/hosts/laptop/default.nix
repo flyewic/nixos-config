@@ -15,7 +15,8 @@ in
 
   den.aspects.laptop = {
     includes = with den.aspects; [
-      boot
+      limine-secure-boot
+      tpm2
       disko
       preset-laptop
     ];
