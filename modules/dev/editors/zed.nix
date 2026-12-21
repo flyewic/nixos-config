@@ -39,8 +39,10 @@ in
             };
             lsp = {
               luau-lsp = {
-                binary = {
-                  path = lib.getExe pkgs.luau-lsp;
+                settings = {
+                  binary = {
+                    path = lib.getExe pkgs.luau-lsp;
+                  };
                 };
               };
             };

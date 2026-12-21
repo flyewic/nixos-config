@@ -45,6 +45,9 @@ in
         ./_qemu.nix
       ];
 
+      # Match the VM's Alt Mod key across all chord-managed compositors.
+      chord.modKey = "alt";
+
       # Known VM passwords; wheel sudo stays passwordless.
       users.users.${user}.initialPassword = "nixos";
       users.users.root.initialPassword = "nixos";

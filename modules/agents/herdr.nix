@@ -69,6 +69,7 @@ in
           "alt+shift+down" = "agent.next";
           "alt+shift+up" = "agent.prev";
           "ctrl+shift+slash" = "app.help";
+          "ctrl+shift+question" = "app.help";
           "ctrl+shift+b" = "layout.toggle:sidebar";
           "ctrl+shift+n" = "space.new";
           "alt+s" = "space.new";

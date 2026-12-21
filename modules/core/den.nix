@@ -27,6 +27,63 @@ let
         description = "Wayland compositor aspect to enable on this host.";
       };
 
+      displays = lib.mkOption {
+        type = lib.types.attrsOf (
+          lib.types.submodule {
+            options = {
+              primary = lib.mkOption {
+                type = lib.types.bool;
+                default = false;
+                description = "Mark this monitor as the primary gaming display (used by rigg/gamescope).";
+              };
+              width = lib.mkOption {
+                type = lib.types.ints.u32;
+                description = "Horizontal resolution in pixels.";
+              };
+              height = lib.mkOption {
+                type = lib.types.ints.u32;
+                description = "Vertical resolution in pixels.";
+              };
+              refresh = lib.mkOption {
+                type = lib.types.number;
+                description = "Refresh rate in Hz (e.g. 165 or 165.002).";
+              };
+              position = lib.mkOption {
+                type = lib.types.addCheck (lib.types.listOf lib.types.int) (p: builtins.length p == 2);
+                default = [
+                  0
+                  0
+                ];
+                description = "Output [x y] position in logical layout coordinates.";
+              };
+              scale = lib.mkOption {
+                type = lib.types.number;
+                default = 1;
+                description = "Compositor output scale factor.";
+              };
+              vrr = lib.mkOption {
+                type = lib.types.nullOr (
+                  lib.types.enum [
+                    "off"
+                    "on-demand"
+                    "always"
+                  ]
+                );
+                default = null;
+                description = "Variable refresh rate mode for compositors.";
+              };
+              hdr = lib.mkOption {
+                type = lib.types.bool;
+                default = false;
+                description = "Whether this display supports HDR.";
+              };
+            };
+          }
+        );
+        default = { };
+        description = "Host monitor definitions shared across compositors (umbriel/niri/hyprland) and rigg.";
+      };
+
       keyboard = {
         layout = lib.mkOption {
           type = lib.types.str;
@@ -89,6 +146,72 @@ let
       };
     };
   };
+
+  renderUmbrielMonitors =
+    displays:
+    lib.concatStringsSep "\n\n" (
+      lib.mapAttrsToList (
+        name: d:
+        let
+          pos = "[${toString (builtins.elemAt d.position 0)}, ${toString (builtins.elemAt d.position 1)}]";
+          lines = [
+            "[output.${name}]"
+            ''mode = "${toString d.width}x${toString d.height}@${toString d.refresh}"''
+            "position = ${pos}"
+            "scale = ${toString d.scale}"
+          ]
+          ++ lib.optional (d.vrr != null) ''vrr = "${d.vrr}"'';
+        in
+        lib.concatStringsSep "\n" lines
+      ) displays
+    );
+
+  renderNiriMonitors =
+    displays:
+    lib.concatStringsSep "\n\n" (
+      lib.mapAttrsToList (
+        name: d:
+        let
+          x = toString (builtins.elemAt d.position 0);
+          y = toString (builtins.elemAt d.position 1);
+          vrrLine =
+            if d.vrr == "always" then
+              [ "    variable-refresh-rate" ]
+            else if d.vrr == "on-demand" then
+              [ "    variable-refresh-rate on-demand=true" ]
+            else
+              [ ];
+          lines = [
+            ''output "${name}" {''
+            "    mode \"${toString d.width}x${toString d.height}@${toString d.refresh}\""
+            "    scale ${toString d.scale}"
+            "    position x=${x} y=${y}"
+          ]
+          ++ vrrLine
+          ++ [ "}" ];
+        in
+        lib.concatStringsSep "\n" lines
+      ) displays
+    );
+
+  renderHyprlandMonitors =
+    displays:
+    lib.concatStringsSep "\n\n" (
+      lib.mapAttrsToList (
+        name: d:
+        let
+          x = toString (builtins.elemAt d.position 0);
+          y = toString (builtins.elemAt d.position 1);
+        in
+        ''
+          hl.monitor({
+              output = "${name}",
+              mode = "${toString d.width}x${toString d.height}@${toString d.refresh}",
+              position = "${x}x${y}",
+              scale = ${toString d.scale},
+          })''
+      ) displays
+    );
 
   # Shared host behavior driven by typed host metadata.
   flakeConfig = config;
@@ -314,9 +437,19 @@ let
                     hasNvidia = lib.mkDefault (lib.elem "nvidia" osConfig.services.xserver.videoDrivers);
                     isPrimeOffload = lib.mkDefault (osConfig.hardware.nvidia.prime.offload.enable or false);
                     keyboard = lib.mkDefault host.keyboard;
+                    displays = lib.mkDefault host.displays;
                     umbriel = lib.mkDefault host.umbriel;
                     niri = lib.mkDefault host.niri;
-                    hyprland = lib.mkDefault host.hyprland;
+                    hyprland = lib.mkDefault (
+                      host.hyprland
+                      // lib.optionalAttrs (host.hyprland.monitor == null && host.displays != { }) {
+                        monitor = renderHyprlandMonitors host.displays;
+                      }
+                    );
+                  }
+                  // lib.optionalAttrs (host.displays != { }) {
+                    umbrielMonitors = lib.mkDefault (renderUmbrielMonitors host.displays);
+                    niriMonitors = lib.mkDefault (renderNiriMonitors host.displays);
                   };
                 };
               }

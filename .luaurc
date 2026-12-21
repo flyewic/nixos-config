@@ -1,0 +1,6 @@
+{
+  "languageMode": "strict",
+  "aliases": {
+    "malm": ".malm/malm.luau"
+  }
+}

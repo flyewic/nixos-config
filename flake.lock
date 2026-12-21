@@ -49,11 +49,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797855257,
-        "narHash": "sha256-M4jH5x7LGTJZoRCUhPlMCEYC6BxahMyW3Lm5c5NoVT0=",
+        "lastModified": 1797860112,
+        "narHash": "sha256-GciEwA+axRgsHYxjVFfNtQJzLv24vWEEQ+eflNN6BV4=",
         "owner": "flyewic",
         "repo": "chord",
-        "rev": "e52df6b0d28c11ebbab12753ab0cdc584104395b",
+        "rev": "638e7d93bc18a816e04137b49382b0c300dc5b33",
         "type": "github"
       },
       "original": {
@@ -63,6 +63,21 @@
       }
     },
     "crane": {
+      "locked": {
+        "lastModified": 1797626930,
+        "narHash": "sha256-nyuiKlVSUR0uSPxoChkjRiOyr9zib9OAqIDFeCLYntU=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "d34be037e76a38deabf3b0e5605781e667f806f0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "repo": "crane",
+        "type": "github"
+      }
+    },
+    "crane_2": {
       "locked": {
         "lastModified": 1797626930,
         "narHash": "sha256-nyuiKlVSUR0uSPxoChkjRiOyr9zib9OAqIDFeCLYntU=",
@@ -272,11 +287,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1797853684,
-        "narHash": "sha256-HQ8+3zlpo9TkTcmtIwusXrFAHPlB2RZf8bk7MGbzurk=",
+        "lastModified": 1797860404,
+        "narHash": "sha256-GRGK7X1OC2brwfwcwJoNlMpATVbLpzB4ht8CVkalPIw=",
         "owner": "flyewic",
         "repo": "malm",
-        "rev": "7bf2117ee7eb48e0b52c9858182aa78478e5a806",
+        "rev": "5d108fc13236d7576ad16112307b77a31c3b6659",
         "type": "github"
       },
       "original": {
@@ -444,6 +459,28 @@
         "type": "github"
       }
     },
+    "rigg": {
+      "inputs": {
+        "crane": "crane_2",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": "rust-overlay_2"
+      },
+      "locked": {
+        "lastModified": 1797869381,
+        "narHash": "sha256-BjQMURSENB5T8QiWdNajo7BldNFDyIr+0XsPXPfyd00=",
+        "owner": "flyewic",
+        "repo": "rigg",
+        "rev": "7f43dff6b52d730f5f78cdfb54f7627994b91fb2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "flyewic",
+        "repo": "rigg",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "ambxst": "ambxst",
@@ -466,6 +503,7 @@
         "nix-splice": "nix-splice",
         "nixos-anywhere": "nixos-anywhere",
         "nixpkgs": "nixpkgs",
+        "rigg": "rigg",
         "treefmt-nix": "treefmt-nix_2",
         "wrappers": "wrappers"
       }
@@ -483,6 +521,27 @@
         "owner": "oxalica",
         "repo": "rust-overlay",
         "rev": "de366177c8e99842f0abb5cc74fcff8dadda5e9e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "rust-overlay_2": {
+      "inputs": {
+        "nixpkgs": [
+          "rigg",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797842411,
+        "narHash": "sha256-8nGcDiriZBI7ROvf+UuLGXMeDtNvRxAADfAHt90TKMo=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "eb3ba250edb172dd250eb0665c8e46b39f6a7e8d",
         "type": "github"
       },
       "original": {

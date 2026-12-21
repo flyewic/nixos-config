@@ -2,6 +2,7 @@
 {
   den.aspects.preset-common.includes = with den.aspects; [
     nix
+    nix-ld
     kernel
     zram
     users

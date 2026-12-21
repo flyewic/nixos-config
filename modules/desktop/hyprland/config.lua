@@ -78,8 +78,8 @@ hl.window_rule({
 
 -- === Monitor Navigation ===
 hl.bind(mainMod .. " + CTRL + left", hl.dsp.focus({ monitor = "left" }))
-hl.bind(mainMod .. " + CTRL + down", hl.dsp.focus({ monitor = "down" }))
-hl.bind(mainMod .. " + CTRL + up", hl.dsp.focus({ monitor = "up" }))
+hl.bind(mainMod .. " + SHIFT + Page_Down", hl.dsp.focus({ monitor = "down" }))
+hl.bind(mainMod .. " + SHIFT + Page_Up", hl.dsp.focus({ monitor = "up" }))
 hl.bind(mainMod .. " + CTRL + right", hl.dsp.focus({ monitor = "right" }))
 hl.bind(mainMod .. " + CTRL + H", hl.dsp.focus({ monitor = "left" }))
 hl.bind(mainMod .. " + CTRL + J", hl.dsp.focus({ monitor = "down" }))

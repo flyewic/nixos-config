@@ -7,6 +7,7 @@
     preset-apps
     nvidia
     steam
+    rigg
     faugus
     lutris
     heroic
