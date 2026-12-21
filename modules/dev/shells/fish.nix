@@ -23,6 +23,7 @@ in
       runtimePkgs = with pkgs; [
         bat
         delta
+        erdtree
         fzf
         nix-your-shell
         pkgs."flow-control"
