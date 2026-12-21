@@ -49,11 +49,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797860112,
-        "narHash": "sha256-GciEwA+axRgsHYxjVFfNtQJzLv24vWEEQ+eflNN6BV4=",
+        "lastModified": 1797861192,
+        "narHash": "sha256-AGhXTIEU2uVm7DX55UMjtK5EbrCamBpPDbpDWAx/AmI=",
         "owner": "flyewic",
         "repo": "chord",
-        "rev": "638e7d93bc18a816e04137b49382b0c300dc5b33",
+        "rev": "fd2f09c0ffcb61888a566aade9cb75ff3d031bc6",
         "type": "github"
       },
       "original": {
@@ -94,11 +94,11 @@
     },
     "den": {
       "locked": {
-        "lastModified": 1797700774,
-        "narHash": "sha256-qMIZ6GmX/r9MmNGH0DSE/2ImQLy0FG0qWrv2WM/HUQk=",
+        "lastModified": 1797791428,
+        "narHash": "sha256-iMEqejZD84xKacuuNt63ENoyvcEvJ3nndMgIiQ7eJz4=",
         "owner": "denful",
         "repo": "den",
-        "rev": "5c062cd1d6267ee5c1b008386522e8a3c262472d",
+        "rev": "dd1467c9218e0b8aaf78de2c67180431e881e30c",
         "type": "github"
       },
       "original": {
@@ -114,11 +114,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797487853,
-        "narHash": "sha256-VIwO+hqaTPucB9gInsZNw3VCpLr+irPc+nq6IVZhpAc=",
+        "lastModified": 1797831594,
+        "narHash": "sha256-g3pRPnE1Tp53eoaaEpDQSryDX2CSKh25rW2f+Hz+l78=",
         "owner": "nix-community",
         "repo": "disko",
-        "rev": "a4a30114d91417e1cb2e211418eb8a952cbfd760",
+        "rev": "3e14a26897708a94c42a5ffdf1a5b5b20a46138f",
         "type": "github"
       },
       "original": {
