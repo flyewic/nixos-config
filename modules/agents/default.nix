@@ -1,6 +1,6 @@
 { lib, ... }:
 let
-  skillsDir = ./agents/skills;
+  skillsDir = ./skills;
   skillNames = builtins.attrNames (
     lib.filterAttrs (_: kind: kind == "directory") (builtins.readDir skillsDir)
   );
@@ -17,9 +17,10 @@ in
     {
       agents = {
         enable = true;
+        autoCollectSkills = true;
         builtinSkills.nixAgents.enable = true;
 
-        rules = [ ./agents/rules/global.md ];
+        rules = [ ./rules/global.md ];
         inherit skills;
 
         harnesses = {
@@ -46,8 +47,7 @@ in
             settings = {
               allowNonWorkspaceAccess = true;
               altScreenMode = "always";
-              copyOnSelect = false;
-              model = "Gemini 4 Neon (Medium)";
+              model = "Gemini Neon (Medium)";
               permissions.allow = [
                 "command(git log)"
                 "command(git show)"
