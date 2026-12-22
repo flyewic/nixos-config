@@ -40,6 +40,7 @@ in
       imports = [
         ./_disk.nix
         ./_hardware.nix
+        ./_audio.nix
       ];
 
       # lspci on this machine, then convert hex to decimal.

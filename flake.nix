@@ -8,6 +8,10 @@
       url = "github:Axenide/Ambxst";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    ardia = {
+      url = "github:ardia-browser/ardia";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     chord = {
       url = "github:flyewic/chord";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -15,6 +19,10 @@
     den.url = "github:denful/den";
     disko = {
       url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    finsh = {
+      url = "github:flyewic/finsh";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     flake-compat = {

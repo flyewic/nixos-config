@@ -21,6 +21,26 @@
         "type": "github"
       }
     },
+    "ardia": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797962881,
+        "narHash": "sha256-HzjDKLaDh+TnAU+4aHNZclQWwDo2SO3n+RRBgyI03ts=",
+        "owner": "ardia-browser",
+        "repo": "ardia",
+        "rev": "1950bc90a69285ce7d27e07de029d8e28531351f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ardia-browser",
+        "repo": "ardia",
+        "type": "github"
+      }
+    },
     "axctl": {
       "inputs": {
         "nixpkgs": [
@@ -146,6 +166,26 @@
         "owner": "nix-community",
         "ref": "master",
         "repo": "disko",
+        "type": "github"
+      }
+    },
+    "finsh": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797970884,
+        "narHash": "sha256-6BeNDuFBNJWJCR6BXYIUXi9c6mvo21KLSyhiR29Y6g4=",
+        "owner": "flyewic",
+        "repo": "finsh",
+        "rev": "9869c73496948fe4fc186101a814e07cb9cc8fa4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "flyewic",
+        "repo": "finsh",
         "type": "github"
       }
     },
@@ -287,11 +327,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1797860404,
-        "narHash": "sha256-GRGK7X1OC2brwfwcwJoNlMpATVbLpzB4ht8CVkalPIw=",
+        "lastModified": 1797969492,
+        "narHash": "sha256-fPPyKGSlqooRyQUyZkSqnkr+rr2nopANqdgwZcwHiQk=",
         "owner": "flyewic",
         "repo": "malm",
-        "rev": "5d108fc13236d7576ad16112307b77a31c3b6659",
+        "rev": "67701049f1814f9cd20b670e5da14cfe655dd658",
         "type": "github"
       },
       "original": {
@@ -484,9 +524,11 @@
     "root": {
       "inputs": {
         "ambxst": "ambxst",
+        "ardia": "ardia",
         "chord": "chord",
         "den": "den",
         "disko": "disko",
+        "finsh": "finsh",
         "flake-compat": "flake-compat",
         "flake-file": "flake-file",
         "flake-parts": "flake-parts",

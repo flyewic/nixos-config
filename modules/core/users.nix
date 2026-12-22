@@ -10,6 +10,7 @@ in
       extraGroups = [
         "wheel"
         "networkmanager"
+        "dialout"
       ];
       openssh.authorizedKeys.keys = keys;
     };
