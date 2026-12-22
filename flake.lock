@@ -265,11 +265,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797851847,
-        "narHash": "sha256-t+JRdCeSjRh0DZEM2HrNVyIMwTg3tPgLzIEULouLdVs=",
+        "lastModified": 1797956623,
+        "narHash": "sha256-vuwHcVbXI4ltUayIKVofE+FXa10+xRVDaoZzJ06DJoA=",
         "owner": "flyewic",
         "repo": "kroma",
-        "rev": "3ee29e5309efb1bfd8d83dfcdc9e50cd9333aeb2",
+        "rev": "890e17b7146103fb8124ef22aae1e20eb540cd7a",
         "type": "github"
       },
       "original": {
