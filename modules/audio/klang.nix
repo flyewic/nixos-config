@@ -1,4 +1,4 @@
-{ self, ... }:
+{ lib, self, ... }:
 {
   den.aspects.klang = {
     nixos =
@@ -8,9 +8,6 @@
       in
       {
         environment.systemPackages = [ klang ];
-
-        # Ensure Noctalia's user service can execute `klang` and `klang-gui`.
-        systemd.user.services.noctalia.path = [ klang ];
 
         systemd.user.services.klangd = {
           description = "Klang PipeWire audio routing and real-time DSP daemon";
@@ -35,36 +32,21 @@
         };
       };
 
-    # Ship the Noctalia v5 Luau plugin, auto-enable it, and place its bar widget
-    # next to volume on the top bar.
+    # Ship the Noctalia v5 Luau plugin and enable it via kroma's merged config.
     hjem =
-      { pkgs, ... }:
-      let
-        toml = pkgs.formats.toml { };
-      in
+      { options, pkgs, ... }:
       {
-        xdg.data.files = {
-          "noctalia/plugins/klang/plugin.toml".source = ./klang/noctalia-plugin/plugin.toml;
-          "noctalia/plugins/klang/widget.luau".source = ./klang/noctalia-plugin/widget.luau;
-          "noctalia/plugins/klang/panel.luau".source = ./klang/noctalia-plugin/panel.luau;
-        };
+        config = {
+          xdg.data.files = {
+            "noctalia/plugins/klang/plugin.toml".source = ./klang/noctalia-plugin/plugin.toml;
+            "noctalia/plugins/klang/widget.luau".source = ./klang/noctalia-plugin/widget.luau;
+            "noctalia/plugins/klang/panel.luau".source = ./klang/noctalia-plugin/panel.luau;
+          };
 
-        xdg.config.files."noctalia/klang.toml".source = toml.generate "noctalia-klang.toml" {
-          plugins.enabled = [ "klang/klang" ];
-          bar.default.end = [
-            "media"
-            "tray"
-            "notifications"
-            "clipboard"
-            "network"
-            "bluetooth"
-            "klang/klang:bar"
-            "volume"
-            "brightness"
-            "battery"
-            "control-center"
-            "session"
-          ];
+          kroma.targets.noctalia.extraConfig.plugins.enabled = [ "klang/klang" ];
+        }
+        // lib.optionalAttrs (options ? agents) {
+          agents.skillPackages = [ self.packages.${pkgs.stdenv.hostPlatform.system}.klang ];
         };
       };
   };

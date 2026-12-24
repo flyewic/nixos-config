@@ -14,6 +14,8 @@ in
 
       users.users.${user}.extraGroups = [ "podman" ];
 
-      environment.systemPackages = [ pkgs.podman-compose ];
+      # `podman compose` uses the rootless user podman.socket with Go Compose v2
+      # (standalone CLI, no Docker daemon).
+      environment.systemPackages = [ pkgs.docker-compose ];
     };
 }

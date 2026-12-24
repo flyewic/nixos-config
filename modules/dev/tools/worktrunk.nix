@@ -1,4 +1,4 @@
-{ ... }:
+{ lib, ... }:
 {
   den.aspects.worktrunk = {
     nixos =
@@ -11,8 +11,15 @@
         ];
       };
 
-    hjem = {
-      xdg.config.files."worktrunk/config.toml".source = ./worktrunk/config.toml;
-    };
+    hjem =
+      { options, pkgs, ... }:
+      {
+        config = {
+          xdg.config.files."worktrunk/config.toml".source = ./worktrunk/config.toml;
+        }
+        // lib.optionalAttrs (options ? agents) {
+          agents.skillPackages = [ pkgs.worktrunk ];
+        };
+      };
   };
 }

@@ -35,14 +35,30 @@ export function statusOf(status) {
 export const machineOf = (address) => (address?.includes("/") ? address.slice(0, address.indexOf("/")) : null);
 
 // A title without the status glyph agents put in front of it.
-const clean = (s) => (s ?? "").replace(/^[^\p{L}\p{N}]+/u, "").trim();
+const clean = (s) => (s ?? "").replace(/^(?:\[ [!.] \] |[✋⏳]\uFE0F?(?=\s)|(?!(?:\p{Emoji}\uFE0F|[#*]\u20E3))[^\p{L}\p{N}\p{Ps}\p{Pi}\p{Emoji_Presentation}])+/u, "").trim();
 
 // A terminal title that says what is being done, rather than repeating the program or the folder.
-function telling(title, program, address) {
-  const live = clean(title);
-  if (!live || live === program?.name || live.toLowerCase() === program?.key || live === address) return "";
-  const path = /^[~/]|^[A-Za-z]:\\/.test((title ?? "").replace(/^[^\p{L}\p{N}~/]+/u, ""));
+function telling(raw, program, address) {
+  let live = clean(raw);
+  if (!live) return "";
+  const prefix = /^(?:antigravity(?:\s+cli)?)\s*[·:\-–—]\s*/i;
+  if (prefix.test(live)) live = live.replace(prefix, "").trim();
+  if (!live || live === program?.name || live === address) return "";
+  const lower = live.toLowerCase();
+  if (lower === program?.key || lower === "antigravity cli" || lower === "agy") return "";
+  const stripped = (raw ?? "").replace(/^[^\p{L}\p{N}~/]+/u, "");
+  const path = /^(?:[~/]|[A-Za-z]:\\)/.test(stripped) || /^[a-z0-9._-]+\s+(?:~(?:\/|$)|\/|[A-Za-z]:\\)\S*$/.test(stripped);
   return path || live.includes("@") ? "" : live;
+}
+
+function sessionTitle(entry, term) {
+  const addr = entry?.terminal ?? entry?.address;
+  const program = entry?.program;
+  return (
+    telling(term?.report?.title, program, addr) ||
+    telling(term?.labels?.["agy.title"], program, addr) ||
+    telling(entry?.title, program, addr)
+  );
 }
 
 /** A folder as a person reads it: `~/workspace/app`, not `/Users/me/workspace/app`. */
@@ -102,8 +118,8 @@ export function build({ agents = [], panes = [], spaces = [], terminals = [] } =
     const space = spaceOfTab.get(a.tab);
     const pane = paneOf.get(a.address);
     const term = termOf.get(a.address);
-    // The terminal's title, else the title the agent reports with its status.
-    const live = telling(a.title, a.program, a.address) || telling(term?.report?.title, a.program, a.address);
+    // Prefer the agent's reported session title over the raw terminal title.
+    const live = sessionTitle(a, term);
     const alone = (agentsIn.get(a.tab) ?? []).length === 1;
     const named = tab?.named && alone;
     rows.push({
@@ -153,7 +169,7 @@ export function build({ agents = [], panes = [], spaces = [], terminals = [] } =
       key: `a:${t.address}`,
       kind: "agent",
       sub: true,
-      title: t.name || telling(t.report?.title ?? t.title, t.program, t.address) || t.template || t.program?.name || t.address,
+      title: t.name || sessionTitle(t, t) || t.template || t.program?.name || t.address,
       detail: `from ${root.title}`,
       status: status === "done" ? "idle" : status,
       program: t.program,
@@ -185,7 +201,7 @@ export function build({ agents = [], panes = [], spaces = [], terminals = [] } =
   for (const s of spaces) {
     for (const tab of s.tabs ?? []) {
       const l = lead.get(tab.id);
-      const live = telling(l?.title, l?.program, l?.terminal);
+      const live = sessionTitle(l, termOf.get(l?.terminal));
       rows.push({
         key: `t:${tab.id}`,
         kind: "tab",
@@ -219,7 +235,7 @@ export function build({ agents = [], panes = [], spaces = [], terminals = [] } =
     rows.push({
       key: `p:${p.pane}`,
       kind: "pane",
-      title: telling(p.title, p.program, p.terminal) || p.program?.name || p.terminal,
+      title: sessionTitle(p, termOf.get(p.terminal)) || p.program?.name || p.terminal,
       detail: tabLabel(tab),
       status: statusOf(p.status),
       program: p.program,

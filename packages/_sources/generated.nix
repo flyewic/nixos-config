@@ -22,12 +22,4 @@
       sha256 = "sha256-OOuQjYchqewDdDOYneO8maFroC0ocax2gEFTQ36W6YY=";
     };
   };
-  opencode-desktop = {
-    pname = "opencode-desktop";
-    version = "2.6.6";
-    src = fetchurl {
-      url = "https://github.com/anomalyco/opencode/releases/download/v2.6.6/opencode-desktop-linux-amd64.deb";
-      sha256 = "sha256-vjmWdwPIZq51uf58swvpZzFrO7qTpQZTb19X8T4/yYo=";
-    };
-  };
 }

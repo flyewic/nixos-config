@@ -47,6 +47,7 @@
         nixpkgs.follows = "nixpkgs";
       };
     };
+    llm-agents.url = "github:numtide/llm-agents.nix";
     malm = {
       url = "github:flyewic/malm";
       inputs.nixpkgs.follows = "nixpkgs";

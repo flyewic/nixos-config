@@ -1,0 +1,20 @@
+id = "kanshi/kanshi"
+name = "Kanshi"
+version = "0.1.0"
+plugin_api = 63
+author = "kanshi"
+license = "MIT"
+dependencies = ["kanshictl"]
+tags = ["display", "kanshi", "monitor"]
+icon = "monitor"
+description = "Switch kanshi output profiles (one-click toggle when 2 profiles exist)."
+
+[[widget]]
+id = "bar"
+entry = "widget.luau"
+
+[[panel]]
+id = "panel"
+entry = "panel.luau"
+width = 320
+height = 280

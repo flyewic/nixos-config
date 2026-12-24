@@ -38,7 +38,6 @@ in
             {
               imports = [ inputs.rigg.nixosModules.default ];
 
-              programs.gamemode.enable = true;
               programs.gamescope.enable = true;
 
               systemd.tmpfiles.rules = [
@@ -72,7 +71,6 @@ in
                 profiles = {
                   base = {
                     systemdScope = true;
-                    gamemode = true;
                   };
                   hud.mangohud = true;
                   hdr.gamescope = {
@@ -80,7 +78,6 @@ in
                     hdr = true;
                   };
                   competitive = {
-                    env.SDL_VIDEODRIVER = "wayland";
                     gamescope = {
                       enabled = true;
                       extraArgs = [ "--immediate-flips" ];
@@ -94,19 +91,22 @@ in
     ];
 
     hjem =
-      { pkgs, ... }:
+      { options, pkgs, ... }:
       {
         imports = [ inputs.rigg.hjemModules.default ];
 
-        programs.rigg = {
-          enable = true;
-          linkSteamCompatTools = true;
-          runners.ge.package = pkgs.proton-ge-bin;
-        };
-
-        agents.commandSkills.rigg = {
-          package = inputs.rigg.packages.${pkgs.stdenv.hostPlatform.system}.rigg;
-          description = "Manage NixOS-native game launches, Steam Play compatibility (rigg-compat), umu-run prefixes, winetricks deps, companions, game fixes (built-in & Lutris), external savegames/ludusavi backups, and per-run logs with `rigg`. Use when configuring, debugging, or launching games on NixOS.";
+        config = {
+          programs.rigg = {
+            enable = true;
+            linkSteamCompatTools = true;
+            runners.ge.package = pkgs.proton-ge-bin;
+          };
+        }
+        // lib.optionalAttrs (options ? agents) {
+          agents.commandSkills.rigg = {
+            package = inputs.rigg.packages.${pkgs.stdenv.hostPlatform.system}.rigg;
+            description = "Manage NixOS-native game launches, Steam Play compatibility (rigg-compat), umu-run prefixes, winetricks deps, companions, game fixes (built-in & Lutris), external savegames/ludusavi backups, and per-run logs with `rigg`. Use when configuring, debugging, or launching games on NixOS.";
+          };
         };
       };
   };

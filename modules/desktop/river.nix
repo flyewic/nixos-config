@@ -1,22 +1,26 @@
-{ lib, ... }:
+{ ... }:
 {
   den.aspects.river = {
-    nixos =
-      { config, ... }:
-      {
-        programs.river-classic.enable = true;
-        environment.sessionVariables =
-          lib.mkIf
-            (
-              lib.elem "nvidia" config.services.xserver.videoDrivers
-              && !(config.hardware.nvidia.prime.offload.enable or false)
-            )
-            {
-              LIBVA_DRIVER_NAME = "nvidia";
-              __GLX_VENDOR_LIBRARY_NAME = "nvidia";
-              NVD_BACKEND = "direct";
-            };
+    nixos = {
+      programs.river-classic = {
+        enable = true;
+        extraPackages = [ ];
       };
+
+      hjemRelink.hooks.river = {
+        patterns = [ "*/.config/river/*" ];
+        command = ''
+          river_init="''${XDG_CONFIG_HOME:-$HOME/.config}/river/init"
+          if [ "''${XDG_CURRENT_DESKTOP:-}" = "river" ] && [ -x "$river_init" ]; then
+            if "$river_init"; then
+              echo "hjem-relink: reloaded river"
+            else
+              echo "hjem-relink: failed to reload river" >&2
+            fi
+          fi
+        '';
+      };
+    };
 
     hjem =
       { config, pkgs, ... }:

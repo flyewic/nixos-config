@@ -60,6 +60,28 @@
         # On PRIME offload laptops the internal panel is driven by the iGPU
         # (intel_backlight / amdgpu_bl), not nvidia_0.
         systemd.services."systemd-backlight@backlight:nvidia_0".enable = lib.mkIf ready false;
+
+        # Probe the iGPU in initrd so it claims card0 / eDP-1 deterministically
+        # instead of racing with `nvidia` and flipping between eDP-1 and eDP-2.
+        boot.initrd.kernelModules = lib.mkIf ready (
+          lib.optional hasIntel "i915" ++ lib.optional hasAmd "amdgpu"
+        );
+
+        # NixOS's open-kernel nvidia module adds `nvidia_uvm` to
+        # boot.kernelModules, blocking systemd-modules-load (and the whole
+        # firewall -> NetworkManager -> greetd critical chain) for ~1.8s while
+        # the dGPU initializes. On PRIME offload laptops the iGPU drives the
+        # display, so load `nvidia_uvm` asynchronously once udev loads `nvidia`.
+        environment.etc."modules-load.d/nixos.conf".source = lib.mkIf ready (
+          lib.mkForce (
+            pkgs.writeText "nixos.conf" (
+              lib.concatStringsSep "\n" (builtins.filter (m: m != "nvidia_uvm") config.boot.kernelModules) + "\n"
+            )
+          )
+        );
+        services.udev.extraRules = lib.mkIf ready ''
+          ACTION=="add", SUBSYSTEM=="module", KERNEL=="nvidia", RUN+="${pkgs.kmod}/bin/modprobe -b nvidia_uvm"
+        '';
       };
   };
 }

@@ -5,7 +5,6 @@ in
 {
   den.aspects.steam.nixos = {
     nixpkgs.config.allowUnfree = true;
-    programs.gamemode.enable = true;
     programs.steam = {
       enable = true;
       gamescopeSession.enable = true;

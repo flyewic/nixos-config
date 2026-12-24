@@ -6,11 +6,6 @@
       settings = {
         general.live_config_reload = true;
 
-        env = {
-          TERM = "xterm-256color";
-          WINIT_X11_SCALE_FACTOR = "1.0";
-        };
-
         window = {
           dimensions = {
             columns = 100;
@@ -40,10 +35,6 @@
           bold.style = "Bold";
           italic.style = "Italic";
           bold_italic.style = "Bold Italic";
-        };
-
-        colors = {
-          draw_bold_text_with_bright_colors = true;
         };
 
         selection = {

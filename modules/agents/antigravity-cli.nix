@@ -1,9 +1,10 @@
-{ ... }:
+{ inputs, ... }:
 {
   den.aspects.antigravity-cli.nixos =
     { pkgs, ... }:
     {
-      nixpkgs.config.allowUnfree = true;
-      environment.systemPackages = [ pkgs.antigravity-cli ];
+      environment.systemPackages = [
+        inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-cli
+      ];
     };
 }

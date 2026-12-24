@@ -16,7 +16,8 @@ in
     };
 
     users.users.root.openssh.authorizedKeys.keys = keys;
-    security.sudo = {
+    security.sudo-rs = {
+      enable = true;
       wheelNeedsPassword = lib.mkDefault true;
       extraConfig = ''
         Defaults pwfeedback

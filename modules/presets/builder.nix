@@ -3,7 +3,7 @@
   den.aspects.preset-builder = {
     includes = with den.aspects; [
       preset-common
-      preset-dev
+      preset-dev-cli
     ];
 
     nixos = {

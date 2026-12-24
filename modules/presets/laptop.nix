@@ -11,11 +11,8 @@
       mullvad
       greetd
       hibernate
+      power
       scx
     ];
-
-    nixos = {
-      services.power-profiles-daemon.enable = true;
-    };
   };
 }

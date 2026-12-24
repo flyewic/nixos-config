@@ -1,10 +1,12 @@
 { self, ... }:
 {
   # Standalone portable Neovim wrapper (`nix run .#neovim` works anywhere).
+  # Uses `wlib.modules.default` instead of `wlib.wrapperModules.neovim` to avoid
+  # ~6s of unused plugin/provider module evaluation on every flake eval.
   flake.wrappers.neovim =
     { pkgs, wlib, ... }:
     {
-      imports = [ wlib.wrapperModules.neovim ];
+      imports = [ wlib.modules.default ];
       package = pkgs.neovim-unwrapped;
     };
 

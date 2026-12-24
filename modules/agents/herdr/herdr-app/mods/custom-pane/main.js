@@ -11,19 +11,18 @@ function telling(raw, program, address) {
   if (prefix.test(live)) live = live.replace(prefix, "").trim();
   if (!live || live === address || live === program?.name) return "";
   const lower = live.toLowerCase();
-  if (lower === program?.key || lower === "antigravity cli") return "";
-  const path = /^[~/]|^[A-Za-z]:\\/.test((raw ?? "").replace(/^[^\p{L}\p{N}~/]+/u, ""));
+  if (lower === program?.key || lower === "antigravity cli" || lower === "agy") return "";
+  const stripped = (raw ?? "").replace(/^[^\p{L}\p{N}~/]+/u, "");
+  const path = /^(?:[~/]|[A-Za-z]:\\)/.test(stripped) || /^[a-z0-9._-]+\s+(?:~(?:\/|$)|\/|[A-Za-z]:\\)\S*$/.test(stripped);
   return path || live.includes("@") ? "" : live;
 }
 
 function sessionTitle(p) {
   const term = p.terminal ? terminals().find(t => t.address === p.terminal) : null;
-  const isAgy = p.app === "antigravity" || p.program?.key === "antigravity";
   return (
-    (isAgy ? telling(term?.labels?.["agy.title"], p.program, p.terminal) : "") ||
-    telling(p.title, p.program, p.terminal) ||
     telling(term?.report?.title, p.program, p.terminal) ||
-    telling(term?.labels?.["agy.title"], p.program, p.terminal)
+    telling(term?.labels?.["agy.title"], p.program, p.terminal) ||
+    telling(p.title, p.program, p.terminal)
   );
 }
 

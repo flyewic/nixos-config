@@ -14,6 +14,9 @@
       "vm.watermark_scale_factor" = 125;
     };
 
-    services.earlyoom.enable = true;
+    systemd.oomd = {
+      enableRootSlice = true;
+      enableUserSlices = true;
+    };
   };
 }

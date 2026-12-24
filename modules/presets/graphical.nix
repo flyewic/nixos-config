@@ -4,6 +4,7 @@
     includes = with den.aspects; [
       pipewire
       noctalia
+      kanshi
       theme
       keymaps
       fuzzel
@@ -24,7 +25,6 @@
         # /run/opengl-driver/lib on both Mesa and NVIDIA hosts.
         programs.nix-ld.libraries = with pkgs; [
           alsa-lib
-          at-spi2-atk
           at-spi2-core
           cairo
           cups

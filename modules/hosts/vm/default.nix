@@ -51,7 +51,7 @@ in
       # Known VM passwords; wheel sudo stays passwordless.
       users.users.${user}.initialPassword = "nixos";
       users.users.root.initialPassword = "nixos";
-      security.sudo.wheelNeedsPassword = lib.mkForce false;
+      security.sudo-rs.wheelNeedsPassword = lib.mkForce false;
 
       # Autologin straight into the selected compositor on first boot in the VM;
       # logging out drops back to noctalia-greeter.
@@ -69,10 +69,6 @@ in
           command = sessionCmds.${comp};
           inherit user;
         };
-
-      # Disable wlroots hardware cursors for noctalia-greeter under QEMU virgl.
-      environment.sessionVariables.WLR_NO_HARDWARE_CURSORS = "1";
-      systemd.services.greetd.environment.WLR_NO_HARDWARE_CURSORS = "1";
 
       # QEMU/KVM with virgl GL acceleration.
       virtualisation.vmVariant.virtualisation = {

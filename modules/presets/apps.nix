@@ -8,7 +8,6 @@
     signal
     zen
     ardia
-    opencode-desktop
     telegram-desktop
     thunderbird
     kdeconnect

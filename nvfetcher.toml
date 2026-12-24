@@ -6,11 +6,6 @@ src.github = "flyewic/klang"
 src.prefix = "v"
 fetch.url = "https://github.com/flyewic/klang/releases/download/v$ver/klang-v$ver-x86_64-unknown-linux-gnu.tar.xz"
 
-[opencode-desktop]
-src.github = "anomalyco/opencode"
-src.prefix = "v"
-fetch.url = "https://github.com/anomalyco/opencode/releases/download/v$ver/opencode-desktop-linux-amd64.deb"
-
 [bibata-modern-classic]
 src.github = "ful1e5/Bibata_Cursor"
 src.prefix = "v"

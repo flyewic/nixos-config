@@ -18,5 +18,26 @@
               | xargs -0 nixf-diagnose
             touch $out
           '';
+
+      checks.noctalia-plugins =
+        pkgs.runCommandLocal "noctalia-plugins"
+          {
+            nativeBuildInputs = [
+              pkgs.findutils
+              pkgs.noctalia
+            ];
+          }
+          ''
+            export HOME="$TMPDIR"
+            plugins=()
+            while IFS= read -r -d "" manifest; do
+              plugins+=("$(dirname "$manifest")")
+            done < <(find ${self}/modules -name 'plugin.toml' -type f -print0)
+
+            if [ "''${#plugins[@]}" -gt 0 ]; then
+              noctalia plugins lint "''${plugins[@]}"
+            fi
+            touch $out
+          '';
     };
 }

@@ -35,29 +35,5 @@
 
         services.displayManager.noctalia-greeter.settings.appearance.hide_logo = true;
       };
-
-    hjem =
-      { config, lib, ... }:
-      {
-        kroma.targets = {
-          btop.enable = true;
-          herdr.enable = true;
-          luciole.enable = true;
-          micro.enable = true;
-          umbriel.enable = true;
-          noctalia = {
-            manageConfig = true;
-            extraConfig = {
-              shell.setup_wizard_enabled = false;
-              wallpaper = {
-                enabled = true;
-                fill_mode = "crop";
-                fill_color = lib.mkIf (config.kroma.palette != null) config.kroma.palette.semanticWithHash.bg;
-                directory = "~/Pictures/Wallpapers";
-              };
-            };
-          };
-        };
-      };
   };
 }

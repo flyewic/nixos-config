@@ -1,18 +1,12 @@
 { ... }:
 {
-  den.aspects.printing.nixos = { pkgs, ... }: {
-    services.printing = {
-      enable = true;
-      drivers = with pkgs; [
-        hplip
-        gutenprint
-      ];
-    };
+  den.aspects.printing.nixos = {
+    # Driverless IPP Everywhere / AirPrint via CUPS + Avahi dnssd discovery.
+    services.printing.enable = true;
     services.avahi = {
       enable = true;
       nssmdns4 = true;
       openFirewall = true;
     };
-    environment.systemPackages = [ pkgs.system-config-printer ];
   };
 }

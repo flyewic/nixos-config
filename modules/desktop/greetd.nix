@@ -26,6 +26,11 @@ in
             };
           };
         };
+
+        # Upstream greetd uses Type=idle to keep text greeters from colliding
+        # with console output, which stalls graphical greeters behind unrelated
+        # background boot jobs.
+        systemd.services.greetd.serviceConfig.Type = lib.mkForce "simple";
       };
     };
 }
