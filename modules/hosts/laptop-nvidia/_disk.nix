@@ -18,6 +18,7 @@
             mountpoint = "/boot";
             mountOptions = [
               "umask=0077"
+              "nofail"
               "x-systemd.automount"
               "x-systemd.idle-timeout=60"
             ];

@@ -71,6 +71,10 @@
           pkgs.efibootmgr
           pkgs.sbctl
         ];
+
+        # Limine does not read systemd-boot's random-seed; leaving this enabled
+        # touches /boot during early boot and stalls sysinit.target.
+        systemd.services.systemd-boot-random-seed.enable = false;
       }
       // lib.optionalAttrs (options ? kroma) {
         kroma.targets.limine.transparency = lib.mkDefault "40";

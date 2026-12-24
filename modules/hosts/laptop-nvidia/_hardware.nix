@@ -8,8 +8,6 @@
     "sd_mod"
     "rtsx_pci_sdmmc"
   ];
-  # Early KMS so the Intel iGPU initializes in parallel with TPM2 LUKS unlock.
-  boot.initrd.kernelModules = [ "i915" ];
   boot.kernelModules = [ "kvm-intel" ];
   hardware.enableRedistributableFirmware = true;
   hardware.cpu.intel.updateMicrocode = true;
