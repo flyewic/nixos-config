@@ -1,6 +1,27 @@
-{ ... }:
+{ lib, ... }:
 {
-  den.aspects.mullvad.nixos = {
-    services.mullvad-vpn.enable = true;
+  den.aspects.mullvad = {
+    nixos = {
+      services.mullvad-vpn = {
+        enable = true;
+        gui.enable = true;
+      };
+    };
+
+    # Ship the Noctalia v5 Luau plugin and enable it via kroma's merged config.
+    hjem =
+      { options, ... }:
+      {
+        config = {
+          xdg.data.files = {
+            "noctalia/plugins/mullvad/plugin.toml".source = ./mullvad/noctalia-plugin/plugin.toml;
+            "noctalia/plugins/mullvad/widget.luau".source = ./mullvad/noctalia-plugin/widget.luau;
+            "noctalia/plugins/mullvad/panel.luau".source = ./mullvad/noctalia-plugin/panel.luau;
+          };
+        }
+        // lib.optionalAttrs (options ? kroma) {
+          kroma.targets.noctalia.extraConfig.plugins.enabled = [ "mullvad/mullvad" ];
+        };
+      };
   };
 }

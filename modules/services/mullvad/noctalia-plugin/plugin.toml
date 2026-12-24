@@ -1,0 +1,20 @@
+id = "mullvad/mullvad"
+name = "Mullvad VPN"
+version = "0.1.0"
+plugin_api = 63
+author = "mullvad"
+license = "MIT"
+dependencies = ["mullvad"]
+tags = ["vpn", "network", "privacy", "mullvad"]
+icon = "shield"
+description = "Monitor Mullvad VPN status, connect/disconnect, switch relay locations, and toggle VPN settings."
+
+[[widget]]
+id = "bar"
+entry = "widget.luau"
+
+[[panel]]
+id = "panel"
+entry = "panel.luau"
+width = 360
+height = 460
