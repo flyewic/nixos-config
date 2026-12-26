@@ -15,8 +15,13 @@
       ];
 
       services.logind.settings.Login = {
+        HandlePowerKey = "ignore";
         HandleLidSwitch = "suspend-then-hibernate";
         HandleLidSwitchExternalPower = "suspend-then-hibernate";
+      };
+
+      systemd.sleep.settings.Sleep = {
+        HibernateDelaySec = "30min";
       };
     };
 }

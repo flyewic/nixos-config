@@ -39,7 +39,7 @@ riverctl map normal Super comma spawn "noctalia msg settings-toggle"
 riverctl map normal Super N spawn "noctalia msg panel-toggle notifications"
 
 # --- Security ---
-riverctl map normal Super+Alt L spawn "noctalia msg session lock"
+riverctl map normal Super L spawn "noctalia msg session lock"
 riverctl map normal Super+Shift E exit
 riverctl map normal Ctrl+Alt Delete spawn "noctalia msg panel-toggle control-center"
 
@@ -71,7 +71,6 @@ riverctl map normal Super right focus-view right
 riverctl map normal Super H focus-view left
 riverctl map normal Super J focus-view down
 riverctl map normal Super K focus-view up
-riverctl map normal Super L focus-view right
 
 # --- Window Movement ---
 riverctl map normal Super+Shift left move-view left
