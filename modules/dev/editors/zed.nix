@@ -1,10 +1,30 @@
 { self, ... }:
 let
   extensions = [
+    "dark-discord"
+    "dockerfile"
+    "env"
+    "fish"
+    "golangci-lint"
     "html"
+    "ini"
+    "just"
+    "kdl"
+    "lua"
     "luau"
+    "min-theme"
+    "nginx"
     "nix"
+    "nu"
+    "odin"
+    "oxc"
+    "proto"
+    "sql"
+    "ssh-config"
     "toml"
+    "typst"
+    "wit"
+    "zig"
   ];
 in
 {
