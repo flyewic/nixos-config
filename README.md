@@ -5,7 +5,7 @@ Dendritic NixOS configuration built on `denful/den`, `denful/import-tree`, `denf
 ## Architecture
 
 - **Layered aspects & presets (`den`)**: `modules/` is split into strict dependency rings (`hosts -> presets -> Ring 1 domains -> core`, with `flake/` for repo tooling), enforced by `modules/flake/layers.nix` in `nix flake check`. Every capability file defines one `den.aspects.<name>` contributing to `nixos` and/or `hjem`, and `den.batteries.host-aspects` automatically projects `hjem` config to users. See `docs/architecture.md`.
-- **Per-aspect inputs (`flake-file`)**: Feature inputs (`disko`, `nix-flatpak`, `zol`) are declared inside the aspect that uses them. `flake.nix` is generated with `malm run write-flake`.
+- **Per-aspect inputs (`flake-file`)**: Feature inputs (`disko`, `nix-flatpak`, `rigg`) are declared inside the aspect that uses them. `flake.nix` is generated with `malm run write-flake`.
 - **No Home Manager (`hjem` + `hjem-rum`)**: User dotfiles and desktop configs are managed with `hjem` and `hjem-rum` directly as a NixOS module.
 - **Portable wrappers (`nix-wrapper-modules`)**: `fish`, `neovim`, and `zellij` are wrapped as standalone packages (`nix run .#fish`, `nix run .#neovim`, `nix run .#zellij`) that work on any Linux machine with Nix.
 - **Auto-discovered packages & `nvfetcher`**: Drop custom packages in `packages/<name>/package.nix` (with sources declared in `nvfetcher.toml` and generated into `packages/_sources/` via `malm run update-packages`) and they are exposed under `packages` and `overlays.default`. A weekly GitHub Action (`.github/workflows/update.yml`) updates `nvfetcher` sources and `flake.lock`, runs checks, and opens a PR.

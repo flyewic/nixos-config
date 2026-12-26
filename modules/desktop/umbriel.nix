@@ -10,7 +10,13 @@ let
         name: d:
         let
           pos = "[${toString (builtins.elemAt d.position 0)}, ${toString (builtins.elemAt d.position 1)}]";
-          umbrielVrr = if d.vrr == "off" then "disabled" else d.vrr;
+          umbrielVrr =
+            if d.vrr == "off" then
+              "disabled"
+            else if d.vrr == "on-demand" then
+              "fullscreen"
+            else
+              d.vrr;
           lines = [
             "[output.${name}]"
             ''mode = "${toString d.width}x${toString d.height}@${toString d.refresh}"''

@@ -120,11 +120,11 @@
             prev_profile="$(cat "${stateFile}")"
             rm -f "${stateFile}"
             ${pkgs.power-profiles-daemon}/bin/powerprofilesctl set "''${prev_profile:-balanced}" || true
+            if ${pkgs.systemd}/bin/systemctl is-active --quiet scx_loader.service; then
+              ${config.services.scx-loader.package}/bin/scxctl switch --mode auto || true
+            fi
           fi
           ${lib.optionalString (cfg.lowBatteryKanshiProfile != null) "restore_kanshi_profile"}
-          if ${pkgs.systemd}/bin/systemctl is-active --quiet scx_loader.service; then
-            ${config.services.scx-loader.package}/bin/scxctl switch --mode auto || true
-          fi
           ${pkgs.procps}/bin/sysctl -q -w vm.dirty_writeback_centisecs=1500 || true
         else
           ${pkgs.procps}/bin/sysctl -q -w vm.dirty_writeback_centisecs=6000 || true
@@ -133,21 +133,21 @@
               current_profile="$(${pkgs.power-profiles-daemon}/bin/powerprofilesctl get 2>/dev/null || echo balanced)"
               printf '%s\n' "$current_profile" > "${stateFile}"
               ${pkgs.power-profiles-daemon}/bin/powerprofilesctl set power-saver || true
+              if ${pkgs.systemd}/bin/systemctl is-active --quiet scx_loader.service; then
+                ${config.services.scx-loader.package}/bin/scxctl switch --mode powersave || true
+              fi
             fi
             ${lib.optionalString (cfg.lowBatteryKanshiProfile != null) "apply_low_battery_kanshi"}
-            if ${pkgs.systemd}/bin/systemctl is-active --quiet scx_loader.service; then
-              ${config.services.scx-loader.package}/bin/scxctl switch --mode powersave || true
-            fi
           else
             if [ -r "${stateFile}" ]; then
               prev_profile="$(cat "${stateFile}")"
               rm -f "${stateFile}"
               ${pkgs.power-profiles-daemon}/bin/powerprofilesctl set "''${prev_profile:-balanced}" || true
+              if ${pkgs.systemd}/bin/systemctl is-active --quiet scx_loader.service; then
+                ${config.services.scx-loader.package}/bin/scxctl switch --mode auto || true
+              fi
             fi
             ${lib.optionalString (cfg.lowBatteryKanshiProfile != null) "restore_kanshi_profile"}
-            if ${pkgs.systemd}/bin/systemctl is-active --quiet scx_loader.service; then
-              ${config.services.scx-loader.package}/bin/scxctl switch --mode auto || true
-            fi
           fi
         fi
       '';

@@ -78,7 +78,7 @@ in
                 toolPermission = "always-proceed";
                 trustedWorkspaces = [
                   "${config.directory}/Projects"
-                  "${config.directory}/Projects/nixos-config"
+                  "${config.directory}/nixos-config"
                 ];
                 useG1Credits = true;
               };

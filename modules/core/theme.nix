@@ -44,8 +44,6 @@ in
         kroma = mkKroma pkgs // {
           hjemIntegration.enable = false;
         };
-
-        services.displayManager.noctalia-greeter.settings.appearance.hide_logo = true;
       };
 
     # type: hjem :: HjemModule

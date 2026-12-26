@@ -35,20 +35,27 @@
           enableOffloadCmd = false;
         };
         hardware.nvidia.powerManagement.finegrained = ready;
+        hardware.graphics.extraPackages = lib.mkIf (ready && hasIntel) [ pkgs.intel-media-driver ];
 
         # Pin Vulkan, EGL, and GLX to the iGPU by default so GPU-accelerated
         # apps don't wake the RTD3-suspended dGPU on startup and teardown.
-        environment.sessionVariables = lib.mkIf ready {
-          VK_DRIVER_FILES = vkDriverFiles;
-          __EGL_VENDOR_LIBRARY_FILENAMES = eglVendorFiles;
-          __GLX_VENDOR_LIBRARY_NAME = "mesa";
-        };
+        environment.sessionVariables = lib.mkIf ready (
+          {
+            VK_DRIVER_FILES = vkDriverFiles;
+            __EGL_VENDOR_LIBRARY_FILENAMES = eglVendorFiles;
+            __GLX_VENDOR_LIBRARY_NAME = "mesa";
+          }
+          // lib.optionalAttrs hasIntel {
+            LIBVA_DRIVER_NAME = "iHD";
+          }
+        );
 
         environment.systemPackages = lib.mkIf ready [
           (pkgs.writeShellScriptBin "nvidia-offload" ''
             unset VK_DRIVER_FILES
             unset VK_ICD_FILENAMES
             unset __EGL_VENDOR_LIBRARY_FILENAMES
+            unset LIBVA_DRIVER_NAME
             export __NV_PRIME_RENDER_OFFLOAD=1
             export __NV_PRIME_RENDER_OFFLOAD_PROVIDER=NVIDIA-G0
             export __GLX_VENDOR_LIBRARY_NAME=nvidia

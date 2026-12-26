@@ -1,6 +1,6 @@
 # Dendritic NixOS implementation guide
 
-Status: implemented. `AGENTS.md` is the edit contract; this guide records the design and the reasoning behind it. Placeholders are marked `TODO`.
+Status: superseded (historical v1 design). The repo has migrated to `denful/den`, `hjem`, `nh`, and `flake-file`. See `AGENTS.md` and `docs/architecture.md` for the current architecture and edit contract.
 
 This guide builds a new NixOS configuration in the dendritic pattern. Every Nix file except `flake.nix` is a flake-parts module. A file owns one feature and contributes to every class that feature touches. Hosts do not copy features. They import presets. Presets import aspects.
 

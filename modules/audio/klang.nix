@@ -42,7 +42,8 @@
             "noctalia/plugins/klang/widget.luau".source = ./klang/noctalia-plugin/widget.luau;
             "noctalia/plugins/klang/panel.luau".source = ./klang/noctalia-plugin/panel.luau;
           };
-
+        }
+        // lib.optionalAttrs (options ? kroma) {
           kroma.targets.noctalia.extraConfig.plugins.enabled = [ "klang/klang" ];
         }
         // lib.optionalAttrs (options ? agents) {

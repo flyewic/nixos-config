@@ -21,6 +21,9 @@ in
     let
       canonicalHosts = builtins.attrNames (flakeConfig.den.hosts.${system} or { });
       hostCfgs = lib.genAttrs canonicalHosts (name: self.nixosConfigurations.${name}.config);
+      hjemHosts = lib.filter (
+        name: (hostCfgs.${name}.hjem.users ? ${userName}) && (config.packages ? "hjem-relink-${name}")
+      ) canonicalHosts;
       hjemLib = import "${inputs.hjem}/lib.nix" { inherit lib pkgs; };
 
       mkOsHjemManifest =
@@ -128,7 +131,7 @@ in
               pkgNames = map (p: p.pname or p.name or "") hjemUser.packages;
             in
             cfg.hjem.clobberByDefault && hjemUser.enable && !(lib.elem "adw-gtk3" pkgNames)
-          ) canonicalHosts;
+          ) hjemHosts;
           expected = true;
         };
 
@@ -137,16 +140,16 @@ in
           expr = {
             desktopNixos = hostCfgs.desktop.chord.modKey;
             desktopHjem = hostCfgs.desktop.hjem.users.${userName}.chord.modKey;
-            kolboNixos = hostCfgs.laptop-nvidia.chord.modKey;
-            kolboHjem = hostCfgs.laptop-nvidia.hjem.users.${userName}.chord.modKey;
+            laptopNvidiaNixos = hostCfgs.laptop-nvidia.chord.modKey;
+            laptopNvidiaHjem = hostCfgs.laptop-nvidia.hjem.users.${userName}.chord.modKey;
             vmNixos = hostCfgs.vm.chord.modKey;
             vmHjem = hostCfgs.vm.hjem.users.${userName}.chord.modKey;
           };
           expected = {
             desktopNixos = "super";
             desktopHjem = "super";
-            kolboNixos = "super";
-            kolboHjem = "super";
+            laptopNvidiaNixos = "super";
+            laptopNvidiaHjem = "super";
             vmNixos = "alt";
             vmHjem = "alt";
           };
@@ -172,7 +175,7 @@ in
         };
 
         # --- Rendered compositor, kanshi, and reload hook invariants ---
-        testKolboKanshiAndHooks = {
+        testLaptopNvidiaKanshiAndHooks = {
           expr =
             let
               hjemUser = hostCfgs.laptop-nvidia.hjem.users.${userName};
@@ -241,12 +244,12 @@ in
                 bash -n "${relinkPkg}/bin/hjem-relink"
                 bun run ${self}/tools/src/check-hjem-parity.ts "${name}" "${osManifest}" "${relinkPkg}/bin/hjem-relink"
               ''
-            ) canonicalHosts}
+            ) hjemHosts}
             touch $out
           '';
 
       # 3. Validate rendered Hjem config files (JSON/TOML syntax and zero
-      # unrendered `@nixos:` / `@kroma:` markers) on laptop-nvidia and vm.
+      # unrendered `@nixos:` / `@kroma:` markers) across every Hjem host.
       checks.rendered-configs =
         pkgs.runCommandLocal "rendered-configs"
           {
@@ -254,21 +257,15 @@ in
           }
           ''
             set -euo pipefail
-            ${lib.concatMapStringsSep "\n"
-              (
-                name:
-                let
-                  osManifest = mkOsHjemManifest name;
-                in
-                ''
-                  bun run ${self}/tools/src/check-rendered-configs.ts "${name}" "${osManifest}"
-                ''
-              )
-              [
-                "laptop-nvidia"
-                "vm"
-              ]
-            }
+            ${lib.concatMapStringsSep "\n" (
+              name:
+              let
+                osManifest = mkOsHjemManifest name;
+              in
+              ''
+                bun run ${self}/tools/src/check-rendered-configs.ts "${name}" "${osManifest}"
+              ''
+            ) hjemHosts}
             touch $out
           '';
 

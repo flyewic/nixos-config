@@ -23,8 +23,13 @@ in
         };
 
         systemd.user.services.noctalia = {
-          # Expose system binaries so Noctalia plugins and launcher actions find them.
-          path = [ "/run/current-system/sw" ];
+          # Keep setuid wrappers first so pkexec/polkit actions work, followed
+          # by per-user and system binaries for Noctalia plugins and launchers.
+          path = [
+            "/run/wrappers"
+            "/etc/profiles/per-user/${user}"
+            "/run/current-system/sw"
+          ];
           # Restart Noctalia automatically when its declarative config or palette changes.
           restartTriggers = lib.concatMap (f: lib.optional (xdgFiles ? ${f}) xdgFiles.${f}.source) watchFiles;
           serviceConfig.RestartSec = 3;

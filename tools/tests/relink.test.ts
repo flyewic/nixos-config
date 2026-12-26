@@ -61,14 +61,14 @@ describe("hjem-relink helpers", () => {
   });
 
   test("matches shell globs and selects hooks", () => {
-    expect(matchShellGlob("*/.config/umbriel/*", "/home/flye/.config/umbriel/config.toml")).toBe(true);
-    expect(matchShellGlob("*/.config/umbriel/*", "/home/flye/.config/niri/config.kdl")).toBe(false);
+    expect(matchShellGlob("*/.config/umbriel/*", "/home/u/.config/umbriel/config.toml")).toBe(true);
+    expect(matchShellGlob("*/.config/umbriel/*", "/home/u/.config/niri/config.kdl")).toBe(false);
 
     const hooks: RelinkHook[] = [
       { name: "umbriel", patterns: ["*/.config/umbriel/*"], command: "true" },
       { name: "noctalia", patterns: ["*/.config/noctalia/*", "*/.local/share/noctalia/*"], command: "true" },
     ];
-    expect(selectHooksToRun(hooks, ["/home/flye/.config/umbriel/kroma.toml"], false).map((h) => h.name)).toEqual([
+    expect(selectHooksToRun(hooks, ["/home/u/.config/umbriel/kroma.toml"], false).map((h) => h.name)).toEqual([
       "umbriel",
     ]);
     expect(selectHooksToRun(hooks, [], true).map((h) => h.name)).toEqual(["umbriel", "noctalia"]);
