@@ -12,5 +12,10 @@
     "skipLibCheck": true,
     "types": []
   },
-  "include": ["src/**/*.ts", "tests/**/*.ts"]
+  "include": [
+    "config/**/*.ts",
+    "tools/src/**/*.ts",
+    "tools/generated/**/*.d.ts",
+    "tools/tests/**/*.ts"
+  ]
 }

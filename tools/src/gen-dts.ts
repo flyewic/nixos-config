@@ -1,0 +1,124 @@
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
+import { argv, exit } from "node:process";
+
+export type SchemaType =
+  | { readonly kind: "primitive"; readonly value: "string" | "number" | "boolean" }
+  | { readonly kind: "enum"; readonly values: readonly (string | number | boolean)[] }
+  | { readonly kind: "nullOr"; readonly elem: SchemaType }
+  | { readonly kind: "list"; readonly elem: SchemaType }
+  | { readonly kind: "record"; readonly elem: SchemaType }
+  | { readonly kind: "union"; readonly members: readonly SchemaType[] }
+  | { readonly kind: "object"; readonly fields: SchemaTree }
+  | { readonly kind: "unknown" };
+
+export type SchemaNode =
+  | {
+      readonly kind: "option";
+      readonly optional: boolean;
+      readonly readOnly: boolean;
+      readonly description: string | null;
+      readonly type: SchemaType;
+    }
+  | {
+      readonly kind: "namespace";
+      readonly fields: SchemaTree;
+    };
+
+export type SchemaTree = Readonly<Record<string, SchemaNode>>;
+
+const VALID_IDENT_RE = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
+
+function formatKey(key: string): string {
+  return VALID_IDENT_RE.test(key) ? key : JSON.stringify(key);
+}
+
+function formatJsDoc(description: string | null, indent: string): string {
+  if (!description) return "";
+  const safe = description.replace(/\*\//g, "*\\/");
+  const lines = safe.split("\n").map((l) => l.trimEnd());
+  if (lines.length === 1) {
+    return `${indent}/** ${lines[0]} */\n`;
+  }
+  return `${indent}/**\n${lines.map((l) => `${indent} * ${l}`.trimEnd()).join("\n")}\n${indent} */\n`;
+}
+
+export function renderType(t: SchemaType, indent: string): string {
+  switch (t.kind) {
+    case "primitive":
+      return t.value;
+    case "enum":
+      if (t.values.length === 0) return "unknown";
+      return t.values.map((v) => JSON.stringify(v)).join(" | ");
+    case "nullOr": {
+      const inner = renderType(t.elem, indent);
+      return inner === "unknown" ? "unknown" : `${inner} | null`;
+    }
+    case "list": {
+      const inner = renderType(t.elem, indent);
+      const needsParens = inner.includes(" | ") || inner.includes("\n");
+      return needsParens ? `readonly (${inner})[]` : `readonly ${inner}[]`;
+    }
+    case "record":
+      return `Readonly<Record<string, ${renderType(t.elem, indent)}>>`;
+    case "union": {
+      const rendered = [...new Set(t.members.map((m) => renderType(m, indent)))];
+      return rendered.length === 0 ? "unknown" : rendered.join(" | ");
+    }
+    case "object":
+      return renderTree(t.fields, indent);
+    case "unknown":
+      return "unknown";
+  }
+}
+
+export function renderTree(tree: SchemaTree, indent: string): string {
+  const keys = Object.keys(tree).sort();
+  if (keys.length === 0) return "Readonly<Record<string, unknown>>";
+
+  const innerIndent = `${indent}  `;
+  const lines: string[] = ["{"];
+  for (const key of keys) {
+    const node = tree[key]!;
+    if (node.kind === "option") {
+      const doc = formatJsDoc(node.description, innerIndent);
+      const optMark = node.optional ? "?" : "";
+      const typeStr = renderType(node.type, innerIndent);
+      lines.push(`${doc}${innerIndent}readonly ${formatKey(key)}${optMark}: ${typeStr};`);
+    } else {
+      const typeStr = renderTree(node.fields, innerIndent);
+      lines.push(`${innerIndent}readonly ${formatKey(key)}?: ${typeStr};`);
+    }
+  }
+  lines.push(`${indent}}`);
+  return lines.join("\n");
+}
+
+export function generateDts(interfaceName: string, tree: SchemaTree, sourceLabel: string): string {
+  const body = renderTree(tree, "");
+  return [
+    `// Auto-generated from ${sourceLabel} via \`malm run gen-types\`.`,
+    `// Do not edit by hand.`,
+    ``,
+    `export type ${interfaceName} = ${body};`,
+    ``,
+  ].join("\n");
+}
+
+function main(): void {
+  const [, , interfaceName, inputJsonPath, outputDtsPath, sourceLabel] = argv;
+  if (!interfaceName || !inputJsonPath || !outputDtsPath) {
+    console.error("usage: gen-dts.ts <InterfaceName> <schema.json> <output.d.ts> [source-label]");
+    exit(2);
+  }
+
+  const tree = JSON.parse(readFileSync(inputJsonPath, "utf-8")) as SchemaTree;
+  const dts = generateDts(interfaceName, tree, sourceLabel ?? inputJsonPath);
+  mkdirSync(dirname(outputDtsPath), { recursive: true });
+  writeFileSync(outputDtsPath, dts);
+  console.log(`Wrote ${outputDtsPath} (${Object.keys(tree).length} top-level fields)`);
+}
+
+if (import.meta.main) {
+  main();
+}

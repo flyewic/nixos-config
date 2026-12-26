@@ -49,7 +49,7 @@ run = "nix flake check --no-build"
 [tasks.typecheck]
 desc = "Run static type checking with tix and TS 7 (tsc)"
 run = '''
-nix develop -c tsc --noEmit -p tools/tsconfig.json
+nix develop -c tsc --noEmit -p tsconfig.json
 if [ -d .tix ]; then
   TIX_BUILTIN_STUBS="$PWD/.tix" nix develop -c tix check --timing
 else
@@ -57,9 +57,75 @@ else
 fi
 '''
 
+[tasks.gen-config]
+desc = "Compile typed config/*.ts files into config/generated/*.json"
+run = "nix develop -c bun run tools/src/build-config.ts"
+
 [tasks.test-tools]
 desc = "Run TypeScript tooling unit tests with bun test"
 run = "nix develop -c bun test tools/tests"
+
+[tasks.gen-types]
+desc = "Generate TypeScript .d.ts definitions from live Nix flake options"
+run = '''
+set -euo pipefail
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+
+# 1. identity.d.ts
+nix eval --json --impure --expr '
+  let
+    f = builtins.getFlake (toString ./.);
+    lib = f.inputs.nixpkgs.lib;
+    ex = import ./tools/nix/extract-schema.nix { inherit lib; };
+    ev = lib.evalModules { modules = [ ./modules/core/identity.nix { options.den.aspects = lib.mkOption { type = lib.types.attrs; default = {}; }; } ]; };
+  in ex.extractTree 5 ev.options.identity
+' > "$tmp/identity.json"
+nix develop -c bun run tools/src/gen-dts.ts IdentityConfig "$tmp/identity.json" tools/generated/identity.d.ts "modules/core/identity.nix"
+
+# 2. den-host.d.ts
+nix eval --json --impure --expr '
+  let
+    f = builtins.getFlake (toString ./.);
+    lib = f.inputs.nixpkgs.lib;
+    ex = import ./tools/nix/extract-schema.nix { inherit lib; };
+    hostOpts = f.inputs.flake-parts.lib.evalFlakeModule { inputs = f.inputs // { self = f; }; } (f.inputs.import-tree ./modules);
+    h = hostOpts.config.den.schema.host;
+    hostEval = lib.evalModules { modules = h.__kindImports ++ h.mixins ++ [ { options = h.options; } ]; };
+  in ex.extractTree 6 hostEval.options
+' > "$tmp/den-host.json"
+nix develop -c bun run tools/src/gen-dts.ts DenHostConfig "$tmp/den-host.json" tools/generated/den-host.d.ts "den.schema.host"
+
+# 3. hjem.d.ts
+nix eval --json --impure --expr '
+  let
+    f = builtins.getFlake (toString ./.);
+    lib = f.inputs.nixpkgs.lib;
+    pkgs = f.inputs.nixpkgs.legacyPackages.x86_64-linux;
+    hjemLib = import "${f.inputs.hjem}/lib.nix" { inherit lib pkgs; };
+    ex = import ./tools/nix/extract-schema.nix { inherit lib; };
+    ev = lib.evalModules {
+      specialArgs = { inherit pkgs; hjem-lib = hjemLib; };
+      modules = [
+        "${f.inputs.hjem}/modules/common/user.nix"
+        f.inputs.hjem-rum.hjemModules.default
+        f.inputs.nix-splice.hjemModules.default
+        f.inputs.kroma.hjemModules.default
+        f.inputs.chord.hjemModules.default
+        f.inputs.nix-agents.hjemModules.default
+        f.inputs.rigg.hjemModules.default
+        {
+          _module.args.name = "user";
+          user = "user";
+          directory = "/home/user";
+          clobberFiles = true;
+        }
+      ];
+    };
+  in ex.extractTree 6 ev.options
+' > "$tmp/hjem.json"
+nix develop -c bun run tools/src/gen-dts.ts HjemUserConfig "$tmp/hjem.json" tools/generated/hjem.d.ts "hjem + hjem-rum + kroma + chord + nix-splice + nix-agents + rigg"
+'''
 
 [tasks.gen-stubs]
 desc = "Generate and compile local NixOS + Hjem .tix stubs from pinned flake.lock"
