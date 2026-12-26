@@ -1,0 +1,99 @@
+# Custom tix context stub for dendritic `den` flake-parts modules under `modules/`.
+
+type Identity = {
+  username: string,
+  stateVersion: string,
+  timeZone: string,
+  git: {
+    name: string,
+    email: string,
+    ...
+  },
+  keyboard: {
+    layout: string,
+    variant: string,
+    ...
+  },
+  adminAuthorizedKeys: [string],
+  ...
+};
+
+type HostDisplay = {
+  primary: bool,
+  width: int,
+  height: int,
+  refresh: int | float,
+  position: [int],
+  scale: int | float,
+  vrr: string | null,
+  hdr: bool,
+  ...
+};
+
+type DenHost = {
+  name: string,
+  hostName: string | null,
+  timeZone: string | null,
+  compositor: string | null,
+  isVm: bool,
+  isLaptop: bool,
+  hasNvidia: bool,
+  isPrimeOffload: bool,
+  displays: { _: HostDisplay },
+  keyboard: {
+    layout: string,
+    variant: string,
+    ...
+  },
+  users: { _: { userName: string, ... } },
+  ...
+};
+
+type NixosModule = {
+  config: NixosConfig,
+  lib: Lib,
+  pkgs: Pkgs,
+  options: { ... },
+  ...
+} -> { ... };
+
+type HjemModule = {
+  config: HjemConfig,
+  lib: Lib,
+  pkgs: Pkgs,
+  options: { ... },
+  ...
+} -> { ... };
+
+type HostAspectFn = { host: DenHost, ... } -> { ... };
+type UserAspectFn = { host: DenHost, user: { userName: string, ... }, ... } -> { ... };
+
+module denAspect {
+  val config :: {
+    identity: Identity,
+    den: {
+      hosts: { _: { _: DenHost } },
+      aspects: { _: any },
+      ...
+    },
+    flake: { ... },
+    ...
+  };
+  val den :: {
+    aspects: { _: any },
+    batteries: { ... },
+    default: { ... },
+    hosts: { _: { _: DenHost } },
+    lib: { ... },
+    schema: { ... },
+    ...
+  };
+  val inputs :: { ... };
+  val lib :: Lib;
+  val self :: {
+    outPath: path,
+    packages: { _: { _: Derivation } },
+    nixosConfigurations: { _: { config: { ... }, pkgs: Pkgs, ... } },
+    ...
+  };
+}

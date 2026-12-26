@@ -5,6 +5,9 @@ result-*
 # direnv
 .direnv/
 
+# tix local generated stubs & parse caches
+.tix/
+
 # Age private keys. The encrypted secrets/secrets.yaml and .sops.yaml stay tracked.
 age/
 *.age

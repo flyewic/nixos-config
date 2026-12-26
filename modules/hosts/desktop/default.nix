@@ -7,6 +7,7 @@ in
     hostName = "bropor";
     timeZone = "Europe/Stockholm";
     compositor = "umbriel";
+    hasNvidia = true;
     users.${user} = { };
   };
 

@@ -16,11 +16,14 @@
           inputs'.nixos-anywhere.packages.default
           inputs'.malm.packages.malm
           pkgs.nh
+          pkgs.bun
+          pkgs.typescript
           pkgs.nixf-diagnose
+          config.packages.tix
           pkgs.nvfetcher
           pkgs.watchexec
-          pkgs.lixPackageSets.latest.nix-eval-jobs
-          pkgs.lixPackageSets.latest.nix-fast-build
+          pkgs.nix-eval-jobs
+          pkgs.nix-fast-build
         ];
       };
     };

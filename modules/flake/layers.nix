@@ -58,12 +58,12 @@ in
       checks.layer-boundaries =
         pkgs.runCommandLocal "layer-boundaries"
           {
-            nativeBuildInputs = [ pkgs.python3 ];
+            nativeBuildInputs = [ pkgs.bun ];
             LAYER_SPEC = builtins.toJSON layerSpec;
             MODULES_DIR = "${self}/modules";
           }
           ''
-            python3 ${./_check-layers.py}
+            bun run ${self}/tools/src/check-layers.ts
             touch $out
           '';
     };

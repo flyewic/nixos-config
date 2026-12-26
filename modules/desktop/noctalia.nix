@@ -4,6 +4,7 @@ let
 in
 {
   den.aspects.noctalia = {
+    # type: nixos :: NixosModule
     nixos =
       { config, ... }:
       let
@@ -28,24 +29,9 @@ in
           restartTriggers = lib.concatMap (f: lib.optional (xdgFiles ? ${f}) xdgFiles.${f}.source) watchFiles;
           serviceConfig.RestartSec = 3;
         };
-
-        hjemRelink.hooks.noctalia = {
-          patterns = [
-            "*/.config/noctalia/*"
-            "*/.local/share/noctalia/*"
-          ];
-          command = ''
-            if systemctl --user is-active --quiet noctalia.service 2>/dev/null; then
-              if systemctl --user restart noctalia.service; then
-                echo "hjem-relink: restarted noctalia"
-              else
-                echo "hjem-relink: failed to restart noctalia" >&2
-              fi
-            fi
-          '';
-        };
       };
 
+    # type: hjem :: HjemModule
     hjem =
       { config, options, ... }:
       let
@@ -54,11 +40,45 @@ in
         );
       in
       {
-        config = lib.optionalAttrs (options ? kroma) {
+        config = {
+          hjemRelink.hooks.noctalia = {
+            patterns = [
+              "*/.config/noctalia/*"
+              "*/.local/share/noctalia/*"
+            ];
+            command = ''
+              if systemctl --user is-active --quiet noctalia.service 2>/dev/null; then
+                if systemctl --user restart noctalia.service; then
+                  echo "hjem-relink: restarted noctalia"
+                else
+                  echo "hjem-relink: failed to restart noctalia" >&2
+                fi
+              fi
+            '';
+          };
+        }
+        // lib.optionalAttrs (options ? kroma) {
           kroma.targets.noctalia = {
             manageConfig = true;
             extraConfig = {
               shell.setup_wizard_enabled = false;
+              idle.behavior = {
+                lock = {
+                  enabled = true;
+                  action = "lock";
+                  timeout = 600;
+                };
+                screen-off = {
+                  enabled = true;
+                  action = "screen_off";
+                  timeout = 660;
+                };
+                lock-and-suspend = {
+                  enabled = true;
+                  action = "lock_and_suspend";
+                  timeout = 900;
+                };
+              };
               wallpaper = {
                 enabled = true;
                 fill_mode = "crop";

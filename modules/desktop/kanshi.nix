@@ -1,5 +1,6 @@
 { lib, ... }:
 let
+  # type: renderOutput :: string -> HostDisplay -> string
   renderOutput =
     name: d:
     let
@@ -14,6 +15,7 @@ let
     in
     "  output ${name} enable mode ${toString d.width}x${toString d.height}@${toString d.refresh}Hz position ${pos} scale ${toString d.scale}${vrr}";
 
+  # type: renderDefaultProfile :: { _: HostDisplay } -> string
   renderDefaultProfile =
     displays:
     if displays == { } then
@@ -31,21 +33,9 @@ in
   den.aspects.kanshi = {
     nixos = {
       services.kanshi.enable = true;
-
-      hjemRelink.hooks.kanshi = {
-        patterns = [ "*/.config/kanshi/*" ];
-        command = ''
-          if command -v kanshictl >/dev/null 2>&1 && systemctl --user is-active --quiet kanshi.service 2>/dev/null; then
-            if kanshictl reload; then
-              echo "hjem-relink: reloaded kanshi"
-            else
-              echo "hjem-relink: failed to reload kanshi" >&2
-            fi
-          fi
-        '';
-      };
     };
 
+    # type: hjem :: HjemModule
     hjem =
       { config, ... }:
       let
@@ -63,6 +53,19 @@ in
         };
 
         kroma.targets.noctalia.extraConfig.plugins.enabled = [ "kanshi/kanshi" ];
+
+        hjemRelink.hooks.kanshi = {
+          patterns = [ "*/.config/kanshi/*" ];
+          command = ''
+            if command -v kanshictl >/dev/null 2>&1 && systemctl --user is-active --quiet kanshi.service 2>/dev/null; then
+              if kanshictl reload; then
+                echo "hjem-relink: reloaded kanshi"
+              else
+                echo "hjem-relink: failed to reload kanshi" >&2
+              fi
+            fi
+          '';
+        };
       };
   };
 }

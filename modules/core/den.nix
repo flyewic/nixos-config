@@ -20,6 +20,30 @@ let
         description = "Wayland compositor aspect to enable on this host.";
       };
 
+      isVm = lib.mkOption {
+        type = lib.types.bool;
+        default = false;
+        description = "Whether this host is a QEMU/KVM guest VM.";
+      };
+
+      isLaptop = lib.mkOption {
+        type = lib.types.bool;
+        default = false;
+        description = "Whether this host is a laptop (battery/power-profiles-daemon).";
+      };
+
+      hasNvidia = lib.mkOption {
+        type = lib.types.bool;
+        default = false;
+        description = "Whether this host uses the NVIDIA driver.";
+      };
+
+      isPrimeOffload = lib.mkOption {
+        type = lib.types.bool;
+        default = false;
+        description = "Whether this host uses NVIDIA PRIME offload.";
+      };
+
       displays = lib.mkOption {
         type = lib.types.attrsOf (
           lib.types.submodule {
@@ -96,6 +120,7 @@ let
   # Shared host behavior driven by typed host metadata.
   flakeConfig = config;
 
+  # type: hostDefaults :: HostAspectFn
   hostDefaults =
     { host, ... }:
     {
@@ -103,57 +128,88 @@ let
         host.compositor != null && den.aspects ? ${host.compositor}
       ) den.aspects.${host.compositor};
 
+      # type: nixos :: NixosModule
       nixos =
         { config, ... }:
         let
           osConfig = config;
         in
         {
-          assertions = lib.optional (host.compositor != null) {
-            assertion = den.aspects ? ${host.compositor};
-            message = "Host '${host.name}' sets compositor = \"${host.compositor}\", which is not a defined den aspect.";
-          };
+          assertions =
+            lib.optional (host.compositor != null) {
+              assertion = den.aspects ? ${host.compositor};
+              message = "Host '${host.name}' sets compositor = \"${host.compositor}\", which is not a defined den aspect.";
+            }
+            ++ [
+              {
+                assertion = host.isVm == osConfig.services.qemuGuest.enable;
+                message = "Host '${host.name}' has isVm = ${lib.boolToString host.isVm}, which does not match services.qemuGuest.enable.";
+              }
+              {
+                assertion = host.isLaptop == osConfig.services.power-profiles-daemon.enable;
+                message = "Host '${host.name}' has isLaptop = ${lib.boolToString host.isLaptop}, which does not match services.power-profiles-daemon.enable.";
+              }
+              {
+                assertion = host.hasNvidia == (lib.elem "nvidia" osConfig.services.xserver.videoDrivers);
+                message = "Host '${host.name}' has hasNvidia = ${lib.boolToString host.hasNvidia}, which does not match services.xserver.videoDrivers.";
+              }
+              {
+                assertion = host.isPrimeOffload == (osConfig.hardware.nvidia.prime.offload.enable or false);
+                message = "Host '${host.name}' has isPrimeOffload = ${lib.boolToString host.isPrimeOffload}, which does not match hardware.nvidia.prime.offload.enable.";
+              }
+            ];
 
           networking.hostName = lib.mkDefault (if host.hostName != null then host.hostName else host.name);
           time.timeZone = lib.mkDefault (
             if host.timeZone != null then host.timeZone else flakeConfig.identity.timeZone
           );
-          # Inject hjem-rum and nix-splice modules into every host's hjem evaluation,
-          # expose live host + NixOS config facts in `splice.vars`, and allow
-          # declarative files to replace stale unmanaged files.
-          hjem = {
-            clobberByDefault = true;
-            extraModules = [
-              inputs.hjem-rum.hjemModules.default
-              inputs.nix-splice.hjemModules.default
-              {
-                splice = {
-                  prefix = lib.mkDefault "nixos";
-                  vars = {
-                    hostName = lib.mkDefault osConfig.networking.hostName;
-                    timeZone = lib.mkDefault osConfig.time.timeZone;
-                    compositor = lib.mkDefault host.compositor;
-                    isVm = lib.mkDefault osConfig.services.qemuGuest.enable;
-                    isLaptop = lib.mkDefault osConfig.services.power-profiles-daemon.enable;
-                    hasNvidia = lib.mkDefault (lib.elem "nvidia" osConfig.services.xserver.videoDrivers);
-                    isPrimeOffload = lib.mkDefault (osConfig.hardware.nvidia.prime.offload.enable or false);
-                    keyboard = lib.mkDefault host.keyboard;
-                    displays = lib.mkDefault host.displays;
-                  };
-                };
-              }
-            ];
+          # Allow declarative files to replace stale unmanaged files.
+          hjem.clobberByDefault = true;
+        };
+    };
+
+  # Inject hjem-rum, nix-splice, and typed host facts directly into the user
+  # (`hjem`) scope so both NixOS and standalone `hjem-relink` evaluate the exact
+  # same module set without depending on `osConfig`.
+  # type: userHjemDefaults :: HostAspectFn
+  userHjemDefaults =
+    { host, ... }:
+    {
+      hjem = {
+        imports = [
+          inputs.hjem-rum.hjemModules.default
+          inputs.nix-splice.hjemModules.default
+        ];
+
+        splice = {
+          prefix = lib.mkDefault "nixos";
+          vars = {
+            hostName = lib.mkDefault (if host.hostName != null then host.hostName else host.name);
+            timeZone = lib.mkDefault (
+              if host.timeZone != null then host.timeZone else flakeConfig.identity.timeZone
+            );
+            compositor = lib.mkDefault host.compositor;
+            isVm = lib.mkDefault host.isVm;
+            isLaptop = lib.mkDefault host.isLaptop;
+            hasNvidia = lib.mkDefault host.hasNvidia;
+            isPrimeOffload = lib.mkDefault host.isPrimeOffload;
+            keyboard = lib.mkDefault host.keyboard;
+            displays = lib.mkDefault host.displays;
           };
         };
+      };
     };
 
   # Forward the host's selected compositor aspect into the user (hjem) scope.
   # Required because den.batteries.host-aspects only walks den.aspects.<host>,
   # not den.schema.host.includes (hostDefaults).
+  # type: userCompositor :: HostAspectFn
   userCompositor =
     { host, ... }:
     {
-      includes = lib.optional (host.compositor != null) den.aspects.${host.compositor};
+      includes = lib.optional (
+        host.compositor != null && den.aspects ? ${host.compositor}
+      ) den.aspects.${host.compositor};
     };
 in
 {
@@ -171,6 +227,7 @@ in
   den.schema.user.includes = [
     den.batteries.host-aspects
     userCompositor
+    userHjemDefaults
   ];
 
   # Hosts accept typed metadata and receive user-provided NixOS configs.

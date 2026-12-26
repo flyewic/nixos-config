@@ -67,6 +67,10 @@ in
         enable = true;
         useNautilus = false;
       };
+    };
+
+    hjem = {
+      splice.xdgConfigFiles."niri/config.kdl" = ./niri/config.kdl;
 
       hjemRelink.hooks.niri = {
         patterns = [ "*/.config/niri/*" ];
@@ -81,7 +85,5 @@ in
         '';
       };
     };
-
-    hjem.splice.xdgConfigFiles."niri/config.kdl" = ./niri/config.kdl;
   };
 }

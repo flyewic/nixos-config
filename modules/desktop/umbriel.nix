@@ -2,6 +2,7 @@
 let
   user = config.identity.username;
 
+  # type: renderMonitors :: { _: HostDisplay } -> string
   renderMonitors =
     displays:
     lib.concatStringsSep "\n\n" (
@@ -61,23 +62,11 @@ in
       )
     ];
 
+    # type: nixos :: NixosModule
     nixos =
       { config, pkgs, ... }:
       {
         programs.umbriel.enable = true;
-
-        hjemRelink.hooks.umbriel = {
-          patterns = [ "*/.config/umbriel/*" ];
-          command = ''
-            if command -v umbriel >/dev/null 2>&1 && pgrep -xu "$(id -u)" umbriel >/dev/null 2>&1; then
-              if umbriel msg config-reload; then
-                echo "hjem-relink: reloaded umbriel"
-              else
-                echo "hjem-relink: failed to reload umbriel" >&2
-              fi
-            fi
-          '';
-        };
 
         # Live-reload Umbriel whenever its config or kroma theme changes on `nh os switch`.
         systemd.user.services.umbriel-reload =
@@ -102,6 +91,7 @@ in
           };
       };
 
+    # type: hjem :: HjemModule
     hjem =
       { options, ... }:
       {
@@ -112,6 +102,19 @@ in
           // {
             chord.targets.umbriel.enable = true;
             splice.xdgConfigFiles."umbriel/config.toml" = ./umbriel/config.toml;
+
+            hjemRelink.hooks.umbriel = {
+              patterns = [ "*/.config/umbriel/*" ];
+              command = ''
+                if command -v umbriel >/dev/null 2>&1 && pgrep -xu "$(id -u)" umbriel >/dev/null 2>&1; then
+                  if umbriel msg config-reload; then
+                    echo "hjem-relink: reloaded umbriel"
+                  else
+                    echo "hjem-relink: failed to reload umbriel" >&2
+                  fi
+                fi
+              '';
+            };
           };
       };
   };

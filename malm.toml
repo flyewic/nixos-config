@@ -46,8 +46,67 @@ run = "nix flake check"
 desc = "Evaluate only, build nothing"
 run = "nix flake check --no-build"
 
+[tasks.typecheck]
+desc = "Run static type checking with tix and TS 7 (tsc)"
+run = '''
+nix develop -c tsc --noEmit -p tools/tsconfig.json
+if [ -d .tix ]; then
+  TIX_BUILTIN_STUBS="$PWD/.tix" nix develop -c tix check --timing
+else
+  nix develop -c tix check --timing
+fi
+'''
+
+[tasks.test-tools]
+desc = "Run TypeScript tooling unit tests with bun test"
+run = "nix develop -c bun test tools/tests"
+
+[tasks.gen-stubs]
+desc = "Generate and compile local NixOS + Hjem .tix stubs from pinned flake.lock"
+run = '''
+set -euo pipefail
+mkdir -p .tix
+nixpkgs_path="$(nix eval --raw --impure --expr '(builtins.getFlake (toString ./.)).inputs.nixpkgs.outPath')"
+nix develop -c tix stubs generate nixos --nixpkgs "$nixpkgs_path" --max-depth 5 -o .tix/nixos.tix
+nix develop -c tix stubs generate module \
+  --name hjem \
+  --options-expr "
+    let
+      f = builtins.getFlake \"$PWD\";
+      lib = f.inputs.nixpkgs.lib;
+      pkgs = f.inputs.nixpkgs.legacyPackages.x86_64-linux;
+      hjemLib = import \"\${f.inputs.hjem}/lib.nix\" { inherit lib pkgs; };
+    in
+    (lib.evalModules {
+      specialArgs = { inherit pkgs; hjem-lib = hjemLib; };
+      modules = [
+        \"\${f.inputs.hjem}/modules/common/user.nix\"
+        f.inputs.hjem-rum.hjemModules.default
+        f.inputs.nix-splice.hjemModules.default
+        f.inputs.kroma.hjemModules.default
+        f.inputs.chord.hjemModules.default
+        f.inputs.nix-agents.hjemModules.default
+        f.inputs.rigg.hjemModules.default
+        {
+          _module.args.name = \"user\";
+          user = \"user\";
+          directory = \"/home/user\";
+          clobberFiles = true;
+        }
+      ];
+    }).options
+  " \
+  --context-arg config \
+  --context-arg lib \
+  --context-arg pkgs \
+  --context-arg options \
+  --max-depth 5 \
+  -o .tix/hjem.tix
+nix develop -c tix stubs compile .tix
+'''
+
 [tasks.fast-check]
-desc = "Evaluate checks in parallel with nix-fast-build (Lix)"
+desc = "Evaluate checks in parallel with nix-fast-build"
 run = "nix develop -c nix-fast-build --flake .#checks --skip-cached"
 
 [tasks.facter]
@@ -103,7 +162,7 @@ esac
 if [ -z "$host" ]; then
   host="$(uname -n)"
 fi
-relink="$(nix build --no-link --print-out-paths ".#nixosConfigurations.${host}.config.system.build.hjemRelink")"
+relink="$(nix build --no-link --print-out-paths ".#hjem-relink-${host}")"
 "$relink/bin/hjem-relink" "$@"
 """
 

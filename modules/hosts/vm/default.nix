@@ -11,6 +11,7 @@ in
   den.hosts.x86_64-linux.vm = {
     hostName = "nixos-vm";
     compositor = "umbriel";
+    isVm = true;
     # The host compositor owns Super, so the VM uses Alt as Mod.
     # Disable the hardware cursor plane to avoid QEMU virgl's flipped/double cursor.
     umbriel = {
@@ -65,7 +66,7 @@ in
           };
           comp = config.den.hosts.x86_64-linux.vm.compositor;
         in
-        {
+        lib.mkIf (comp != null) {
           command = sessionCmds.${comp};
           inherit user;
         };
@@ -86,5 +87,7 @@ in
         ];
       };
     };
+
+    hjem.chord.modKey = "alt";
   };
 }

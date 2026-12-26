@@ -1,15 +1,8 @@
 { inputs, ... }:
-{
-  flake-file.inputs.chord = {
-    url = "github:flyewic/chord";
-    inputs.nixpkgs.follows = "nixpkgs";
-  };
-
-  den.aspects.keymaps.nixos =
+let
+  chordConfig =
     { config, ... }:
     {
-      imports = [ inputs.chord.nixosModules.default ];
-
       chord = {
         enable = true;
 
@@ -107,7 +100,6 @@
           ];
           focusRight = [
             "mod+right"
-            "mod+l"
           ];
           moveLeft = [
             "mod+shift+left"
@@ -206,7 +198,7 @@
               desc = "Notification Center";
             }
             {
-              key = if config.chord.modKey == "alt" then "ctrl+alt+l" else "mod+alt+l";
+              key = if config.chord.modKey == "alt" then "ctrl+alt+l" else "mod+l";
               cmd = [
                 "noctalia"
                 "msg"
@@ -326,4 +318,27 @@
         };
       };
     };
+in
+{
+  flake-file.inputs.chord = {
+    url = "github:flyewic/chord";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
+
+  den.aspects.keymaps = {
+    nixos = {
+      imports = [
+        inputs.chord.nixosModules.default
+        chordConfig
+      ];
+      chord.hjemIntegration.enable = false;
+    };
+
+    hjem = {
+      imports = [
+        inputs.chord.hjemModules.default
+        chordConfig
+      ];
+    };
+  };
 }

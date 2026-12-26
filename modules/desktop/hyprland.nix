@@ -60,6 +60,10 @@ in
         # uwsm systemd units are absent and the session exits immediately.
         withUWSM = true;
       };
+    };
+
+    hjem = {
+      splice.xdgConfigFiles."hypr/hyprland.lua" = ./hyprland/config.lua;
 
       hjemRelink.hooks.hyprland = {
         patterns = [ "*/.config/hypr/*" ];
@@ -74,7 +78,5 @@ in
         '';
       };
     };
-
-    hjem.splice.xdgConfigFiles."hypr/hyprland.lua" = ./hyprland/config.lua;
   };
 }

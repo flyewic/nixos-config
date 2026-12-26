@@ -6,6 +6,7 @@ in
   den.hosts.x86_64-linux.laptop = {
     hostName = "TODO_LAPTOP_HOSTNAME";
     compositor = "umbriel";
+    isLaptop = true;
     keyboard = {
       layout = "se";
       variant = "nodeadkeys";

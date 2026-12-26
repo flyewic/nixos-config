@@ -1,4 +1,4 @@
-{ ... }:
+{ self, ... }:
 let
   extensions = [
     "html"
@@ -14,11 +14,15 @@ in
       {
         environment.systemPackages = with pkgs; [
           luau-lsp
+          self.packages.${pkgs.stdenv.hostPlatform.system}.tix
         ];
       };
 
     hjem =
       { lib, pkgs, ... }:
+      let
+        tixPkg = self.packages.${pkgs.stdenv.hostPlatform.system}.tix;
+      in
       {
         rum.programs.zed = {
           enable = true;
@@ -38,12 +42,27 @@ in
             session = {
               trust_all_worktrees = true;
             };
+            languages = {
+              Nix = {
+                language_servers = [
+                  "nil"
+                  "!nixd"
+                ];
+              };
+            };
             lsp = {
               luau-lsp = {
                 settings = {
                   binary = {
                     path = lib.getExe pkgs.luau-lsp;
                   };
+                };
+              };
+              # Zed's nix extension binds `nil` and `nixd`; point `nil` at `tix lsp`.
+              nil = {
+                binary = {
+                  path = lib.getExe tixPkg;
+                  arguments = [ "lsp" ];
                 };
               };
             };

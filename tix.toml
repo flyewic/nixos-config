@@ -1,0 +1,58 @@
+# Static type-checker configuration for `tix` (`tix check` / `tix lsp`).
+
+[context.nixos]
+includes = ["modules/hosts/**/_*.nix"]
+stubs = ["@nixos"]
+
+[context.den]
+includes = ["modules/**/*.nix"]
+excludes = ["modules/flake/**/*.nix", "modules/hosts/**/_*.nix"]
+stubs = ["@nixos", "@hjem", "./stubs/den-aspect.tix"]
+
+[context.callpackage]
+includes = ["packages/**/package.nix", "packages/_sources/generated.nix"]
+stubs = ["@callpackage"]
+
+[diagnostics]
+excluded_files = ["packages/_sources/**"]
+
+[project]
+includes = [
+  "flake.nix",
+  "modules/**/*.nix",
+  "packages/**/package.nix",
+  "packages/_sources/generated.nix",
+]
+excludes = ["result", ".direnv", ".tix"]
+
+[stubs.generate]
+nixpkgs = { expr = "(builtins.getFlake (toString ./.)).inputs.nixpkgs" }
+
+[stubs.generate.systems.hjem]
+options_expr = """
+  let
+    f = builtins.getFlake (toString ./.);
+    lib = f.inputs.nixpkgs.lib;
+    pkgs = f.inputs.nixpkgs.legacyPackages.x86_64-linux;
+    hjemLib = import "${f.inputs.hjem}/lib.nix" { inherit lib pkgs; };
+  in
+  (lib.evalModules {
+    specialArgs = { inherit pkgs; hjem-lib = hjemLib; };
+    modules = [
+      "${f.inputs.hjem}/modules/common/user.nix"
+      f.inputs.hjem-rum.hjemModules.default
+      f.inputs.nix-splice.hjemModules.default
+      f.inputs.kroma.hjemModules.default
+      f.inputs.chord.hjemModules.default
+      f.inputs.nix-agents.hjemModules.default
+      f.inputs.rigg.hjemModules.default
+      {
+        _module.args.name = "user";
+        user = "user";
+        directory = "/home/user";
+        clobberFiles = true;
+      }
+    ];
+  }).options
+"""
+context_args = ["config", "lib", "pkgs", "options"]

@@ -18,7 +18,6 @@ in
 
   den.aspects.agents = {
     nixos = {
-      imports = [ inputs.nix-agents.nixosModules.default ];
       nix.settings = {
         extra-substituters = [ "https://cache.numtide.com" ];
         extra-trusted-public-keys = [
@@ -30,6 +29,8 @@ in
     hjem =
       { config, ... }:
       {
+        imports = [ inputs.nix-agents.hjemModules.default ];
+
         agents = {
           enable = true;
           # Aspects register their own `agents.skillPackages` so Hjem eval

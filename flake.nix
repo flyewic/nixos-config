@@ -17,6 +17,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     den.url = "github:denful/den";
+    determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/*";
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -34,6 +35,7 @@
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
+    forge.url = "github:0xtlt/forge";
     hjem.follows = "hjem-rum/hjem";
     hjem-rum = {
       url = "github:snugnug/hjem-rum";
@@ -69,6 +71,10 @@
     rigg = {
       url = "github:flyewic/rigg";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+    tix = {
+      url = "github:JRMurr/tix";
+      flake = false;
     };
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";

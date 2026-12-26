@@ -7,6 +7,9 @@ in
     hostName = "kolbo";
     timeZone = "Europe/Stockholm";
     compositor = "umbriel";
+    isLaptop = true;
+    hasNvidia = true;
+    isPrimeOffload = true;
     keyboard = {
       layout = "se";
       variant = "nodeadkeys";
