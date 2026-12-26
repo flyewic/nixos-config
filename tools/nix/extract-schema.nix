@@ -2,10 +2,18 @@
 # Walks `lib.types.*` safely with a depth cap so recursive/large modules never blow up.
 { lib }:
 let
+  tryDeep =
+    expr:
+    let
+      res = builtins.tryEval (builtins.deepSeq expr expr);
+    in
+    res;
+
   cleanDescription =
     opt:
     let
-      raw = opt.description or null;
+      rawEval = builtins.tryEval (opt.description or null);
+      raw = if rawEval.success then rawEval.value else null;
       text =
         if builtins.isString raw then
           raw
@@ -87,7 +95,7 @@ let
         kind = "nullOr";
         elem = extractType depth nested.elemType;
       }
-    else if (name == "listOf" || name == "nonEmptyListOf" || name == "unique") && nested ? elemType then
+    else if (name == "listOf" || name == "nonEmptyListOf") && nested ? elemType then
       {
         kind = "list";
         elem = extractType (depth - 1) nested.elemType;
@@ -112,13 +120,21 @@ let
         kind = "union";
         members = map (extractType (depth - 1)) payload;
       }
+    else if name == "coercedTo" && nested ? coercedType && nested ? finalType then
+      {
+        kind = "union";
+        members = [
+          (extractType (depth - 1) nested.coercedType)
+          (extractType (depth - 1) nested.finalType)
+        ];
+      }
     else if name == "coercedTo" && nested ? finalType then
       extractType depth nested.finalType
-    else if name == "uniq" && nested ? elemType then
+    else if (name == "uniq" || name == "unique") && nested ? elemType then
       extractType depth nested.elemType
     else if name == "submodule" && t ? getSubOptions then
       let
-        sub = builtins.tryEval (extractTree (depth - 1) (t.getSubOptions [ ]));
+        sub = tryDeep (extractTree (depth - 1) (t.getSubOptions [ ]));
       in
       if sub.success then
         {
@@ -172,7 +188,7 @@ let
             in
             if isOpt then
               let
-                typeEval = builtins.tryEval (extractType (depth - 1) v.type);
+                typeEval = tryDeep (extractType (depth - 1) v.type);
               in
               if typeEval.success then
                 {
@@ -189,7 +205,7 @@ let
                 null
             else
               let
-                subEval = builtins.tryEval (extractTree (depth - 1) v);
+                subEval = tryDeep (extractTree (depth - 1) v);
               in
               if subEval.success && subEval.value != { } then
                 {

@@ -10,6 +10,10 @@ interface DiscoveredModule {
   readonly extras?: unknown;
 }
 
+function cmpCodeUnits(a: string, b: string): number {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
 function walkTsFiles(dir: string): string[] {
   const files: string[] = [];
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -17,11 +21,11 @@ function walkTsFiles(dir: string): string[] {
     const full = join(dir, entry.name);
     if (entry.isDirectory()) {
       files.push(...walkTsFiles(full));
-    } else if (entry.isFile() && entry.name.endsWith(".ts")) {
+    } else if (entry.isFile() && entry.name.endsWith(".ts") && !entry.name.endsWith(".d.ts")) {
       files.push(full);
     }
   }
-  return files.sort();
+  return files.sort(cmpCodeUnits);
 }
 
 function keyForFile(filePath: string): string {
@@ -32,7 +36,7 @@ function keyForFile(filePath: string): string {
   return basename(filePath, ".ts");
 }
 
-async function loadTree(dir: string): Promise<{
+export async function loadTree(dir: string): Promise<{
   readonly entries: Record<string, unknown>;
   readonly extras: Record<string, unknown>;
 }> {
@@ -59,8 +63,8 @@ async function loadTree(dir: string): Promise<{
     }
   }
 
-  rawEntries.sort(([a], [b]) => a.localeCompare(b));
-  rawExtras.sort(([a], [b]) => a.localeCompare(b));
+  rawEntries.sort(([a], [b]) => cmpCodeUnits(a, b));
+  rawExtras.sort(([a], [b]) => cmpCodeUnits(a, b));
 
   return {
     entries: Object.fromEntries(rawEntries),
@@ -68,11 +72,13 @@ async function loadTree(dir: string): Promise<{
   };
 }
 
-export async function renderArtifacts(): Promise<Readonly<Record<string, string>>> {
+export async function renderArtifacts(
+  configRoot: string = CONFIG_ROOT,
+): Promise<Readonly<Record<string, string>>> {
   const [hostsTree, coreTree, appsTree] = await Promise.all([
-    loadTree(join(CONFIG_ROOT, "hosts")),
-    loadTree(join(CONFIG_ROOT, "core")),
-    loadTree(join(CONFIG_ROOT, "apps")),
+    loadTree(join(configRoot, "hosts")),
+    loadTree(join(configRoot, "core")),
+    loadTree(join(configRoot, "apps")),
   ]);
 
   return {
@@ -87,7 +93,7 @@ export async function renderArtifacts(): Promise<Readonly<Record<string, string>
 async function main(): Promise<void> {
   const args = argv.slice(2);
   let checkOnly = false;
-  let outDir = "config/generated";
+  let outDir = join(CONFIG_ROOT, "generated");
 
   for (let i = 0; i < args.length; i++) {
     const arg = args[i]!;

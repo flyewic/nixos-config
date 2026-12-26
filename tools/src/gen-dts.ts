@@ -43,27 +43,59 @@ function formatJsDoc(description: string | null, indent: string): string {
   return `${indent}/**\n${lines.map((l) => `${indent} * ${l}`.trimEnd()).join("\n")}\n${indent} */\n`;
 }
 
+function flattenUnionMembers(members: readonly SchemaType[]): SchemaType[] {
+  const flat: SchemaType[] = [];
+  for (const m of members) {
+    if (m.kind === "union") {
+      flat.push(...flattenUnionMembers(m.members));
+    } else {
+      flat.push(m);
+    }
+  }
+  return flat;
+}
+
+function splitTopLevelUnion(rendered: string): string[] {
+  // Enum or nullOr members may already contain ` | `; only split single-line unions.
+  if (rendered.includes("\n")) return [rendered];
+  return rendered.split(" | ");
+}
+
 export function renderType(t: SchemaType, indent: string): string {
   switch (t.kind) {
     case "primitive":
       return t.value;
     case "enum":
       if (t.values.length === 0) return "unknown";
-      return t.values.map((v) => JSON.stringify(v)).join(" | ");
+      return [...new Set(t.values.map((v) => JSON.stringify(v)))].join(" | ");
     case "nullOr": {
       const inner = renderType(t.elem, indent);
-      return inner === "unknown" ? "unknown" : `${inner} | null`;
+      if (inner === "unknown") return "unknown";
+      const parts = splitTopLevelUnion(inner);
+      if (parts.includes("null")) return inner;
+      return `${inner} | null`;
     }
     case "list": {
       const inner = renderType(t.elem, indent);
-      const needsParens = inner.includes(" | ") || inner.includes("\n");
+      const needsParens =
+        inner.includes(" | ") || inner.includes("\n") || inner.startsWith("readonly ");
       return needsParens ? `readonly (${inner})[]` : `readonly ${inner}[]`;
     }
     case "record":
       return `Readonly<Record<string, ${renderType(t.elem, indent)}>>`;
     case "union": {
-      const rendered = [...new Set(t.members.map((m) => renderType(m, indent)))];
-      return rendered.length === 0 ? "unknown" : rendered.join(" | ");
+      const flat = flattenUnionMembers(t.members);
+      const parts: string[] = [];
+      const seen = new Set<string>();
+      for (const member of flat) {
+        for (const piece of splitTopLevelUnion(renderType(member, indent))) {
+          if (!seen.has(piece)) {
+            seen.add(piece);
+            parts.push(piece);
+          }
+        }
+      }
+      return parts.length === 0 ? "unknown" : parts.join(" | ");
     }
     case "object":
       return renderTree(t.fields, indent);
@@ -82,7 +114,7 @@ export function renderTree(tree: SchemaTree, indent: string): string {
     const node = tree[key]!;
     if (node.kind === "option") {
       const doc = formatJsDoc(node.description, innerIndent);
-      const optMark = node.optional ? "?" : "";
+      const optMark = node.optional || node.readOnly ? "?" : "";
       const typeStr = renderType(node.type, innerIndent);
       lines.push(`${doc}${innerIndent}readonly ${formatKey(key)}${optMark}: ${typeStr};`);
     } else {

@@ -1,5 +1,13 @@
 import type { IdentityConfig } from "../tools/generated/identity.d.ts";
 
+type DeepRequired<T> = {
+  readonly [K in keyof T]-?: NonNullable<T[K]> extends readonly unknown[]
+    ? T[K]
+    : NonNullable<T[K]> extends Record<string, unknown>
+      ? DeepRequired<NonNullable<T[K]>>
+      : T[K];
+};
+
 export default {
   username: "flye",
   stateVersion: "26.05",
@@ -13,4 +21,4 @@ export default {
     variant: "",
   },
   adminAuthorizedKeys: [],
-} satisfies IdentityConfig;
+} satisfies DeepRequired<IdentityConfig>;

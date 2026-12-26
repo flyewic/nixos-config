@@ -374,9 +374,21 @@ function rulePathEscapes(ctx: CheckContext): string[] {
       for (const m of line.matchAll(REL_PATH_RE)) {
         const relTarget = m[1]!;
         const resolved = resolve(modDir, relTarget);
-        if (!isRelativeTo(resolved, layerRoot) && !isRelativeTo(resolved, generatedConfigDir)) {
-          errs.push(`${mod.display}:${lineno}: relative path '${relTarget}' escapes layer '${mod.layer}/'`);
+        if (isRelativeTo(resolved, layerRoot)) continue;
+        if (isRelativeTo(resolved, generatedConfigDir)) {
+          const genRel = relative(generatedConfigDir, resolved);
+          if (genRel === "identity.json" && mod.rel !== "core/identity.nix") {
+            errs.push(
+              `${mod.display}:${lineno}: personal-state '${relTarget}' may only be read from core/identity.nix`,
+            );
+          } else if ((genRel === "hosts.json" || genRel === "host-extras.json") && mod.layer !== "hosts") {
+            errs.push(
+              `${mod.display}:${lineno}: host data '${relTarget}' may only be read from hosts/`,
+            );
+          }
+          continue;
         }
+        errs.push(`${mod.display}:${lineno}: relative path '${relTarget}' escapes layer '${mod.layer}/'`);
       }
     }
   }

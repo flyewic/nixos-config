@@ -1,8 +1,14 @@
 import type { DenHostConfig } from "../../tools/generated/den-host.d.ts";
 import type { RiggProfile } from "./gaming.ts";
 
-export type HostSpec = DenHostConfig & {
+export type Compositor = "umbriel" | "hyprland" | "niri" | "river";
+
+export type HostSpec = Omit<
+  DenHostConfig,
+  "compositor" | "hjem" | "home-manager" | "nix-maid" | "wsl"
+> & {
   readonly hostName: string;
+  readonly compositor?: Compositor | null;
 };
 
 export interface HostExtras {

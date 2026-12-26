@@ -18,7 +18,49 @@ describe("gen-dts", () => {
     );
   });
 
-  test("generates typed interface with optional defaults, required fields, and JSDoc", () => {
+  test("parenthesizes nested lists so TS1354 cannot occur", () => {
+    expect(
+      renderType({ kind: "list", elem: { kind: "list", elem: { kind: "unknown" } } }, ""),
+    ).toBe("readonly (readonly unknown[])[]");
+    expect(
+      renderType(
+        {
+          kind: "list",
+          elem: { kind: "union", members: [{ kind: "primitive", value: "string" }, { kind: "primitive", value: "number" }] },
+        },
+        "",
+      ),
+    ).toBe("readonly (string | number)[]");
+  });
+
+  test("flattens nested unions and deduplicates nullOr members", () => {
+    const nested = {
+      kind: "union" as const,
+      members: [
+        {
+          kind: "union" as const,
+          members: [
+            { kind: "primitive" as const, value: "string" as const },
+            { kind: "unknown" as const },
+          ],
+        },
+        { kind: "primitive" as const, value: "string" as const },
+      ],
+    };
+    expect(renderType(nested, "")).toBe("string | unknown");
+
+    const nullOverNullOr = {
+      kind: "nullOr" as const,
+      elem: {
+        kind: "nullOr" as const,
+        elem: { kind: "primitive" as const, value: "string" as const },
+      },
+    };
+    expect(renderType(nullOverNullOr, "")).toBe("string | null");
+    expect(renderType({ kind: "nullOr", elem: { kind: "unknown" } }, "")).toBe("unknown");
+  });
+
+  test("generates typed interface with optional defaults, readOnly outputs, and JSDoc", () => {
     const tree: SchemaTree = {
       width: {
         kind: "option",
@@ -26,6 +68,13 @@ describe("gen-dts", () => {
         readOnly: false,
         description: "Horizontal resolution in pixels.",
         type: { kind: "primitive", value: "number" },
+      },
+      computedOut: {
+        kind: "option",
+        optional: false,
+        readOnly: true,
+        description: "Read-only computed output.",
+        type: { kind: "primitive", value: "string" },
       },
       vrr: {
         kind: "option",
@@ -52,6 +101,7 @@ describe("gen-dts", () => {
     expect(dts).toContain("export type TestHost = {");
     expect(dts).toContain("/** Horizontal resolution in pixels. */");
     expect(dts).toContain("readonly width: number;");
+    expect(dts).toContain("readonly computedOut?: string;");
     expect(dts).toContain('readonly vrr?: "off" | "always" | null;');
     expect(dts).toContain("readonly keyboard?: {");
     expect(dts).toContain("readonly layout?: string;");

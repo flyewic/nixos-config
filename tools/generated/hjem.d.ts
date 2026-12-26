@@ -25,7 +25,7 @@ export type HjemUserConfig = {
       readonly package?: unknown;
     }>>;
     /** Named slash commands/prompts (paths, derivations, or markdown strings) projected into harnesses that support them. */
-    readonly commands?: Readonly<Record<string, string | unknown | string>>;
+    readonly commands?: Readonly<Record<string, string | unknown>>;
     /** Enable nix-agents resource projection. */
     readonly enable?: boolean;
     readonly harnesses?: {
@@ -280,7 +280,7 @@ export type HjemUserConfig = {
     /** Packages scanned at build time for `share/skills/**\/SKILL.md` and `share/*\/skills/*\/SKILL.md` directories, merged with `agents.skills` (explicit `agents.skills` wins on name conflicts). */
     readonly skillPackages?: readonly unknown[];
     /** Named skill directories (each containing `SKILL.md`) projected into every enabled harness. */
-    readonly skills?: Readonly<Record<string, string | unknown | string>>;
+    readonly skills?: Readonly<Record<string, string | unknown>>;
   };
   readonly chord?: {
     /** Automatically enable targets whose host/user programs are enabled. */
@@ -572,13 +572,13 @@ export type HjemUserConfig = {
      * environment module does nothing by itself. Rather, it provides a POSIX compliant shell script
      * that needs to be sourced where needed.
      */
-    readonly loadEnv: string;
+    readonly loadEnv?: string;
     /**
      * A set of environment variables used in the user environment.
      * If a list of strings is used, they will be concatenated with colon
      * characters.
      */
-    readonly sessionVariables?: Readonly<Record<string, unknown | string | string | null>>;
+    readonly sessionVariables?: Readonly<Record<string, unknown | string | null>>;
   };
   /**
    * A list of paths/packages that should be included in the system closure
@@ -608,7 +608,7 @@ export type HjemUserConfig = {
      *
      * Detection is automatic, as we check if the `generator` generates a derivation or a string after applying to `value`.
      */
-    readonly generator?: readonly unknown[];
+    readonly generator?: unknown;
     /** Group ID to set as owner on the target path. */
     readonly gid?: number | null;
     /** Permissions (in octal) to set on the target path. */
@@ -687,7 +687,7 @@ export type HjemUserConfig = {
     };
     readonly icons?: {
       /** Resolved icon theme for the active polarity, falling back to the other polarity when only one is set. */
-      readonly active: string | null;
+      readonly active?: string | null;
       /** Icon theme name used in dark polarity. */
       readonly dark?: string | null;
       /** Icon theme name used in light polarity. */
@@ -708,21 +708,21 @@ export type HjemUserConfig = {
       readonly terminal?: unknown;
     };
     /** Normalized palette computed from `kroma.scheme`, `polarity`, `semantic`, and `ansi`. */
-    readonly palette: unknown;
+    readonly palette?: unknown;
     /** Theme polarity (dark or light). Defaults to the scheme's `polarity` / `variant` (including base16 YAML files). */
     readonly polarity?: "dark" | "light";
     /** Render a string containing `@kroma:` markers using `config.kroma.vars`. */
-    readonly render: unknown;
+    readonly render?: unknown;
     /** Recursively render a directory of `@kroma:` template files into `{ relPath = text; }`. */
-    readonly renderDir: unknown;
+    readonly renderDir?: unknown;
     /** Recursively render a directory of `@kroma:` template files with extra vars. */
-    readonly renderDirWith: unknown;
+    readonly renderDirWith?: unknown;
     /** Read and render a file containing `@kroma:` markers using `config.kroma.vars`. */
-    readonly renderFile: unknown;
+    readonly renderFile?: unknown;
     /** Read and render a file containing `@kroma:` markers with extra vars. */
-    readonly renderFileWith: unknown;
+    readonly renderFileWith?: unknown;
     /** Render a string containing `@kroma:` markers with extra vars merged over `config.kroma.vars`. */
-    readonly renderWith: unknown;
+    readonly renderWith?: unknown;
     /** Base16 color scheme attrset (e.g. `kroma.lib.palettes.dark-discord`) or path to a base16 YAML file. */
     readonly scheme?: string | Readonly<Record<string, unknown>> | null;
     /** Overrides for derived semantic color roles (e.g. `surfaceContainer`, `accent`, `border`). */
@@ -776,7 +776,7 @@ export type HjemUserConfig = {
         /** Install a Luciole 28-role color palette at `$XDG_CONFIG_HOME/luciole/colors.toml`. */
         readonly enable?: boolean;
         /** Generated Luciole `colors.toml` derivation. */
-        readonly paletteFile: unknown;
+        readonly paletteFile?: unknown;
       };
       readonly micro?: {
         /** Install a Micro editor colorscheme at `$XDG_CONFIG_HOME/micro/colorschemes/<name>.micro`. */
@@ -790,9 +790,9 @@ export type HjemUserConfig = {
         /** Also write `$XDG_CONFIG_HOME/noctalia/config.toml` selecting this custom palette. Off by default so kroma never clobbers your Noctalia config. */
         readonly manageConfig?: boolean;
         /** Generated Noctalia Format 2 palette attrset. */
-        readonly palette: unknown;
+        readonly palette?: unknown;
         /** Generated Noctalia Format 2 palette JSON derivation (usable in `restartTriggers`). */
-        readonly paletteFile: unknown;
+        readonly paletteFile?: unknown;
       };
       readonly qt?: {
         /** Generate `qt5ct` and `qt6ct` configs and custom 21-role QPalette color schemes. */
@@ -816,7 +816,7 @@ export type HjemUserConfig = {
         /** Filename under `$XDG_CONFIG_HOME/umbriel/` to write the generated theme to. */
         readonly fileName?: string;
         /** Generated Umbriel theme TOML derivation (usable in `reloadTriggers`). */
-        readonly themeFile: unknown;
+        readonly themeFile?: unknown;
       };
       readonly yazi?: {
         /** Theme `rum.programs.yazi` via `rum.programs.yazi.theme`. */
@@ -829,43 +829,14 @@ export type HjemUserConfig = {
     };
     readonly templates?: {
       /** Template files using `@kroma:` markers rendered into `files.<name>.source` (`$HOME`-relative). */
-      readonly files?: Readonly<Record<string, {
-        /** Preserve `@kroma:` comment markers in the rendered output. */
-        readonly keepMarkers?: unknown;
-        /** Path to a `@kroma:` template file. */
-        readonly source: unknown;
-        /** Fail evaluation when a non-optional `@kroma:` token is missing. */
-        readonly strict?: unknown;
-        /** Extra variables merged over `config.kroma.vars`. */
-        readonly vars?: unknown;
-      }>>;
+      readonly files?: Readonly<Record<string, string | Readonly<Record<string, unknown>>>>;
       /** Template directories using `@kroma:` markers recursively rendered into `xdg.config.files`. */
-      readonly xdgConfigDirs?: Readonly<Record<string, {
-        /** Predicate on relative paths to include. */
-        readonly filter?: unknown;
-        /** Preserve `@kroma:` comment markers in the rendered output. */
-        readonly keepMarkers?: unknown;
-        /** Path to a directory of `@kroma:` template files. */
-        readonly source: unknown;
-        /** Fail evaluation when a non-optional `@kroma:` token is missing. */
-        readonly strict?: unknown;
-        /** Extra variables merged over `config.kroma.vars`. */
-        readonly vars?: unknown;
-      }>>;
+      readonly xdgConfigDirs?: Readonly<Record<string, string | Readonly<Record<string, unknown>>>>;
       /** Template files using `@kroma:` markers rendered into `xdg.config.files.<name>.source`. */
-      readonly xdgConfigFiles?: Readonly<Record<string, {
-        /** Preserve `@kroma:` comment markers in the rendered output. */
-        readonly keepMarkers?: unknown;
-        /** Path to a `@kroma:` template file. */
-        readonly source: unknown;
-        /** Fail evaluation when a non-optional `@kroma:` token is missing. */
-        readonly strict?: unknown;
-        /** Extra variables merged over `config.kroma.vars`. */
-        readonly vars?: unknown;
-      }>>;
+      readonly xdgConfigFiles?: Readonly<Record<string, string | Readonly<Record<string, unknown>>>>;
     };
     /** Template variable attrset exposed to `@kroma:` templates and `nix-splice`. */
-    readonly vars: unknown;
+    readonly vars?: unknown;
   };
   /** Packages to install for this user. */
   readonly packages?: readonly unknown[];
@@ -1071,7 +1042,7 @@ export type HjemUserConfig = {
          *
          * A list of programs to be loaded with niri on startup. see [niri's wiki] for more details on the API.
          */
-        readonly "spawn-at-startup"?: readonly readonly unknown[][];
+        readonly "spawn-at-startup"?: readonly (readonly unknown[])[];
       };
     };
     readonly environment?: {
@@ -1419,7 +1390,7 @@ export type HjemUserConfig = {
          *
          * [Ghostty's option reference]: https://ghostty.org/docs/config/reference
          */
-        readonly settings?: Readonly<Record<string, readonly unknown[]>>;
+        readonly settings?: Readonly<Record<string, unknown>>;
         /**
          * An attribute set of themes, with the key as the theme name.
          * Please reference [Ghostty's color theme documentation]
@@ -1566,7 +1537,7 @@ export type HjemUserConfig = {
          *
          * [kitty's documentation]: https://sw.kovidgoyal.net/kitty/conf/
          */
-        readonly settings?: Readonly<Record<string, readonly unknown[]>>;
+        readonly settings?: Readonly<Record<string, unknown>>;
         readonly theme?: {
           /**
            * Dark theme to be linked to {file}`$XDG_CONFIG_HOME/kitty/dark-theme.auto.conf`.
@@ -2037,65 +2008,65 @@ export type HjemUserConfig = {
   };
   readonly splice?: {
     /** Template files to splice into `files.<name>.text` (`$HOME`-relative). */
-    readonly files?: Readonly<Record<string, {
+    readonly files?: Readonly<Record<string, string | {
       /** Override `config.splice.keepMarkers` for this entry. */
-      readonly keepMarkers?: boolean | null;
+      readonly keepMarkers?: unknown;
       /** Override `config.splice.prefix` for this entry. */
-      readonly prefix?: string | null;
+      readonly prefix?: unknown;
       /** Template file path to splice. */
-      readonly source: string;
+      readonly source: unknown;
       /** Override `config.splice.strict` for this entry. */
-      readonly strict?: boolean | null;
+      readonly strict?: unknown;
       /** Extra variables merged over `config.splice.vars` for this entry. */
-      readonly vars?: Readonly<Record<string, unknown>>;
+      readonly vars?: unknown;
     }>>;
     /** Preserve comment markers in the rendered output. */
     readonly keepMarkers?: boolean;
     /** Marker namespace used in comments and inline tokens (e.g. `@splice:foo` or `@nixos:foo`). */
     readonly prefix?: string;
     /** Render a string using `config.splice` settings and `vars`. */
-    readonly render: unknown;
+    readonly render?: unknown;
     /** Recursively render all files in a directory into a `{ relPath = text; }` attrset. */
-    readonly renderDir: unknown;
+    readonly renderDir?: unknown;
     /** Recursively render all files in a directory with extra variables merged over `config.splice.vars`. */
-    readonly renderDirWith: unknown;
+    readonly renderDirWith?: unknown;
     /** Read and render a file path using `config.splice` settings and `vars`. */
-    readonly renderFile: unknown;
+    readonly renderFile?: unknown;
     /** Read and render a file path with extra variables merged over `config.splice.vars`. */
-    readonly renderFileWith: unknown;
+    readonly renderFileWith?: unknown;
     /** Render a string with extra variables merged over `config.splice.vars`. */
-    readonly renderWith: unknown;
+    readonly renderWith?: unknown;
     /** Fail evaluation when a non-optional slot or inline token has no matching variable. */
     readonly strict?: boolean;
     /** Variables and replacement snippets exposed to spliced config files (nested attrsets addressed via dot paths). */
     readonly vars?: Readonly<Record<string, unknown>>;
     /** Template directories to recursively splice into `xdg.config.files`. Keys are target prefixes under `$XDG_CONFIG_HOME` (use `""` for root). */
-    readonly xdgConfigDirs?: Readonly<Record<string, {
+    readonly xdgConfigDirs?: Readonly<Record<string, string | {
       /** Predicate on relative paths to include when splicing the directory. */
       readonly filter?: unknown;
       /** Override `config.splice.keepMarkers` for this entry. */
-      readonly keepMarkers?: boolean | null;
+      readonly keepMarkers?: unknown;
       /** Override `config.splice.prefix` for this entry. */
-      readonly prefix?: string | null;
+      readonly prefix?: unknown;
       /** Template directory path to recursively splice. */
-      readonly source: string;
+      readonly source: unknown;
       /** Override `config.splice.strict` for this entry. */
-      readonly strict?: boolean | null;
+      readonly strict?: unknown;
       /** Extra variables merged over `config.splice.vars` for this entry. */
-      readonly vars?: Readonly<Record<string, unknown>>;
+      readonly vars?: unknown;
     }>>;
     /** Template files to splice into `xdg.config.files.<name>.text`. Accepts a path or `{ source, vars, prefix, strict, keepMarkers }`. */
-    readonly xdgConfigFiles?: Readonly<Record<string, {
+    readonly xdgConfigFiles?: Readonly<Record<string, string | {
       /** Override `config.splice.keepMarkers` for this entry. */
-      readonly keepMarkers?: boolean | null;
+      readonly keepMarkers?: unknown;
       /** Override `config.splice.prefix` for this entry. */
-      readonly prefix?: string | null;
+      readonly prefix?: unknown;
       /** Template file path to splice. */
-      readonly source: string;
+      readonly source: unknown;
       /** Override `config.splice.strict` for this entry. */
-      readonly strict?: boolean | null;
+      readonly strict?: unknown;
       /** Extra variables merged over `config.splice.vars` for this entry. */
-      readonly vars?: Readonly<Record<string, unknown>>;
+      readonly vars?: unknown;
     }>>;
   };
   /** The owner of a given home directory. */
@@ -2249,20 +2220,20 @@ export type HjemUserConfig = {
        *
        * [associations]: https://specifications.freedesktop.org/mime-apps/latest/associations.html
        */
-      readonly "added-associations"?: Readonly<Record<string, readonly string[]>>;
+      readonly "added-associations"?: Readonly<Record<string, unknown | readonly unknown[]>>;
       /**
        * Indicates the [default application] to be used for a given mimetype.
        *
        * [default application]: https://specifications.freedesktop.org/mime-apps/latest/default.html
        */
-      readonly "default-applications"?: Readonly<Record<string, readonly string[]>>;
+      readonly "default-applications"?: Readonly<Record<string, unknown | readonly unknown[]>>;
       /**
        * Removes [associations] of applications with mimetypes, as if the
        * `.desktop` file was NOT listing this mimetype in the first place.
        *
        * [associations]: https://specifications.freedesktop.org/mime-apps/latest/associations.html
        */
-      readonly "removed-associations"?: Readonly<Record<string, readonly string[]>>;
+      readonly "removed-associations"?: Readonly<Record<string, unknown | readonly unknown[]>>;
     };
     readonly state?: {
       /**
