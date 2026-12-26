@@ -14,7 +14,8 @@
         nativeBuildInputs = [ pkgs.makeWrapper ];
         postBuild = ''
           wrapProgram "$out/bin/bitwarden" \
-            --set SECURE_KEY_CONTAINER_BACKEND mlock
+            --set SECURE_KEY_CONTAINER_BACKEND mlock \
+            --set NIXOS_OZONE_WL 1
         '';
         inherit (pkgs.bitwarden-desktop) meta;
       };

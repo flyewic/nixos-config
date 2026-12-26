@@ -36,16 +36,18 @@ in
         {
           # type: nixos :: NixosModule
           nixos =
-            { pkgs, ... }:
+            { config, pkgs, ... }:
             {
               imports = [ inputs.rigg.nixosModules.default ];
 
+              hardware.graphics.enable32Bit = true;
               programs.gamescope.enable = true;
 
-              systemd.tmpfiles.rules = [
-                "d /var/games 0755 ${user} users -"
-                "d ${riggCfg.savesDir} 0755 ${user} users -"
-              ];
+              systemd.tmpfiles.rules =
+                lib.optional (!config.programs.steam.enable) "d /var/games 0755 ${user} users -"
+                ++ [
+                  "d ${riggCfg.savesDir} 0755 ${user} users -"
+                ];
 
               programs.rigg = {
                 enable = true;

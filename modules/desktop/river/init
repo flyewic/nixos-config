@@ -4,6 +4,14 @@
 # the closest equivalent or are dropped. Shell actions go through noctalia.
 # `@nixos:*` markers are rendered per host by nix-splice.
 
+# --- Session & Layout ---
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=river 2>/dev/null || true
+systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP 2>/dev/null || true
+systemctl --user start graphical-session.target 2>/dev/null || true
+
+riverctl default-layout rivertile
+pgrep -xu "$(id -u)" rivertile >/dev/null 2>&1 || rivertile -view-padding 4 -outer-padding 4 &
+
 # --- Appearance ---
 # @nixos:if kroma.cursor.name
 # @nixos:next riverctl xcursor-theme "@nixos:kroma.cursor.name@" @nixos:kroma.cursor.size@
@@ -25,8 +33,8 @@ riverctl keyboard-layout -variant @nixos:keyboard.variant@ @nixos:keyboard.layou
 # @nixos:else
 riverctl keyboard-layout @nixos:keyboard.layout@
 # @nixos:endif
-riverctl input type:touchpad tap enabled
-riverctl input type:touchpad natural-scroll enabled
+riverctl input "pointer-*" tap enabled
+riverctl input "pointer-*" natural-scroll enabled
 
 # --- Application Launchers ---
 riverctl map normal Super Return spawn foot
@@ -64,23 +72,23 @@ riverctl map normal Super+Shift F toggle-fullscreen
 riverctl map normal Super+Shift T toggle-float
 
 # --- Focus Navigation ---
-riverctl map normal Super left focus-view left
-riverctl map normal Super down focus-view down
-riverctl map normal Super up focus-view up
-riverctl map normal Super right focus-view right
+riverctl map normal Super Left focus-view left
+riverctl map normal Super Down focus-view down
+riverctl map normal Super Up focus-view up
+riverctl map normal Super Right focus-view right
 riverctl map normal Super H focus-view left
 riverctl map normal Super J focus-view down
 riverctl map normal Super K focus-view up
 
 # --- Window Movement ---
-riverctl map normal Super+Shift left move-view left
-riverctl map normal Super+Shift down move-view down
-riverctl map normal Super+Shift up move-view up
-riverctl map normal Super+Shift right move-view right
-riverctl map normal Super+Shift H move-view left
-riverctl map normal Super+Shift J move-view down
-riverctl map normal Super+Shift K move-view up
-riverctl map normal Super+Shift L move-view right
+riverctl map normal Super+Shift Left swap left
+riverctl map normal Super+Shift Down swap down
+riverctl map normal Super+Shift Up swap up
+riverctl map normal Super+Shift Right swap right
+riverctl map normal Super+Shift H swap left
+riverctl map normal Super+Shift J swap down
+riverctl map normal Super+Shift K swap up
+riverctl map normal Super+Shift L swap right
 
 # --- Output Navigation ---
 riverctl map normal Super+Ctrl H focus-output left
@@ -94,21 +102,24 @@ riverctl map normal Super+Shift+Ctrl L send-to-output right
 
 # --- Numbered Tags ---
 for i in 1 2 3 4 5 6 7 8 9; do
-    riverctl map normal Super "$i" focus-tag "$i"
-    riverctl map normal Super+Shift "$i" send-to-tag "$i"
+    tags=$((1 << (i - 1)))
+    riverctl map normal Super "$i" set-focused-tags "$tags"
+    riverctl map normal Super+Shift "$i" set-view-tags "$tags"
 done
 
 # --- Resize Mode ---
+riverctl declare-mode resize
 riverctl map normal Super R enter-mode resize
-riverctl map resize None left resize horizontal -10
-riverctl map resize None right resize horizontal +10
-riverctl map resize None up resize vertical -10
-riverctl map resize None down resize vertical +10
+riverctl map resize None Left resize horizontal -10
+riverctl map resize None Right resize horizontal +10
+riverctl map resize None Up resize vertical -10
+riverctl map resize None Down resize vertical +10
 riverctl map resize None H resize horizontal -10
 riverctl map resize None L resize horizontal +10
 riverctl map resize None K resize vertical -10
 riverctl map resize None J resize vertical +10
-riverctl map resize None Return leave-mode
+riverctl map resize None Return enter-mode normal
+riverctl map resize None Escape enter-mode normal
 
 # --- Screenshots ---
 riverctl map normal None XF86SelectiveScreenshot spawn "noctalia msg screenshot-region"

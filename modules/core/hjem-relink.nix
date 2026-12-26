@@ -130,10 +130,7 @@ in
       hosts = flakeConfig.den.hosts.${system} or { };
       # type: hasHjemUser :: DenHost -> bool
       hasHjemUser =
-        host:
-        (host.users ? ${userName})
-        && (host.hjem.enable or true)
-        && lib.elem "hjem" (host.users.${userName}.classes or [ ]);
+        host: (host.users ? ${userName}) && lib.elem "hjem" (host.users.${userName}.classes or [ ]);
       byCanonical = lib.concatMapAttrs (
         name: host:
         lib.optionalAttrs (hasHjemUser host) {

@@ -21,6 +21,8 @@ in
         tixPkg = self.packages.${pkgs.stdenv.hostPlatform.system}.tix;
       in
       {
+        xdg.config.files."zed/settings.json".type = "copy";
+
         rum.programs.zed = {
           enable = true;
 

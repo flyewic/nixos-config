@@ -74,7 +74,4 @@ export interface ThemeConfig {
     readonly name: string;
     readonly size: number;
   };
-  readonly greeter: {
-    readonly hideLogo: boolean;
-  };
 }

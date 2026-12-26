@@ -16,8 +16,8 @@ hosts (Ring 3) -> presets (Ring 2) -> Ring 1 domains -> core (Ring 0)
 
 | Layer | Directory | Owns | May reference |
 | --- | --- | --- | --- |
-| Tooling | `modules/flake/` | `flake.nix`, `checks.nix`, `layers.nix`, `devshell.nix`, `treefmt.nix`, `packages.nix` | Repo paths (e.g. `../../packages`), never `den.aspects.*` or `den.hosts.*` |
-| Ring 0 | `modules/core/` | Domain contracts (`den.nix`, `identity.nix`, `theme.nix` / `kroma`, `keymaps.nix` / `chord`) and baseline OS (`boot`, `disko`, `kernel`, `keyboard`, `limine-secure-boot`, `locale`, `network`, `nh`, `nix`, `openssh`, `tpm2`, `udev`, `users`, `zram`) | `core/` only (plus dynamic `host.compositor` port dispatch in `core/den.nix`) |
+| Tooling | `modules/flake/` | `flake.nix`, `checks.nix`, `layers.nix`, `lint.nix`, `tests.nix`, `devshell.nix`, `treefmt.nix`, `packages.nix` | Repo paths (e.g. `../../packages`), never `den.aspects.*` or `den.hosts.*` |
+| Ring 0 | `modules/core/` | Domain contracts (`den.nix`, `hjem-relink.nix`, `identity.nix`, `theme.nix` / `kroma`, `keymaps.nix` / `chord`) and baseline OS (`boot`, `disko`, `kernel`, `keyboard`, `limine-secure-boot`, `locale`, `network`, `nh`, `nix`, `nix-ld`, `openssh`, `tpm2`, `udev`, `users`, `zram`) | `core/` only (plus dynamic `host.compositor` port dispatch in `core/den.nix`) |
 | Ring 1 | `modules/services/`, `hardware/`, `desktop/`, `audio/`, `dev/`, `agents/`, `apps/`, `gaming/` | Independent capability slices (native NixOS, `hjem`, wrapped tools, or Flatpak apps grouped by purpose) | `core/` and their own domain (e.g. `hardware/nvidia-prime` -> `hardware/nvidia`), never sibling Ring 1 domains, `presets/`, or `hosts/` |
 | Ring 2 | `modules/presets/` | Composition roots (`den.aspects.preset-*`) assembling `core/` + Ring 1 capabilities into machine roles | `core/`, Ring 1 domains, and `presets/`, never `hosts/` |
 | Ring 3 | `modules/hosts/` | Deployment entrypoints (`den.hosts.x86_64-linux.<name>`, `_disk.nix`, `_hardware.nix`, host overrides) | Anything below |

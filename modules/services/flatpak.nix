@@ -27,7 +27,7 @@ in
           # Flatpak strips host VK_DRIVER_FILES / __EGL_VENDOR_LIBRARY_FILENAMES,
           # so pin the sandbox to Mesa + iGPU Vulkan ICD on PRIME offload laptops.
           Environment = lib.mkIf primeOffload {
-            VK_DRIVER_FILES = "/usr/share/vulkan/icd.d/${igpuVkIcd}";
+            VK_DRIVER_FILES = "/usr/lib/x86_64-linux-gnu/GL/vulkan/icd.d/${igpuVkIcd}";
             __EGL_VENDOR_LIBRARY_FILENAMES = "/usr/lib/x86_64-linux-gnu/GL/glvnd/egl_vendor.d/50_mesa.json";
             __GLX_VENDOR_LIBRARY_NAME = "mesa";
           };

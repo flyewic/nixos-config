@@ -1,4 +1,5 @@
 function fh
-    set -l cmd (history | fzf | sed 's/^[ ]*[0-9]*[ ]*//')
+    set -l cmd (history | fzf)
+    and test -n "$cmd"
     and eval $cmd
 end

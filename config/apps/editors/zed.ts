@@ -1,7 +1,32 @@
 import type { ZedAppConfig } from "../../types/editors.ts";
 
 export default {
-  extensions: ["html", "luau", "nix", "toml"],
+  extensions: [
+    "dark-discord",
+    "dockerfile",
+    "env",
+    "fish",
+    "golangci-lint",
+    "html",
+    "ini",
+    "just",
+    "kdl",
+    "lua",
+    "luau",
+    "min-theme",
+    "nginx",
+    "nix",
+    "nu",
+    "odin",
+    "oxc",
+    "proto",
+    "sql",
+    "ssh-config",
+    "toml",
+    "typst",
+    "wit",
+    "zig",
+  ],
   settings: {
     icon_theme: "Zed (Default)",
     load_direnv: "shell_hook",

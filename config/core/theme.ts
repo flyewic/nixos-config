@@ -15,7 +15,4 @@ export default {
     name: "Bibata-Modern-Classic",
     size: 24,
   },
-  greeter: {
-    hideLogo: true,
-  },
 } satisfies ThemeConfig;

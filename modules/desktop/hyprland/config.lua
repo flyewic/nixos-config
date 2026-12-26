@@ -51,7 +51,7 @@ hl.window_rule({
 hl.window_rule({
     name = "float-dialogs",
     match = {
-        class = "^(gnome-control-center|pavucontrol|nm-connection-editor|org\\.gnome\\.Calculator|gnome-calculator|galculator|blueman-manager|org\\.gnome\\.Nautilus|xdg-desktop-portal)$",
+        class = "^(gnome-control-center|pavucontrol|nm-connection-editor|org\\.gnome\\.Calculator|gnome-calculator|galculator|blueman-manager|org\\.gnome\\.Nautilus|xdg-desktop-portal|zoom)$",
     },
     float = true,
 })
@@ -65,8 +65,8 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    name = "pip-and-zoom",
-    match = { class = "^(firefox|zen|zoom)$", title = "^Picture-in-Picture$" },
+    name = "pip",
+    match = { class = "^(firefox|zen)$", title = "^Picture-in-Picture$" },
     float = true,
 })
 

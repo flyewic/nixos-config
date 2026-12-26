@@ -177,9 +177,6 @@ type GeneratedCore = {
         terminal: int,
       },
     },
-    greeter: {
-      hideLogo: bool,
-    },
     name: string,
     polarity: string,
   },

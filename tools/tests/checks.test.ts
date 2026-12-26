@@ -5,8 +5,8 @@ import type { HjemManifest } from "../src/types.ts";
 
 describe("check-hjem-parity", () => {
   test("extracts embedded store manifest path", () => {
-    const script = `exec hjem --manifest '/nix/store/abc123def456-manifest-flye.json'`;
-    expect(extractManifestPath(script)).toBe("/nix/store/abc123def456-manifest-flye.json");
+    const script = `exec hjem --manifest '/nix/store/abc123def456-manifest-user.json'`;
+    expect(extractManifestPath(script)).toBe("/nix/store/abc123def456-manifest-user.json");
   });
 
   test("passes on identical manifests regardless of order", () => {

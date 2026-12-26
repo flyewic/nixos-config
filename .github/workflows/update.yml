@@ -19,10 +19,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Install Nix
-        uses: cachix/install-nix-action@v31
+        uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
         with:
           extra_nix_config: |
             experimental-features = nix-command flakes
@@ -32,13 +32,15 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          printf '[keys]\ngithub = "%s"\n' "$GITHUB_TOKEN" > /tmp/nvchecker-keys.toml
+          keyfile="$(mktemp)"
+          trap 'rm -f "$keyfile"' EXIT
+          chmod 600 "$keyfile"
+          printf '[keys]\ngithub = "%s"\n' "$GITHUB_TOKEN" > "$keyfile"
           nix develop -c nvfetcher \
             -c nvfetcher.toml \
             -o packages/_sources \
-            -k /tmp/nvchecker-keys.toml \
+            -k "$keyfile" \
             -l /tmp/nvfetcher-changelog.txt
-          rm -f /tmp/nvchecker-keys.toml
 
       - name: Update flake.lock
         run: nix flake update
@@ -64,8 +66,7 @@ jobs:
         run: |
           nix build --no-link \
             .#bibata-modern-classic \
-            .#klang \
-            .#opencode-desktop
+            .#klang
 
       - name: Generate PR summary
         if: steps.diff.outputs.changed == 'true'
@@ -106,7 +107,7 @@ jobs:
 
       - name: Open pull request
         if: steps.diff.outputs.changed == 'true'
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7
         with:
           branch: chore/weekly-update
           delete-branch: true

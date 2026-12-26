@@ -27,7 +27,7 @@ export default {
     runningLightSpeed: "fast",
     showFeedbackSurvey: false,
     toolPermission: "always-proceed",
-    trustedWorkspaceSubdirs: ["Projects", "Projects/nixos-config"],
+    trustedWorkspaceSubdirs: ["Projects", "nixos-config"],
     useG1Credits: true,
   },
   gemini: {

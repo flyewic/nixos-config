@@ -11,7 +11,13 @@ let
     let
       root = appDir + "/${subDir}";
       rootStr = toString root + "/";
-      files = lib.filesystem.listFilesRecursive root;
+      files = builtins.filter (
+        f:
+        let
+          name = baseNameOf (toString f);
+        in
+        !(lib.hasSuffix ".d.ts" name) && name != "jsconfig.json"
+      ) (lib.filesystem.listFilesRecursive root);
     in
     builtins.listToAttrs (
       map (f: {

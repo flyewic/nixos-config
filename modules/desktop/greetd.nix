@@ -14,6 +14,7 @@ in
           enable = true;
           passwordlessSyncUsers = [ user ];
           settings = {
+            appearance.hide_logo = true;
             user.default = user;
             session = lib.optionalAttrs (host.compositor != null) {
               default = host.compositor;
