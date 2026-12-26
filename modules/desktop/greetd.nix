@@ -6,6 +6,7 @@ in
   # Graphical greetd greeter from Noctalia. Automatically picks up installed
   # Wayland sessions (niri, hyprland, river) and respects per-host keyboard
   # layout and default compositor.
+  # type: greetd :: HostAspectFn
   den.aspects.greetd =
     { host, ... }:
     {

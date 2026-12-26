@@ -7,6 +7,7 @@
 
   # Installs Ambxst so you can run `ambxst` to try it out without conflicting
   # with Noctalia's user service.
+  # type: nixos :: NixosModule
   den.aspects.ambxst.nixos =
     { pkgs, ... }:
     {

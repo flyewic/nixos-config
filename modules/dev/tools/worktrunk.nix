@@ -1,6 +1,7 @@
 { lib, ... }:
 {
   den.aspects.worktrunk = {
+    # type: nixos :: NixosModule
     nixos =
       { pkgs, ... }:
       {
@@ -11,6 +12,7 @@
         ];
       };
 
+    # type: hjem :: HjemModule
     hjem =
       { options, pkgs, ... }:
       {

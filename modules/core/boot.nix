@@ -3,6 +3,7 @@
   # Shared UEFI bootloader defaults for bare-metal hosts (not `vm`, which uses
   # direct kernel boot). Hosts using Limine + Secure Boot include
   # `den.aspects.limine-secure-boot` instead.
+  # type: nixos :: NixosModule
   den.aspects.boot.nixos =
     { lib, ... }:
     {

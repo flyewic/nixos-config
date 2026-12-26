@@ -11,6 +11,7 @@ let
   userName = flakeConfig.identity.username;
 in
 {
+  # type: perSystem :: PerSystemFn
   perSystem =
     {
       config,

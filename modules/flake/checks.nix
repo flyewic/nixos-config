@@ -1,5 +1,6 @@
 { config, self, ... }:
 {
+  # type: perSystem :: PerSystemFn
   perSystem =
     {
       lib,

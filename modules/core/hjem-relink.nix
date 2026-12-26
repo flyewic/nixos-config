@@ -32,6 +32,7 @@ in
     description = "Post-relink reload hooks registered by desktop and app aspects.";
   };
 
+  # type: perSystem :: PerSystemFn
   perSystem =
     { system, ... }:
     let

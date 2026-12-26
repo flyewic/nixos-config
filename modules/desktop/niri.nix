@@ -1,5 +1,6 @@
 { lib, ... }:
 let
+  # type: renderMonitors :: { _: HostDisplay } -> string
   renderMonitors =
     displays:
     lib.concatStringsSep "\n\n" (
@@ -50,7 +51,11 @@ in
   den.aspects.niri = {
     includes = [
       (
-        { host, ... }:
+        {
+          # type: host :: DenHost
+          host,
+          ...
+        }:
         {
           hjem.splice.vars = {
             niri = lib.mkDefault host.niri;

@@ -7,6 +7,7 @@
   den.aspects."nvidia-prime" = {
     includes = [ den.aspects.nvidia ];
 
+    # type: nixos :: NixosModule
     nixos =
       {
         config,

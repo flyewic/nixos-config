@@ -17,6 +17,7 @@ in
 
   flake.overlays.default = final: _prev: callPackages final;
 
+  # type: perSystem :: PerSystemFn
   perSystem =
     { pkgs, ... }:
     {

@@ -1,11 +1,16 @@
-{ ... }:
+{ inputs, ... }:
 {
+  # Keep devenv's own nixpkgs pin (no `follows`) so its derivation hash matches
+  # prebuilt binaries on `devenv.cachix.org`.
+  flake-file.inputs.devenv.url = "github:cachix/devenv";
+
   den.aspects.devenv = {
+    # type: nixos :: NixosModule
     nixos =
       { pkgs, ... }:
       {
         environment.systemPackages = [
-          pkgs.devenv
+          inputs.devenv.packages.${pkgs.stdenv.hostPlatform.system}.devenv
           pkgs.cachix
         ];
         # Prebuilt devenv environments are substituted from its public cache.

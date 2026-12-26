@@ -42,7 +42,7 @@ modules/dev/terminals/             ring 1: alacritty, foot, ghostty, kitty, zell
 modules/dev/editors/               ring 1: neovim (wrapper), zed, kate, micro, sublime, vim
 modules/dev/tools/                 ring 1: btop, cli, devenv, devtools, fastfetch, git, malm, worktrunk, yazi
 modules/agents/                    ring 1: default (nix-agents), antigravity-cli, claude-code, herdr, omp, openshell
-modules/apps/                      ring 1: ardia, bitwarden, finsh, goofcord, haruna, kdeconnect, luciole, qbittorrent, signal, spotify, telegram-desktop, thunderbird, zen
+modules/apps/                      ring 1: bitwarden, finsh, goofcord, haruna, kdeconnect, luciole, qbittorrent, signal, spotify, telegram-desktop, thunderbird, zen
 modules/gaming/                    ring 1: steam, faugus, lutris, heroic, protonplus, goverlay, mangohud, prismlauncher, rigg
 modules/presets/                   ring 2: den.aspects.preset-* (common, dev, dev-cli, graphical, apps, workstation, laptop, server, builder, vm)
 modules/hosts/<name>/              ring 3: den.hosts.x86_64-linux.<name>, den.aspects.<name>, _disk.nix, _hardware.nix

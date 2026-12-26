@@ -26,6 +26,7 @@ in
       };
     };
 
+    # type: hjem :: HjemModule
     hjem =
       { config, ... }:
       {

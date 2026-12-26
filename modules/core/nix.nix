@@ -3,6 +3,7 @@
   flake-file.inputs.determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/*";
 
   den.aspects.nix = {
+    # type: nixos :: NixosModule
     nixos =
       { ... }:
       {

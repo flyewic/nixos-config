@@ -1,5 +1,8 @@
 # Static type-checker configuration for `tix` (`tix check` / `tix lsp`).
 
+[stubs]
+paths = ["./stubs/types.tix"]
+
 [context.nixos]
 includes = ["modules/hosts/**/_*.nix"]
 stubs = ["@nixos"]
@@ -8,6 +11,10 @@ stubs = ["@nixos"]
 includes = ["modules/**/*.nix"]
 excludes = ["modules/flake/**/*.nix", "modules/hosts/**/_*.nix"]
 stubs = ["@nixos", "@hjem", "./stubs/den-aspect.tix"]
+
+[context.flake-parts]
+includes = ["modules/flake/**/*.nix"]
+stubs = ["@nixos", "@hjem", "./stubs/flake-parts.tix"]
 
 [context.callpackage]
 includes = ["packages/**/package.nix", "packages/_sources/generated.nix"]
@@ -46,6 +53,19 @@ options_expr = """
       f.inputs.chord.hjemModules.default
       f.inputs.nix-agents.hjemModules.default
       f.inputs.rigg.hjemModules.default
+      {
+        options.hjemRelink.hooks = lib.mkOption {
+          type = lib.types.attrsOf (
+            lib.types.submodule {
+              options = {
+                patterns = lib.mkOption { type = lib.types.listOf lib.types.str; };
+                command = lib.mkOption { type = lib.types.lines; };
+              };
+            }
+          );
+          default = { };
+        };
+      }
       {
         _module.args.name = "user";
         user = "user";

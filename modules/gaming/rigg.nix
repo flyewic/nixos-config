@@ -6,6 +6,7 @@
 }:
 let
   user = config.identity.username;
+  # type: selectPrimaryDisplay :: { _: HostDisplay } -> HostDisplay | null
   selectPrimaryDisplay =
     displays:
     let
@@ -28,11 +29,16 @@ in
   den.aspects.rigg = {
     includes = [
       (
-        { host, ... }:
+        {
+          # type: host :: DenHost
+          host,
+          ...
+        }:
         let
           primary = selectPrimaryDisplay (host.displays or { });
         in
         {
+          # type: nixos :: NixosModule
           nixos =
             { config, pkgs, ... }:
             {
@@ -92,6 +98,7 @@ in
       )
     ];
 
+    # type: hjem :: HjemModule
     hjem =
       { options, pkgs, ... }:
       {

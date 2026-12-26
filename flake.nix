@@ -8,16 +8,13 @@
       url = "github:Axenide/Ambxst";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    ardia = {
-      url = "github:ardia-browser/ardia";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     chord = {
       url = "github:flyewic/chord";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     den.url = "github:denful/den";
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/*";
+    devenv.url = "github:cachix/devenv";
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";

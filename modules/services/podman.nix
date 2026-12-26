@@ -3,6 +3,7 @@ let
   user = config.identity.username;
 in
 {
+  # type: nixos :: NixosModule
   den.aspects.podman.nixos =
     { pkgs, ... }:
     {

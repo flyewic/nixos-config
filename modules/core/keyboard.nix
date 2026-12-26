@@ -3,6 +3,7 @@
   # Per-host keyboard layout. Hosts default to US; laptops override
   # `host.keyboard` to `se` / `nodeadkeys`. Console/initrd keymap setup is only
   # enabled when a host uses a non-US layout.
+  # type: keyboard :: HostAspectFn
   den.aspects.keyboard =
     { host, ... }:
     let

@@ -3,6 +3,7 @@
   # Standalone portable Neovim wrapper (`nix run .#neovim` works anywhere).
   # Uses `wlib.modules.default` instead of `wlib.wrapperModules.neovim` to avoid
   # ~6s of unused plugin/provider module evaluation on every flake eval.
+  # type: neovim :: WrapperModule
   flake.wrappers.neovim =
     { pkgs, wlib, ... }:
     {
@@ -11,6 +12,7 @@
     };
 
   den.aspects.neovim = {
+    # type: nixos :: NixosModule
     nixos =
       { pkgs, ... }:
       {

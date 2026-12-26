@@ -23,6 +23,7 @@
       zellij
     ];
 
+    # type: nixos :: NixosModule
     nixos =
       { pkgs, ... }:
       {

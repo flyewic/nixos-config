@@ -1,0 +1,117 @@
+# Shared type aliases for dendritic `den`, `flake-parts`, and wrapper modules.
+
+type Identity = {
+  username: string,
+  stateVersion: string,
+  timeZone: string,
+  git: {
+    name: string,
+    email: string,
+    ...
+  },
+  keyboard: {
+    layout: string,
+    variant: string,
+    ...
+  },
+  adminAuthorizedKeys: [string],
+  ...
+};
+
+type HostDisplay = {
+  primary: bool,
+  width: int,
+  height: int,
+  refresh: int | float,
+  position: [int],
+  scale: int | float,
+  vrr: string | null,
+  hdr: bool,
+  ...
+};
+
+type DenHost = {
+  name: string,
+  hostName: string | null,
+  timeZone: string | null,
+  compositor: string | null,
+  isVm: bool,
+  isLaptop: bool,
+  hasNvidia: bool,
+  isPrimeOffload: bool,
+  displays: { _: HostDisplay },
+  keyboard: {
+    layout: string,
+    variant: string,
+    ...
+  },
+  umbriel: {
+    modKey: string,
+    hardwareCursor: bool,
+    ...
+  },
+  niri: {
+    modKey: string | null,
+    disableCursorPlane: bool,
+    ...
+  },
+  hyprland: {
+    mod: string,
+    monitor: string | null,
+    ...
+  },
+  users: { _: { userName: string, ... } },
+  ...
+};
+
+type NixosModule = {
+  config: NixosConfig,
+  lib: Lib,
+  pkgs: Pkgs,
+  options: { ... },
+  ...
+} -> { ... };
+
+type HjemModule = {
+  config: HjemConfig,
+  lib: Lib,
+  pkgs: Pkgs,
+  options: { ... },
+  ...
+} -> { ... };
+
+type HostAspectFn = { host: DenHost, ... } -> { ... };
+type UserAspectFn = { host: DenHost, user: { userName: string, ... }, ... } -> { ... };
+
+type PerSystemConfig = {
+  packages: { _: Derivation },
+  checks: { _: Derivation },
+  devShells: { _: Derivation },
+  treefmt: {
+    build: { wrapper: Derivation, ... },
+    ...
+  },
+  ...
+};
+
+type PerSystemFn = {
+  config: PerSystemConfig,
+  inputs': { _: { packages: { _: Derivation }, ... } },
+  lib: Lib,
+  pkgs: Pkgs,
+  self': { packages: { _: Derivation }, ... },
+  system: string,
+  ...
+} -> { ... };
+
+type WrapperModule = {
+  config: { ... },
+  lib: Lib,
+  pkgs: Pkgs,
+  wlib: {
+    modules: { default: any, ... },
+    wrapperModules: { _: any },
+    ...
+  },
+  ...
+} -> { ... };

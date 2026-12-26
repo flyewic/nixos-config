@@ -13,6 +13,7 @@
       udev
     ];
 
+    # type: nixos :: NixosModule
     nixos =
       { pkgs, ... }:
       {

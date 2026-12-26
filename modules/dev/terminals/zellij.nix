@@ -20,6 +20,7 @@ let
 in
 {
   # Standalone portable Zellij wrapper (`nix run .#zellij` works anywhere).
+  # type: zellij :: WrapperModule
   flake.wrappers.zellij =
     { pkgs, wlib, ... }:
     {
@@ -31,6 +32,7 @@ in
     };
 
   den.aspects.zellij = {
+    # type: nixos :: NixosModule
     nixos =
       { pkgs, ... }:
       {

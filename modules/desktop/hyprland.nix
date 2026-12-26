@@ -1,5 +1,6 @@
 { lib, ... }:
 let
+  # type: renderMonitors :: { _: HostDisplay } -> string
   renderMonitors =
     displays:
     lib.concatStringsSep "\n\n" (
@@ -41,7 +42,11 @@ in
   den.aspects.hyprland = {
     includes = [
       (
-        { host, ... }:
+        {
+          # type: host :: DenHost
+          host,
+          ...
+        }:
         {
           hjem.splice.vars.hyprland = lib.mkDefault (
             host.hyprland

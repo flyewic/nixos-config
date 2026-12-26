@@ -1,6 +1,7 @@
 { inputs, ... }:
 {
   imports = [ inputs.treefmt-nix.flakeModule ];
+  # type: perSystem :: PerSystemFn
   perSystem =
     { ... }:
     {

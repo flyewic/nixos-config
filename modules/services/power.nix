@@ -3,6 +3,7 @@
   # Laptop power management: power-profiles-daemon, Intel thermald, PCIe/Wi-Fi/NVMe
   # power saving, and automatic low-battery power-saver fallback. Included by
   # preset-laptop (covers both laptop and laptop-nvidia).
+  # type: nixos :: NixosModule
   den.aspects.power.nixos =
     {
       config,

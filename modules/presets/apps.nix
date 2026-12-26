@@ -7,7 +7,6 @@
     goofcord
     signal
     zen
-    ardia
     telegram-desktop
     thunderbird
     kdeconnect

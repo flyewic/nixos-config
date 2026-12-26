@@ -29,6 +29,7 @@ let
 in
 {
   den.aspects.zed = {
+    # type: nixos :: NixosModule
     nixos =
       { pkgs, ... }:
       {
@@ -38,6 +39,7 @@ in
         ];
       };
 
+    # type: hjem :: HjemModule
     hjem =
       { lib, pkgs, ... }:
       let

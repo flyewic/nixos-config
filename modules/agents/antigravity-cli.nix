@@ -1,5 +1,6 @@
 { inputs, ... }:
 {
+  # type: nixos :: NixosModule
   den.aspects.antigravity-cli.nixos =
     { pkgs, ... }:
     {

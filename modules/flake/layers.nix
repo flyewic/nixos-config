@@ -52,6 +52,7 @@ let
   };
 in
 {
+  # type: perSystem :: PerSystemFn
   perSystem =
     { pkgs, ... }:
     {

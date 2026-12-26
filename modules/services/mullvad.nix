@@ -9,6 +9,7 @@
     };
 
     # Ship the Noctalia v5 Luau plugin and enable it via kroma's merged config.
+    # type: hjem :: HjemModule
     hjem =
       { options, ... }:
       {

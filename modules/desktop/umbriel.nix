@@ -56,7 +56,11 @@ in
   den.aspects.umbriel = {
     includes = [
       (
-        { host, ... }:
+        {
+          # type: host :: DenHost
+          host,
+          ...
+        }:
         {
           hjem.splice.vars = {
             umbriel = lib.mkDefault host.umbriel;

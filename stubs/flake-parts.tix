@@ -1,0 +1,23 @@
+# Custom tix context stub for `flake-parts` tooling modules under `modules/flake/`.
+
+module flakeParts {
+  val config :: {
+    identity: Identity,
+    den: {
+      hosts: { _: { _: DenHost } },
+      aspects: { _: any },
+      ...
+    },
+    flake: { ... },
+    ...
+  };
+  val inputs :: { ... };
+  val lib :: Lib;
+  val self :: {
+    outPath: path,
+    packages: { _: { _: Derivation } },
+    nixosConfigurations: { _: { config: { ... }, pkgs: Pkgs, ... } },
+    ...
+  };
+  val withSystem :: string -> ({ config: PerSystemConfig, inputs': { _: { packages: { _: Derivation }, ... } }, pkgs: Pkgs, self': { packages: { _: Derivation }, ... }, system: string, ... } -> a) -> a;
+}

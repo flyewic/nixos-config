@@ -27,7 +27,7 @@ fi
 [tasks.update-flake]
 desc = "Update flake.lock (optionally for a single input)"
 args = [{ name = "input", default = "", desc = "Optional flake input name" }]
-run = 'input="{{input}}"; if [ -n "$input" ]; then nix flake update "$input"; else nix flake update; fi'
+run = 'input={{input}}; if [ -n "$input" ]; then nix flake update "$input"; else nix flake update; fi'
 
 [tasks.update]
 desc = "Update custom packages (nvfetcher), flake.lock, and format"
@@ -88,6 +88,19 @@ nix develop -c tix stubs generate module \
         f.inputs.nix-agents.hjemModules.default
         f.inputs.rigg.hjemModules.default
         {
+          options.hjemRelink.hooks = lib.mkOption {
+            type = lib.types.attrsOf (
+              lib.types.submodule {
+                options = {
+                  patterns = lib.mkOption { type = lib.types.listOf lib.types.str; };
+                  command = lib.mkOption { type = lib.types.lines; };
+                };
+              }
+            );
+            default = { };
+          };
+        }
+        {
           _module.args.name = \"user\";
           user = \"user\";
           directory = \"/home/user\";
@@ -145,14 +158,14 @@ done
 [tasks.switch]
 desc = "Local switch on the machine you are sitting at (defaults to current host)"
 args = [{ name = "host", default = "", desc = "Host name override" }]
-run = 'host="{{host}}"; if [ -n "$host" ]; then nh os switch . -H "$host"; else nh os switch .; fi'
+run = 'host={{host}}; if [ -n "$host" ]; then nh os switch . -H "$host"; else nh os switch .; fi'
 
 [tasks.relink]
 desc = "Relink Hjem user configs and reload affected apps without rebuilding NixOS"
 args = [{ name = "host", default = "", desc = "Host name override (defaults to current hostname)" }]
 run = """
 set -eu
-host="{{host}}"
+host={{host}}
 case "$host" in
   -*)
     echo "relink: pass flags after '--' (e.g. malm run relink -- $host)" >&2
@@ -171,7 +184,7 @@ desc = "Watch modules/ and packages/ and automatically relink Hjem configs on sa
 args = [{ name = "host", default = "", desc = "Host name override (defaults to current hostname)" }]
 run = """
 set -eu
-host="{{host}}"
+host={{host}}
 case "$host" in
   -*)
     echo "watch-config: pass flags after '--' (e.g. malm run watch-config -- $host)" >&2

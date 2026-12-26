@@ -18,6 +18,7 @@ in
     };
   };
 
+  # type: perSystem :: PerSystemFn
   perSystem =
     {
       config,
@@ -33,6 +34,7 @@ in
           directory: path | string,
           clobberFiles: bool,
           enable: bool,
+          packages: [Derivation],
           files: { _: any },
           xdg: {
             config: { files: { _: any }, directory: path | string, ... },
@@ -41,6 +43,9 @@ in
             state: { files: { _: any }, directory: path | string, ... },
             ...
           },
+          rum: { ... },
+          agents: { ... },
+          programs: { ... },
           splice: {
             vars: { ... },
             renderFile: path -> string,
@@ -48,6 +53,10 @@ in
           },
           kroma: { ... },
           chord: { ... },
+          hjemRelink: {
+            hooks: { _: { patterns: [string], command: string, ... } },
+            ...
+          },
           ...
         };
       '';

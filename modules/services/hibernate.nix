@@ -4,6 +4,7 @@
   # the btrfs offset itself, and stores it in the EFI HibernateLocation
   # variable. boot.resumeDevice stays empty: a resume= parameter without
   # that offset makes systemd refuse the file.
+  # type: nixos :: NixosModule
   den.aspects.hibernate.nixos =
     { config, ... }:
     {

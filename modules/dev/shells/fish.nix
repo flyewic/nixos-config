@@ -11,6 +11,7 @@ in
 {
   # Standalone portable Fish wrapper (`nix run .#fish` works anywhere with
   # custom functions, zoxide, fzf, bat, delta, and worktrunk baked in).
+  # type: fish :: WrapperModule
   flake.wrappers.fish =
     { pkgs, wlib, ... }:
     {
@@ -58,6 +59,7 @@ in
     };
 
   den.aspects.fish = {
+    # type: nixos :: NixosModule
     nixos =
       { pkgs, ... }:
       let
