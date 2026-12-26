@@ -1,6 +1,6 @@
 import type { RiggAppConfig } from "../../types/gaming.ts";
 
-export const rigg = {
+export default {
   savesDir: "/var/games/saves",
   enableBuiltInFixes: true,
   enableSteamCompatTool: true,

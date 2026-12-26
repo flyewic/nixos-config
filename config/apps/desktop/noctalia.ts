@@ -1,6 +1,6 @@
 import type { NoctaliaAppConfig } from "../../types/desktop.ts";
 
-export const noctalia = {
+export default {
   shell: {
     setup_wizard_enabled: false,
   },

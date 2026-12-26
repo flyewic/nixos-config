@@ -1,6 +1,6 @@
 import type { KittyAppConfig } from "../../types/terminals.ts";
 
-export const kitty = {
+export default {
   strip_trailing_spaces: "smart",
   scrollback_lines: 20000,
   tab_bar_style: "powerline",

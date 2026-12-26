@@ -1,6 +1,6 @@
 import type { ThemeConfig } from "../types/core.ts";
 
-export const theme = {
+export default {
   name: "dark-discord",
   polarity: "dark",
   fonts: {

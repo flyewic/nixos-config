@@ -1,6 +1,6 @@
 import type { KeymapsConfig } from "../types/core.ts";
 
-export const keymaps = {
+export default {
   editor: {
     paragraphUp: "ctrl+up",
     paragraphDown: "ctrl+down",

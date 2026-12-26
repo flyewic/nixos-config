@@ -1,6 +1,6 @@
 import type { IdentityConfig } from "../tools/generated/identity.d.ts";
 
-export const identity = {
+export default {
   username: "flye",
   stateVersion: "26.05",
   timeZone: "Europe/Stockholm",

@@ -1,6 +1,6 @@
 import type { AlacrittyAppConfig } from "../../types/terminals.ts";
 
-export const alacritty = {
+export default {
   general: {
     live_config_reload: true,
   },

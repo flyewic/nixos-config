@@ -1,6 +1,6 @@
 import type { ZedAppConfig } from "../../types/editors.ts";
 
-export const zed = {
+export default {
   extensions: ["html", "luau", "nix", "toml"],
   settings: {
     icon_theme: "Zed (Default)",

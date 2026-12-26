@@ -1,6 +1,6 @@
 import type { HostSpec } from "../types/host.ts";
 
-export const laptop = {
+export default {
   hostName: "TODO_LAPTOP_HOSTNAME",
   compositor: "umbriel",
   isLaptop: true,

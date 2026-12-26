@@ -1,6 +1,6 @@
 import type { FuzzelAppConfig } from "../../types/desktop.ts";
 
-export const fuzzel = {
+export default {
   border: {
     width: 1,
     radius: 10,

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { keymaps } from "../../config/core/keymaps.ts";
+import keymaps from "../../config/core/keymaps.ts";
 import type { KeyCombo } from "../../config/types/core.ts";
 import { renderArtifacts } from "../src/build-config.ts";
 
@@ -51,8 +51,8 @@ describe("config invariants", () => {
     }
   });
 
-  test("renderArtifacts produces valid JSON for all 5 config artifacts", () => {
-    const artifacts = renderArtifacts();
+  test("renderArtifacts produces valid JSON for all 5 config artifacts", async () => {
+    const artifacts = await renderArtifacts();
     expect(Object.keys(artifacts).sort()).toEqual([
       "apps.json",
       "core.json",

@@ -1,23 +1,90 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { basename, dirname, join, resolve } from "node:path";
 import { argv, exit } from "node:process";
-import { apps } from "../../config/apps/index.ts";
-import { core } from "../../config/core/index.ts";
-import { hostExtras } from "../../config/hosts/extras.ts";
-import { hosts } from "../../config/hosts/index.ts";
-import { identity } from "../../config/identity.ts";
+import identity from "../../config/identity.ts";
 
-export function renderArtifacts(): Readonly<Record<string, string>> {
+const CONFIG_ROOT = resolve(import.meta.dir, "../../config");
+
+interface DiscoveredModule {
+  readonly default?: unknown;
+  readonly extras?: unknown;
+}
+
+function walkTsFiles(dir: string): string[] {
+  const files: string[] = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name.startsWith("_")) continue;
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...walkTsFiles(full));
+    } else if (entry.isFile() && entry.name.endsWith(".ts")) {
+      files.push(full);
+    }
+  }
+  return files.sort();
+}
+
+function keyForFile(filePath: string): string {
+  const base = basename(filePath);
+  if (base === "default.ts") {
+    return basename(dirname(filePath));
+  }
+  return basename(filePath, ".ts");
+}
+
+async function loadTree(dir: string): Promise<{
+  readonly entries: Record<string, unknown>;
+  readonly extras: Record<string, unknown>;
+}> {
+  const files = walkTsFiles(dir);
+  const rawEntries: Array<[string, unknown]> = [];
+  const rawExtras: Array<[string, unknown]> = [];
+  const seen = new Map<string, string>();
+
+  for (const file of files) {
+    const key = keyForFile(file);
+    const prev = seen.get(key);
+    if (prev !== undefined) {
+      throw new Error(`Duplicate config key "${key}" from ${prev} and ${file}`);
+    }
+    seen.set(key, file);
+
+    const mod = (await import(file)) as DiscoveredModule;
+    if (mod.default === undefined) {
+      throw new Error(`Config module ${file} must have a default export`);
+    }
+    rawEntries.push([key, mod.default]);
+    if (mod.extras !== undefined) {
+      rawExtras.push([key, mod.extras]);
+    }
+  }
+
+  rawEntries.sort(([a], [b]) => a.localeCompare(b));
+  rawExtras.sort(([a], [b]) => a.localeCompare(b));
+
   return {
-    "identity.json": `${JSON.stringify(identity, null, 2)}\n`,
-    "hosts.json": `${JSON.stringify(hosts, null, 2)}\n`,
-    "host-extras.json": `${JSON.stringify(hostExtras, null, 2)}\n`,
-    "core.json": `${JSON.stringify(core, null, 2)}\n`,
-    "apps.json": `${JSON.stringify(apps, null, 2)}\n`,
+    entries: Object.fromEntries(rawEntries),
+    extras: Object.fromEntries(rawExtras),
   };
 }
 
-function main(): void {
+export async function renderArtifacts(): Promise<Readonly<Record<string, string>>> {
+  const [hostsTree, coreTree, appsTree] = await Promise.all([
+    loadTree(join(CONFIG_ROOT, "hosts")),
+    loadTree(join(CONFIG_ROOT, "core")),
+    loadTree(join(CONFIG_ROOT, "apps")),
+  ]);
+
+  return {
+    "identity.json": `${JSON.stringify(identity, null, 2)}\n`,
+    "hosts.json": `${JSON.stringify(hostsTree.entries, null, 2)}\n`,
+    "host-extras.json": `${JSON.stringify(hostsTree.extras, null, 2)}\n`,
+    "core.json": `${JSON.stringify(coreTree.entries, null, 2)}\n`,
+    "apps.json": `${JSON.stringify(appsTree.entries, null, 2)}\n`,
+  };
+}
+
+async function main(): Promise<void> {
   const args = argv.slice(2);
   let checkOnly = false;
   let outDir = "config/generated";
@@ -34,7 +101,7 @@ function main(): void {
     }
   }
 
-  const artifacts = renderArtifacts();
+  const artifacts = await renderArtifacts();
 
   if (checkOnly) {
     const stale: string[] = [];
@@ -66,5 +133,5 @@ function main(): void {
 }
 
 if (import.meta.main) {
-  main();
+  await main();
 }

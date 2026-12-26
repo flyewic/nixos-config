@@ -78,8 +78,3 @@ export interface ThemeConfig {
     readonly hideLogo: boolean;
   };
 }
-
-export interface CoreConfig {
-  readonly keymaps: KeymapsConfig;
-  readonly theme: ThemeConfig;
-}

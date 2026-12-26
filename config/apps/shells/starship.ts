@@ -1,6 +1,6 @@
 import type { StarshipAppConfig } from "../../types/shells.ts";
 
-export const starship = {
+export default {
   add_newline: true,
   format: "$username$hostname$directory$git_branch$git_state$git_status$line_break$character",
   right_format: "$jobs$nix_shell$python$cmd_duration",

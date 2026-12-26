@@ -1,6 +1,6 @@
 import type { HostSpec } from "../types/host.ts";
 
-export const desktop = {
+export default {
   hostName: "bropor",
   timeZone: "Europe/Stockholm",
   compositor: "umbriel",

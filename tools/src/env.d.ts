@@ -3,6 +3,7 @@
 
 declare interface ImportMeta {
   readonly main: boolean;
+  readonly dir: string;
 }
 
 declare namespace Bun {
@@ -58,6 +59,7 @@ declare module "node:path" {
   export function resolve(...paths: string[]): string;
   export function relative(from: string, to: string): string;
   export function dirname(p: string): string;
+  export function basename(p: string, suffix?: string): string;
   export const sep: string;
 }
 
@@ -69,7 +71,7 @@ declare module "node:process" {
 
 declare module "bun:test" {
   export function describe(name: string, fn: () => void): void;
-  export function test(name: string, fn: () => void): void;
+  export function test(name: string, fn: () => void | Promise<void>): void;
   export function expect<T>(actual: T): {
     toBe(expected: T): void;
     toEqual(expected: T): void;

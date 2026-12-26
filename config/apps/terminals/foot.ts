@@ -1,6 +1,6 @@
 import type { FootAppConfig } from "../../types/terminals.ts";
 
-export const foot = {
+export default {
   main: { pad: "8x8" },
   scrollback: { lines: 20000 },
   cursor: { style: "block", blink: "no" },

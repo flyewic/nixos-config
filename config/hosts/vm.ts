@@ -1,6 +1,6 @@
-import type { HostSpec } from "../types/host.ts";
+import type { HostExtras, HostSpec } from "../types/host.ts";
 
-export const vm = {
+export default {
   hostName: "nixos-vm",
   compositor: "umbriel",
   isVm: true,
@@ -23,3 +23,11 @@ export const vm = {
 `,
   },
 } satisfies HostSpec;
+
+export const extras = {
+  vmVariant: {
+    memorySize: 8192,
+    cores: 8,
+    diskSize: 8192,
+  },
+} satisfies HostExtras;

@@ -1,6 +1,6 @@
 import type { AgentsAppConfig } from "../../types/agents.ts";
 
-export const agents = {
+export default {
   opencode: {
     $schema: "https://opencode.ai/config.json",
   },
