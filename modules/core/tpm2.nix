@@ -5,6 +5,7 @@
   # Pair with `limine-secure-boot`, then enroll once Secure Boot is enabled:
   #   sudo systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 /dev/disk/by-partlabel/disk-main-root
   # Keep a passphrase (or `--recovery-key`) in another LUKS slot as fallback.
+  # type: nixos :: NixosModule
   den.aspects.tpm2.nixos =
     { lib, pkgs, ... }:
     {

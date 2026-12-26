@@ -1,4 +1,5 @@
 {
+  # type: nixos :: NixosModule
   den.aspects.nix-ld.nixos =
     { pkgs, ... }:
     {

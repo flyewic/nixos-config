@@ -1,6 +1,7 @@
 { lib, ... }:
 {
   den.aspects.cli = {
+    # type: nixos :: NixosModule
     nixos =
       { pkgs, ... }:
       {
@@ -17,6 +18,7 @@
         };
       };
 
+    # type: hjem :: HjemModule
     hjem =
       { options, pkgs, ... }:
       {

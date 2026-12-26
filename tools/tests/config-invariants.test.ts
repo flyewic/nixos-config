@@ -2,9 +2,10 @@ import { describe, expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import identity from "../../config/identity.ts";
 import keymaps from "../../config/core/keymaps.ts";
 import type { KeyCombo } from "../../config/types/core.ts";
-import { loadTree, renderArtifacts } from "../src/build-config.ts";
+import { jsonValueToTixType, loadTree, renderArtifacts } from "../src/build-config.ts";
 
 function asList(combo: KeyCombo): readonly string[] {
   return typeof combo === "string" ? [combo] : combo;
@@ -65,18 +66,31 @@ describe("config invariants", () => {
     expect(findDuplicates(terminalBinds)).toEqual([]);
   });
 
-  test("renderArtifacts produces valid JSON objects for all 5 config artifacts", async () => {
+  test("renderArtifacts produces valid JSON, Nix loaders, and .tix stubs", async () => {
     const artifacts = await renderArtifacts();
     expect(Object.keys(artifacts).sort()).toEqual([
       "apps.json",
+      "apps.nix",
       "core.json",
+      "core.nix",
       "host-extras.json",
+      "host-extras.nix",
       "hosts.json",
+      "hosts.nix",
       "identity.json",
+      "identity.nix",
+      "types.tix",
     ]);
-    for (const content of Object.values(artifacts)) {
-      const parsed: unknown = JSON.parse(content);
-      expect(parsed !== null && typeof parsed === "object" && !Array.isArray(parsed)).toBe(true);
+    for (const [name, content] of Object.entries(artifacts)) {
+      if (name.endsWith(".json")) {
+        const parsed: unknown = JSON.parse(content);
+        expect(parsed !== null && typeof parsed === "object" && !Array.isArray(parsed)).toBe(true);
+      } else if (name.endsWith(".nix")) {
+        expect(content).toContain("# type: data :: Generated");
+      } else if (name === "types.tix") {
+        expect(content).toContain("type GeneratedApps =");
+        expect(content).toContain("type GeneratedCore =");
+      }
     }
   });
 
@@ -126,6 +140,38 @@ describe("config invariants", () => {
     } finally {
       rmSync(dupRoot, { recursive: true, force: true });
       rmSync(noDefaultRoot, { recursive: true, force: true });
+    }
+  });
+
+  test("jsonValueToTixType handles primitives, optional merged object keys, and quoted keys", () => {
+    expect(jsonValueToTixType(null)).toBe("null");
+    expect(jsonValueToTixType(true)).toBe("bool");
+    expect(jsonValueToTixType(42)).toBe("int");
+    expect(jsonValueToTixType(1.5)).toBe("float");
+    expect(jsonValueToTixType("hi")).toBe("string");
+    expect(jsonValueToTixType([])).toBe("[any]");
+
+    const merged = jsonValueToTixType([
+      { key: "mod+a", desc: "A" },
+      { key: ["mod+b"], locked: true },
+    ]);
+    expect(merged).toContain("desc?: string,");
+    expect(merged).toContain("key: string | [string],");
+    expect(merged).toContain("locked?: bool,");
+
+    const quoted = jsonValueToTixType({ "$schema": "https://example.com", "laptop-nvidia": 1 });
+    expect(quoted).toContain('"$schema": string,');
+    expect(quoted).toContain("laptop-nvidia: int,");
+  });
+
+  test("generated apps and core configs stay generic (no leaked personal state)", async () => {
+    const artifacts = await renderArtifacts();
+    const userRe = new RegExp(`\\b${identity.username}\\b`);
+    for (const name of ["apps.json", "core.json"] as const) {
+      const content = artifacts[name]!;
+      expect(userRe.test(content)).toBe(false);
+      expect(content.includes(identity.git.email)).toBe(false);
+      expect(content.includes(`/home/${identity.username}`)).toBe(false);
     }
   });
 });

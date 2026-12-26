@@ -2,6 +2,7 @@
 {
   # Native Wayland file manager from the Noctalia team.
   den.aspects.luciole = {
+    # type: nixos :: NixosModule
     nixos =
       { pkgs, ... }:
       {
@@ -10,6 +11,7 @@
         xdg.portal.extraPortals = [ pkgs.luciole ];
       };
 
+    # type: hjem :: HjemModule
     hjem =
       { options, ... }:
       {

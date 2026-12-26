@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { generateDts, renderType, type SchemaTree } from "../src/gen-dts.ts";
+import { generateDts, generateTixStubs, renderTixType, renderType, type SchemaTree } from "../src/gen-dts.ts";
 
 describe("gen-dts", () => {
   test("renders primitives, enums, nullOr, lists, and records", () => {
@@ -105,5 +105,30 @@ describe("gen-dts", () => {
     expect(dts).toContain('readonly vrr?: "off" | "always" | null;');
     expect(dts).toContain("readonly keyboard?: {");
     expect(dts).toContain("readonly layout?: string;");
+
+    const tix = generateTixStubs([{ typeName: "TestHost", tree }], "test");
+    expect(tix).toContain("type TestHost = {");
+    expect(tix).toContain("width: int | float,");
+    expect(tix).toContain("vrr: string | null,");
+    expect(tix).toContain("...");
+  });
+
+  test("renderTixType maps enums, lists, records, unions, and nullOr cleanly", () => {
+    expect(renderTixType({ kind: "enum", values: ["a", "b"] }, "")).toBe("string");
+    expect(renderTixType({ kind: "list", elem: { kind: "primitive", value: "string" } }, "")).toBe("[string]");
+    expect(renderTixType({ kind: "record", elem: { kind: "primitive", value: "boolean" } }, "")).toBe("{ _: bool }");
+    expect(
+      renderTixType(
+        {
+          kind: "union",
+          members: [
+            { kind: "primitive", value: "string" },
+            { kind: "union", members: [{ kind: "primitive", value: "string" }, { kind: "primitive", value: "boolean" }] },
+          ],
+        },
+        "",
+      ),
+    ).toBe("string | bool");
+    expect(renderTixType({ kind: "nullOr", elem: { kind: "unknown" } }, "")).toBe("any");
   });
 });

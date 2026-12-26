@@ -1,7 +1,7 @@
 { inputs, lib, ... }:
 let
-  starshipCfg = (builtins.fromJSON (builtins.readFile ../../../config/generated/apps.json)).starship;
-  themeName = (builtins.fromJSON (builtins.readFile ../../../config/generated/core.json)).theme.name;
+  starshipCfg = (import ../../../config/generated/apps.nix).starship;
+  themeName = (import ../../../config/generated/core.nix).theme.name;
   fallbackPalette = inputs.kroma.lib.targets.mkStarshipPalette (
     inputs.kroma.lib.mkPalette {
       scheme = inputs.kroma.lib.palettes.${themeName};

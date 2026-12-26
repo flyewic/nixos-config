@@ -1,0 +1,81 @@
+# Auto-generated from identity + den.schema.host via `malm run gen-types`.
+# Do not edit by hand.
+
+type Identity = {
+  adminAuthorizedKeys: [string],
+  git: {
+    email: string,
+    name: string,
+    ...
+  },
+  keyboard: {
+    layout: string,
+    variant: string,
+    ...
+  },
+  stateVersion: string,
+  timeZone: string,
+  username: string,
+  ...
+};
+
+type DenHost = {
+  compositor: string | null,
+  displays: { _: {
+    hdr: bool,
+    height: int | float,
+    position: [int | float],
+    primary: bool,
+    refresh: int | float,
+    scale: int | float,
+    vrr: string | null,
+    width: int | float,
+    ...
+  } },
+  hasNvidia: bool,
+  hjem: {
+    enable: bool,
+    module: any,
+    ...
+  },
+  home-manager: {
+    enable: bool,
+    module: any,
+    ...
+  },
+  hyprland: {
+    mod: string,
+    monitor: string | null,
+    ...
+  },
+  isLaptop: bool,
+  isPrimeOffload: bool,
+  isVm: bool,
+  keyboard: {
+    layout: string,
+    variant: string,
+    ...
+  },
+  niri: {
+    disableCursorPlane: bool,
+    modKey: string | null,
+    ...
+  },
+  nix-maid: {
+    enable: bool,
+    module: any,
+    ...
+  },
+  timeZone: string | null,
+  umbriel: {
+    hardwareCursor: bool,
+    modKey: string,
+    ...
+  },
+  wsl: {
+    enable: bool,
+    module: any,
+    ...
+  },
+  ...
+};

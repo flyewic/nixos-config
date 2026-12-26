@@ -6,8 +6,8 @@
 }:
 let
   user = config.identity.username;
-  hostData = (builtins.fromJSON (builtins.readFile ../../../config/generated/hosts.json)).vm;
-  extras = (builtins.fromJSON (builtins.readFile ../../../config/generated/host-extras.json)).vm;
+  hostData = (import ../../../config/generated/hosts.nix).vm;
+  extras = (import ../../../config/generated/host-extras.nix).vm;
 in
 {
   den.hosts.x86_64-linux.vm = hostData // {

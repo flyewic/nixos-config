@@ -1,6 +1,6 @@
 { ... }:
 let
-  ghosttyCfg = (builtins.fromJSON (builtins.readFile ../../../config/generated/apps.json)).ghostty;
+  ghosttyCfg = (import ../../../config/generated/apps.nix).ghostty;
 in
 {
   den.aspects.ghostty.hjem = {

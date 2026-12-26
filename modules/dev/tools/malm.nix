@@ -6,6 +6,7 @@
   };
 
   den.aspects.malm = {
+    # type: nixos :: NixosModule
     nixos =
       { pkgs, ... }:
       {
@@ -14,6 +15,7 @@
         ];
       };
 
+    # type: hjem :: HjemModule
     hjem =
       { options, pkgs, ... }:
       let

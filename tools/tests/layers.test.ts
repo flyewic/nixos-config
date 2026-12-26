@@ -64,4 +64,34 @@ describe("runLayerChecks", () => {
       rmSync(root, { recursive: true, force: true });
     }
   });
+
+  test("enforces personal-state boundaries on config/generated imports", () => {
+    const repo = mkdtempSync(join(tmpdir(), "layers-gen-test-"));
+    try {
+      const mods = join(repo, "modules");
+      mkdirSync(join(mods, "core"), { recursive: true });
+      mkdirSync(join(mods, "desktop"), { recursive: true });
+      mkdirSync(join(mods, "hosts/box"), { recursive: true });
+      mkdirSync(join(repo, "config/generated"), { recursive: true });
+
+      writeFileSync(join(mods, "core/identity.nix"), `{ ... }: { x = import ../../config/generated/identity.nix; }\n`);
+      writeFileSync(join(mods, "hosts/box/default.nix"), `{ ... }: { x = import ../../../config/generated/hosts.nix; y = import ../../../config/generated/host-extras.nix; }\n`);
+      writeFileSync(join(mods, "desktop/good.nix"), `{ ... }: { x = import ../../config/generated/apps.nix; y = import ../../config/generated/core.nix; }\n`);
+      writeFileSync(
+        join(mods, "desktop/bad.nix"),
+        `{ ... }: { a = import ../../config/generated/identity.nix; b = import ../../config/generated/hosts.nix; c = import ../../config/generated/host-extras.json; }\n`,
+      );
+
+      const res = runLayerChecks(mods, TEST_SPEC);
+      expect(res.ok).toBe(false);
+      expect(res.errors.some((e) => e.includes("desktop/bad.nix") && e.includes("identity.nix"))).toBe(true);
+      expect(res.errors.some((e) => e.includes("desktop/bad.nix") && e.includes("hosts.nix"))).toBe(true);
+      expect(res.errors.some((e) => e.includes("desktop/bad.nix") && e.includes("host-extras.json"))).toBe(true);
+      expect(res.errors.some((e) => e.startsWith("modules/core/identity.nix:"))).toBe(false);
+      expect(res.errors.some((e) => e.startsWith("modules/hosts/box/default.nix:"))).toBe(false);
+      expect(res.errors.some((e) => e.startsWith("modules/desktop/good.nix:"))).toBe(false);
+    } finally {
+      rmSync(repo, { recursive: true, force: true });
+    }
+  });
 });

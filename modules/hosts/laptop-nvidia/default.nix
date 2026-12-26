@@ -1,10 +1,8 @@
 { config, den, ... }:
 let
   user = config.identity.username;
-  hostData =
-    (builtins.fromJSON (builtins.readFile ../../../config/generated/hosts.json))."laptop-nvidia";
-  extras =
-    (builtins.fromJSON (builtins.readFile ../../../config/generated/host-extras.json))."laptop-nvidia";
+  hostData = (import ../../../config/generated/hosts.nix)."laptop-nvidia";
+  extras = (import ../../../config/generated/host-extras.nix)."laptop-nvidia";
 in
 {
   den.hosts.x86_64-linux.laptop-nvidia = hostData // {

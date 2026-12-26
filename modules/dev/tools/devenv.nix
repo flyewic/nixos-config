@@ -1,6 +1,7 @@
 { ... }:
 {
   den.aspects.devenv = {
+    # type: nixos :: NixosModule
     nixos =
       { pkgs, ... }:
       {

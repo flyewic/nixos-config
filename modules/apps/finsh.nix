@@ -5,6 +5,7 @@
     inputs.nixpkgs.follows = "nixpkgs";
   };
 
+  # type: nixos :: NixosModule
   den.aspects.finsh.nixos =
     { pkgs, ... }:
     {

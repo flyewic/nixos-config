@@ -1,53 +1,6 @@
 # Custom tix context stub for dendritic `den` flake-parts modules under `modules/`.
-
-type Identity = {
-  username: string,
-  stateVersion: string,
-  timeZone: string,
-  git: {
-    name: string,
-    email: string,
-    ...
-  },
-  keyboard: {
-    layout: string,
-    variant: string,
-    ...
-  },
-  adminAuthorizedKeys: [string],
-  ...
-};
-
-type HostDisplay = {
-  primary: bool,
-  width: int,
-  height: int,
-  refresh: int | float,
-  position: [int],
-  scale: int | float,
-  vrr: string | null,
-  hdr: bool,
-  ...
-};
-
-type DenHost = {
-  name: string,
-  hostName: string | null,
-  timeZone: string | null,
-  compositor: string | null,
-  isVm: bool,
-  isLaptop: bool,
-  hasNvidia: bool,
-  isPrimeOffload: bool,
-  displays: { _: HostDisplay },
-  keyboard: {
-    layout: string,
-    variant: string,
-    ...
-  },
-  users: { _: { userName: string, ... } },
-  ...
-};
+# `Identity` and `DenHost` are auto-generated in `stubs/den-schema.tix` via `malm run gen-types`.
+# `FlakeInputs` is defined in `stubs/flake-inputs.tix`.
 
 type NixosModule = {
   config: NixosConfig,
@@ -88,7 +41,7 @@ module denAspect {
     schema: { ... },
     ...
   };
-  val inputs :: { ... };
+  val inputs :: FlakeInputs;
   val lib :: Lib;
   val self :: {
     outPath: path,

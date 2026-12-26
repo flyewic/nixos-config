@@ -1,7 +1,7 @@
 { config, den, ... }:
 let
   user = config.identity.username;
-  hostData = (builtins.fromJSON (builtins.readFile ../../../config/generated/hosts.json)).desktop;
+  hostData = (import ../../../config/generated/hosts.nix).desktop;
 in
 {
   den.hosts.x86_64-linux.desktop = hostData // {

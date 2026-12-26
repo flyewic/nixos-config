@@ -1,6 +1,6 @@
 { ... }:
 let
-  fuzzelCfg = (builtins.fromJSON (builtins.readFile ../../config/generated/apps.json)).fuzzel;
+  fuzzelCfg = (import ../../config/generated/apps.nix).fuzzel;
 in
 {
   den.aspects.fuzzel.hjem = {

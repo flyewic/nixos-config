@@ -7,7 +7,7 @@
   ...
 }:
 let
-  identityData = builtins.fromJSON (builtins.readFile ../../config/generated/identity.json);
+  identityData = import ../../config/generated/identity.nix;
 in
 {
   options.identity = {

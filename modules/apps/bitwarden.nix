@@ -1,5 +1,6 @@
 { ... }:
 {
+  # type: nixos :: NixosModule
   den.aspects.bitwarden.nixos =
     { pkgs, ... }:
     let

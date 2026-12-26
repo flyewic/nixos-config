@@ -1,6 +1,6 @@
 { inputs, ... }:
 let
-  keymapsCfg = (builtins.fromJSON (builtins.readFile ../../config/generated/core.json)).keymaps;
+  keymapsCfg = (import ../../config/generated/core.nix).keymaps;
   lockBind = keymapsCfg.wm.lockBind;
   chordConfig =
     { config, ... }:

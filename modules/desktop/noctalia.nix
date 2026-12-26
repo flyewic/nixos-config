@@ -1,7 +1,7 @@
 { config, lib, ... }:
 let
   user = config.identity.username;
-  noctaliaCfg = (builtins.fromJSON (builtins.readFile ../../config/generated/apps.json)).noctalia;
+  noctaliaCfg = (import ../../config/generated/apps.nix).noctalia;
 in
 {
   den.aspects.noctalia = {

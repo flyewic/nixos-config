@@ -26,6 +26,7 @@ let
 in
 {
   den.aspects.herdr = {
+    # type: nixos :: NixosModule
     nixos =
       { pkgs, ... }:
       let
@@ -38,6 +39,7 @@ in
         ];
       };
 
+    # type: hjem :: HjemModule
     hjem =
       { options, pkgs, ... }:
       let

@@ -58,6 +58,7 @@ in
     };
 
   den.aspects.fish = {
+    # type: nixos :: NixosModule
     nixos =
       { pkgs, ... }:
       let

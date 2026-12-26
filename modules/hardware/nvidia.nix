@@ -1,5 +1,6 @@
 { lib, ... }:
 {
+  # type: nixos :: NixosModule
   den.aspects.nvidia.nixos =
     { config, ... }:
     {

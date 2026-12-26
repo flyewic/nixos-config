@@ -13,6 +13,7 @@
   # 3. Boot NixOS via Limine and run:
   #      sudo sbctl enroll-keys --microsoft --firmware-builtin
   # 4. Reboot into UEFI firmware and enable Secure Boot.
+  # type: nixos :: NixosModule
   den.aspects.limine-secure-boot.nixos =
     {
       config,

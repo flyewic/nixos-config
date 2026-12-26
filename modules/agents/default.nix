@@ -5,7 +5,7 @@ let
     lib.filterAttrs (_: kind: kind == "directory") (builtins.readDir skillsDir)
   );
   skills = lib.genAttrs skillNames (name: skillsDir + "/${name}");
-  agentsCfg = (builtins.fromJSON (builtins.readFile ../../config/generated/apps.json)).agents;
+  agentsCfg = (import ../../config/generated/apps.nix).agents;
 in
 {
   flake-file.inputs = {
@@ -27,6 +27,7 @@ in
       };
     };
 
+    # type: hjem :: HjemModule
     hjem =
       { config, ... }:
       {

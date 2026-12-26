@@ -1,9 +1,10 @@
 { self, ... }:
 let
-  zedCfg = (builtins.fromJSON (builtins.readFile ../../../config/generated/apps.json)).zed;
+  zedCfg = (import ../../../config/generated/apps.nix).zed;
 in
 {
   den.aspects.zed = {
+    # type: nixos :: NixosModule
     nixos =
       { pkgs, ... }:
       {
@@ -13,6 +14,7 @@ in
         ];
       };
 
+    # type: hjem :: HjemModule
     hjem =
       { lib, pkgs, ... }:
       let

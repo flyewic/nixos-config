@@ -1,10 +1,11 @@
 { inputs, ... }:
 let
-  flatpakCfg = (builtins.fromJSON (builtins.readFile ../../config/generated/apps.json)).flatpak;
+  flatpakCfg = (import ../../config/generated/apps.nix).flatpak;
 in
 {
   flake-file.inputs.nix-flatpak.url = "github:gmodena/nix-flatpak/v0.8.0";
 
+  # type: nixos :: NixosModule
   den.aspects.flatpak.nixos =
     { config, lib, ... }:
     let

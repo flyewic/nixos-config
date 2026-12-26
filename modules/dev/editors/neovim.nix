@@ -11,6 +11,7 @@
     };
 
   den.aspects.neovim = {
+    # type: nixos :: NixosModule
     nixos =
       { pkgs, ... }:
       {

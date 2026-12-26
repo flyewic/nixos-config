@@ -1,5 +1,6 @@
 { ... }:
 {
+  # type: nixos :: NixosModule
   den.aspects.openshell.nixos =
     { pkgs, ... }:
     {

@@ -1,7 +1,6 @@
 { ... }:
 let
-  alacrittyCfg =
-    (builtins.fromJSON (builtins.readFile ../../../config/generated/apps.json)).alacritty;
+  alacrittyCfg = (import ../../../config/generated/apps.nix).alacritty;
 in
 {
   den.aspects.alacritty.hjem = {

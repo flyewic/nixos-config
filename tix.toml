@@ -1,5 +1,12 @@
 # Static type-checker configuration for `tix` (`tix check` / `tix lsp`).
 
+[stubs]
+paths = [
+  "./config/generated/types.tix",
+  "./stubs/den-schema.tix",
+  "./stubs/flake-inputs.tix",
+]
+
 [context.nixos]
 includes = ["modules/hosts/**/_*.nix"]
 stubs = ["@nixos"]
@@ -19,6 +26,7 @@ excluded_files = ["packages/_sources/**"]
 [project]
 includes = [
   "flake.nix",
+  "config/generated/*.nix",
   "modules/**/*.nix",
   "packages/**/package.nix",
   "packages/_sources/generated.nix",

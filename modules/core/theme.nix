@@ -5,7 +5,8 @@
   ...
 }:
 let
-  themeCfg = (builtins.fromJSON (builtins.readFile ../../config/generated/core.json)).theme;
+  themeCfg = (import ../../config/generated/core.nix).theme;
+  # type: mkKroma :: Pkgs -> { ... }
   mkKroma = pkgs: {
     enable = true;
     inherit (themeCfg) name polarity;

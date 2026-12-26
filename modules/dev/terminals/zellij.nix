@@ -31,6 +31,7 @@ in
     };
 
   den.aspects.zellij = {
+    # type: nixos :: NixosModule
     nixos =
       { pkgs, ... }:
       {

@@ -96,6 +96,9 @@ nix eval --json --impure --expr '
 ' > "$tmp/den-host.json"
 nix develop -c bun run tools/src/gen-dts.ts DenHostConfig "$tmp/den-host.json" tools/generated/den-host.d.ts "den.schema.host"
 
+# 2b. stubs/den-schema.tix (Identity + DenHost for tix)
+nix develop -c bun run tools/src/gen-dts.ts --tix stubs/den-schema.tix "identity + den.schema.host" "Identity=$tmp/identity.json" "DenHost=$tmp/den-host.json"
+
 # 3. hjem.d.ts
 nix eval --json --impure --expr '
   let

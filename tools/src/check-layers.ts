@@ -377,11 +377,17 @@ function rulePathEscapes(ctx: CheckContext): string[] {
         if (isRelativeTo(resolved, layerRoot)) continue;
         if (isRelativeTo(resolved, generatedConfigDir)) {
           const genRel = relative(generatedConfigDir, resolved);
-          if (genRel === "identity.json" && mod.rel !== "core/identity.nix") {
+          if ((genRel === "identity.json" || genRel === "identity.nix") && mod.rel !== "core/identity.nix") {
             errs.push(
               `${mod.display}:${lineno}: personal-state '${relTarget}' may only be read from core/identity.nix`,
             );
-          } else if ((genRel === "hosts.json" || genRel === "host-extras.json") && mod.layer !== "hosts") {
+          } else if (
+            (genRel === "hosts.json" ||
+              genRel === "hosts.nix" ||
+              genRel === "host-extras.json" ||
+              genRel === "host-extras.nix") &&
+            mod.layer !== "hosts"
+          ) {
             errs.push(
               `${mod.display}:${lineno}: host data '${relTarget}' may only be read from hosts/`,
             );

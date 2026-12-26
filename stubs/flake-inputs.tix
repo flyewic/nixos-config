@@ -1,0 +1,114 @@
+# Typed stubs for custom flake inputs referenced across `modules/`.
+
+type FlakeModuleSet = {
+  default: any,
+  ...
+};
+
+type PackageSetBySystem = {
+  _: {
+    _: Derivation
+  }
+};
+
+type KromaPalette = {
+  name: string,
+  colors: { _: string },
+  ...
+};
+
+type KromaInput = {
+  nixosModules: FlakeModuleSet,
+  hjemModules: FlakeModuleSet,
+  lib: {
+    palettes: { _: { ... } },
+    mkPalette: { scheme: { ... }, name: string, ... } -> KromaPalette,
+    targets: {
+      mkStarshipPalette: KromaPalette -> { _: string },
+      ...
+    },
+    ...
+  },
+  ...
+};
+
+type FlakeInputs = {
+  nixpkgs: {
+    lib: Lib,
+    legacyPackages: { _: Pkgs },
+    outPath: path,
+    ...
+  },
+  kroma: KromaInput,
+  chord: {
+    nixosModules: FlakeModuleSet,
+    hjemModules: FlakeModuleSet,
+    ...
+  },
+  rigg: {
+    nixosModules: FlakeModuleSet,
+    hjemModules: FlakeModuleSet,
+    packages: PackageSetBySystem,
+    ...
+  },
+  nix-splice: {
+    hjemModules: FlakeModuleSet,
+    ...
+  },
+  nix-flatpak: {
+    nixosModules: {
+      nix-flatpak: any,
+      ...
+    },
+    ...
+  },
+  nix-agents: {
+    hjemModules: FlakeModuleSet,
+    ...
+  },
+  hjem: {
+    nixosModules: FlakeModuleSet,
+    outPath: path,
+    ...
+  },
+  hjem-rum: {
+    hjemModules: FlakeModuleSet,
+    ...
+  },
+  disko: {
+    nixosModules: {
+      disko: any,
+      ...
+    },
+    ...
+  },
+  determinate: {
+    nixosModules: FlakeModuleSet,
+    ...
+  },
+  ambxst: {
+    packages: PackageSetBySystem,
+    ...
+  },
+  ardia: {
+    packages: PackageSetBySystem,
+    ...
+  },
+  finsh: {
+    packages: PackageSetBySystem,
+    ...
+  },
+  malm: {
+    packages: PackageSetBySystem,
+    ...
+  },
+  llm-agents: {
+    packages: PackageSetBySystem,
+    ...
+  },
+  den: { ... },
+  wrappers: { ... },
+  treefmt-nix: { ... },
+  tix: { outPath: path, ... },
+  ...
+};

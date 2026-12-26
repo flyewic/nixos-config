@@ -6,7 +6,7 @@
 }:
 let
   user = config.identity.username;
-  riggCfg = (builtins.fromJSON (builtins.readFile ../../config/generated/apps.json)).rigg;
+  riggCfg = (import ../../config/generated/apps.nix).rigg;
   selectPrimaryDisplay =
     displays:
     let
@@ -34,6 +34,7 @@ in
           primary = selectPrimaryDisplay (host.displays or { });
         in
         {
+          # type: nixos :: NixosModule
           nixos =
             { pkgs, ... }:
             {
@@ -77,6 +78,7 @@ in
       )
     ];
 
+    # type: hjem :: HjemModule
     hjem =
       { options, pkgs, ... }:
       {

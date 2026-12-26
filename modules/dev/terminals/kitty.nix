@@ -1,6 +1,6 @@
 { ... }:
 let
-  kittyCfg = (builtins.fromJSON (builtins.readFile ../../../config/generated/apps.json)).kitty;
+  kittyCfg = (import ../../../config/generated/apps.nix).kitty;
 in
 {
   den.aspects.kitty.hjem = {

@@ -1,6 +1,6 @@
 { ... }:
 let
-  footCfg = (builtins.fromJSON (builtins.readFile ../../../config/generated/apps.json)).foot;
+  footCfg = (import ../../../config/generated/apps.nix).foot;
 in
 {
   den.aspects.foot = {

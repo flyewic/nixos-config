@@ -28,9 +28,14 @@ export type SchemaNode =
 export type SchemaTree = Readonly<Record<string, SchemaNode>>;
 
 const VALID_IDENT_RE = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
+const TIX_IDENT_RE = /^[A-Za-z_][A-Za-z0-9_-]*$/;
 
 function formatKey(key: string): string {
   return VALID_IDENT_RE.test(key) ? key : JSON.stringify(key);
+}
+
+function formatTixKey(key: string): string {
+  return TIX_IDENT_RE.test(key) ? key : JSON.stringify(key);
 }
 
 function formatJsDoc(description: string | null, indent: string): string {
@@ -56,7 +61,6 @@ function flattenUnionMembers(members: readonly SchemaType[]): SchemaType[] {
 }
 
 function splitTopLevelUnion(rendered: string): string[] {
-  // Enum or nullOr members may already contain ` | `; only split single-line unions.
   if (rendered.includes("\n")) return [rendered];
   return rendered.split(" | ");
 }
@@ -137,8 +141,118 @@ export function generateDts(interfaceName: string, tree: SchemaTree, sourceLabel
   ].join("\n");
 }
 
+export function renderTixType(t: SchemaType, indent: string): string {
+  switch (t.kind) {
+    case "primitive":
+      if (t.value === "boolean") return "bool";
+      if (t.value === "number") return "int | float";
+      return "string";
+    case "enum": {
+      if (t.values.length === 0) return "any";
+      const kinds = new Set<string>();
+      for (const v of t.values) {
+        if (typeof v === "string") kinds.add("string");
+        else if (typeof v === "boolean") kinds.add("bool");
+        else if (typeof v === "number") kinds.add(Number.isInteger(v) ? "int" : "float");
+      }
+      return kinds.size === 0 ? "any" : [...kinds].join(" | ");
+    }
+    case "nullOr": {
+      const inner = renderTixType(t.elem, indent);
+      if (inner === "any") return "any";
+      const parts = splitTopLevelUnion(inner);
+      if (parts.includes("null")) return inner;
+      return `${inner} | null`;
+    }
+    case "list":
+      return `[${renderTixType(t.elem, indent)}]`;
+    case "record":
+      return `{ _: ${renderTixType(t.elem, indent)} }`;
+    case "union": {
+      const flat = flattenUnionMembers(t.members);
+      const parts: string[] = [];
+      const seen = new Set<string>();
+      for (const member of flat) {
+        for (const piece of splitTopLevelUnion(renderTixType(member, indent))) {
+          if (!seen.has(piece)) {
+            seen.add(piece);
+            parts.push(piece);
+          }
+        }
+      }
+      return parts.length === 0 ? "any" : parts.join(" | ");
+    }
+    case "object":
+      return renderTixTree(t.fields, indent);
+    case "unknown":
+      return "any";
+  }
+}
+
+export function renderTixTree(tree: SchemaTree, indent: string): string {
+  const keys = Object.keys(tree).sort();
+  if (keys.length === 0) return "{ ... }";
+
+  const innerIndent = `${indent}  `;
+  const lines: string[] = ["{"];
+  for (const key of keys) {
+    const node = tree[key]!;
+    if (node.kind === "option") {
+      const typeStr = renderTixType(node.type, innerIndent);
+      lines.push(`${innerIndent}${formatTixKey(key)}: ${typeStr},`);
+    } else {
+      const typeStr = renderTixTree(node.fields, innerIndent);
+      lines.push(`${innerIndent}${formatTixKey(key)}: ${typeStr},`);
+    }
+  }
+  lines.push(`${innerIndent}...`);
+  lines.push(`${indent}}`);
+  return lines.join("\n");
+}
+
+export function generateTixStubs(
+  entries: ReadonlyArray<{ readonly typeName: string; readonly tree: SchemaTree }>,
+  sourceLabel: string,
+): string {
+  const lines = [
+    `# Auto-generated from ${sourceLabel} via \`malm run gen-types\`.`,
+    `# Do not edit by hand.`,
+    ``,
+  ];
+  for (const { typeName, tree } of entries) {
+    lines.push(`type ${typeName} = ${renderTixTree(tree, "")};`);
+    lines.push(``);
+  }
+  return lines.join("\n");
+}
+
 function main(): void {
-  const [, , interfaceName, inputJsonPath, outputDtsPath, sourceLabel] = argv;
+  const args = argv.slice(2);
+  if (args[0] === "--tix") {
+    const [, outputTixPath, sourceLabel, ...pairs] = args;
+    if (!outputTixPath || !sourceLabel || pairs.length === 0) {
+      console.error("usage: gen-dts.ts --tix <output.tix> <source-label> <TypeName=schema.json>...");
+      exit(2);
+    }
+    const entries = pairs.map((pair) => {
+      const eq = pair.indexOf("=");
+      if (eq === -1) {
+        console.error(`gen-dts.ts: expected TypeName=path, got: ${pair}`);
+        exit(2);
+      }
+      const typeName = pair.slice(0, eq);
+      const jsonPath = pair.slice(eq + 1);
+      const tree = JSON.parse(readFileSync(jsonPath, "utf-8")) as SchemaTree;
+      return { typeName, tree };
+    });
+    const tix = generateTixStubs(entries, sourceLabel);
+    mkdirSync(dirname(outputTixPath), { recursive: true });
+    writeFileSync(outputTixPath, tix);
+    console.log(`Wrote ${outputTixPath} (${entries.length} types)`);
+    return;
+  }
+
+  const [interfaceName, inputJsonPath, outputDtsPath, sourceLabel] = args;
   if (!interfaceName || !inputJsonPath || !outputDtsPath) {
     console.error("usage: gen-dts.ts <InterfaceName> <schema.json> <output.d.ts> [source-label]");
     exit(2);
