@@ -363,6 +363,7 @@ function ruleInputRefs(ctx: CheckContext): string[] {
 
 function rulePathEscapes(ctx: CheckContext): string[] {
   const errs: string[] = [];
+  const generatedConfigDir = resolve(realpathSync(ctx.modulesDir), "..", "config", "generated");
   for (const mod of ctx.modules) {
     if (ctx.layers[mod.layer]!.canEscapeDir) continue;
     const layerRoot = realpathSync(join(ctx.modulesDir, mod.layer));
@@ -373,7 +374,7 @@ function rulePathEscapes(ctx: CheckContext): string[] {
       for (const m of line.matchAll(REL_PATH_RE)) {
         const relTarget = m[1]!;
         const resolved = resolve(modDir, relTarget);
-        if (!isRelativeTo(resolved, layerRoot)) {
+        if (!isRelativeTo(resolved, layerRoot) && !isRelativeTo(resolved, generatedConfigDir)) {
           errs.push(`${mod.display}:${lineno}: relative path '${relTarget}' escapes layer '${mod.layer}/'`);
         }
       }

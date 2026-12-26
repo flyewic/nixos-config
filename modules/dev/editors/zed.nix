@@ -1,11 +1,6 @@
 { self, ... }:
 let
-  extensions = [
-    "html"
-    "luau"
-    "nix"
-    "toml"
-  ];
+  zedCfg = (builtins.fromJSON (builtins.readFile ../../../config/generated/apps.json)).zed;
 in
 {
   den.aspects.zed = {
@@ -27,29 +22,8 @@ in
         rum.programs.zed = {
           enable = true;
 
-          settings = {
-            auto_install_extensions = lib.genAttrs extensions (_: true);
-            icon_theme = "Zed (Default)";
-            load_direnv = "shell_hook";
-            restore_on_startup = "launchpad";
-            ui_font_size = 16;
-            buffer_font_size = 15;
-            telemetry = {
-              diagnostics = false;
-              metrics = false;
-              anthropic_retention = false;
-            };
-            session = {
-              trust_all_worktrees = true;
-            };
-            languages = {
-              Nix = {
-                language_servers = [
-                  "nil"
-                  "!nixd"
-                ];
-              };
-            };
+          settings = lib.recursiveUpdate zedCfg.settings {
+            auto_install_extensions = lib.genAttrs zedCfg.extensions (_: true);
             lsp = {
               luau-lsp = {
                 settings = {

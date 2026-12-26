@@ -1,16 +1,10 @@
 { config, den, ... }:
 let
   user = config.identity.username;
+  hostData = (builtins.fromJSON (builtins.readFile ../../../config/generated/hosts.json)).laptop;
 in
 {
-  den.hosts.x86_64-linux.laptop = {
-    hostName = "TODO_LAPTOP_HOSTNAME";
-    compositor = "umbriel";
-    isLaptop = true;
-    keyboard = {
-      layout = "se";
-      variant = "nodeadkeys";
-    };
+  den.hosts.x86_64-linux.laptop = hostData // {
     users.${user} = { };
   };
 

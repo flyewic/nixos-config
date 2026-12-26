@@ -1,6 +1,7 @@
 { config, lib, ... }:
 let
   user = config.identity.username;
+  noctaliaCfg = (builtins.fromJSON (builtins.readFile ../../config/generated/apps.json)).noctalia;
 in
 {
   den.aspects.noctalia = {
@@ -61,46 +62,12 @@ in
           kroma.targets.noctalia = {
             manageConfig = true;
             extraConfig = {
-              shell.setup_wizard_enabled = false;
-              idle.behavior = {
-                lock = {
-                  enabled = true;
-                  action = "lock";
-                  timeout = 600;
-                };
-                screen-off = {
-                  enabled = true;
-                  action = "screen_off";
-                  timeout = 660;
-                };
-                lock-and-suspend = {
-                  enabled = true;
-                  action = "lock_and_suspend";
-                  timeout = 900;
-                };
-              };
-              wallpaper = {
-                enabled = true;
-                fill_mode = "crop";
+              inherit (noctaliaCfg) shell idle;
+              wallpaper = noctaliaCfg.wallpaper // {
                 fill_color = lib.mkIf (config.kroma.palette != null) config.kroma.palette.semanticWithHash.bg;
-                directory = "~/Pictures/Wallpapers";
               };
-              bar.default.end = [
-                "media"
-                "tray"
-                "notifications"
-                "clipboard"
-                "network"
-                "bluetooth"
-              ]
-              ++ pluginWidgets
-              ++ [
-                "volume"
-                "brightness"
-                "battery"
-                "control-center"
-                "session"
-              ];
+              bar.default.end =
+                noctaliaCfg.bar.endBeforePlugins ++ pluginWidgets ++ noctaliaCfg.bar.endAfterPlugins;
             };
           };
         };

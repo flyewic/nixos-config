@@ -1,0 +1,14 @@
+{
+  "username": "flye",
+  "stateVersion": "26.05",
+  "timeZone": "Europe/Stockholm",
+  "git": {
+    "name": "flyewic",
+    "email": "22092995+flyewic@users.noreply.github.com"
+  },
+  "keyboard": {
+    "layout": "us",
+    "variant": ""
+  },
+  "adminAuthorizedKeys": []
+}

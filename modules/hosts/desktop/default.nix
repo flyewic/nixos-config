@@ -1,13 +1,10 @@
 { config, den, ... }:
 let
   user = config.identity.username;
+  hostData = (builtins.fromJSON (builtins.readFile ../../../config/generated/hosts.json)).desktop;
 in
 {
-  den.hosts.x86_64-linux.desktop = {
-    hostName = "bropor";
-    timeZone = "Europe/Stockholm";
-    compositor = "umbriel";
-    hasNvidia = true;
+  den.hosts.x86_64-linux.desktop = hostData // {
     users.${user} = { };
   };
 

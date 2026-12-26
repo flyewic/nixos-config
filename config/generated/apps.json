@@ -1,0 +1,342 @@
+{
+  "zed": {
+    "extensions": [
+      "html",
+      "luau",
+      "nix",
+      "toml"
+    ],
+    "settings": {
+      "icon_theme": "Zed (Default)",
+      "load_direnv": "shell_hook",
+      "restore_on_startup": "launchpad",
+      "ui_font_size": 16,
+      "buffer_font_size": 15,
+      "telemetry": {
+        "diagnostics": false,
+        "metrics": false,
+        "anthropic_retention": false
+      },
+      "session": {
+        "trust_all_worktrees": true
+      },
+      "languages": {
+        "Nix": {
+          "language_servers": [
+            "nil",
+            "!nixd"
+          ]
+        }
+      }
+    }
+  },
+  "noctalia": {
+    "shell": {
+      "setup_wizard_enabled": false
+    },
+    "idle": {
+      "behavior": {
+        "lock": {
+          "enabled": true,
+          "action": "lock",
+          "timeout": 600
+        },
+        "screen-off": {
+          "enabled": true,
+          "action": "screen_off",
+          "timeout": 660
+        },
+        "lock-and-suspend": {
+          "enabled": true,
+          "action": "lock_and_suspend",
+          "timeout": 900
+        }
+      }
+    },
+    "wallpaper": {
+      "enabled": true,
+      "fill_mode": "crop",
+      "directory": "~/Pictures/Wallpapers"
+    },
+    "bar": {
+      "endBeforePlugins": [
+        "media",
+        "tray",
+        "notifications",
+        "clipboard",
+        "network",
+        "bluetooth"
+      ],
+      "endAfterPlugins": [
+        "volume",
+        "brightness",
+        "battery",
+        "control-center",
+        "session"
+      ]
+    }
+  },
+  "alacritty": {
+    "general": {
+      "live_config_reload": true
+    },
+    "window": {
+      "dimensions": {
+        "columns": 100,
+        "lines": 30
+      },
+      "padding": {
+        "x": 8,
+        "y": 8
+      },
+      "dynamic_padding": true,
+      "decorations": "None",
+      "opacity": 0.8,
+      "blur": true,
+      "class": {
+        "instance": "Alacritty",
+        "general": "Alacritty"
+      }
+    },
+    "scrolling": {
+      "history": 20000,
+      "multiplier": 3
+    },
+    "font": {
+      "normal": {
+        "style": "Regular"
+      },
+      "bold": {
+        "style": "Bold"
+      },
+      "italic": {
+        "style": "Italic"
+      },
+      "bold_italic": {
+        "style": "Bold Italic"
+      }
+    },
+    "selection": {
+      "semantic_escape_chars": ",│`|:\"' ()[]{}<>\t",
+      "save_to_clipboard": true
+    },
+    "cursor": {
+      "style": {
+        "shape": "Block",
+        "blinking": "Off"
+      },
+      "unfocused_hollow": true
+    },
+    "mouse": {
+      "hide_when_typing": true,
+      "bindings": [
+        {
+          "mouse": "Middle",
+          "mods": "None",
+          "action": "PasteSelection"
+        }
+      ]
+    }
+  },
+  "foot": {
+    "main": {
+      "pad": "8x8"
+    },
+    "scrollback": {
+      "lines": 20000
+    },
+    "cursor": {
+      "style": "block",
+      "blink": "no"
+    },
+    "mouse": {
+      "hide-when-typing": "yes"
+    }
+  },
+  "ghostty": {
+    "keybind": [
+      "ctrl+z=close_surface",
+      "ctrl+n=new_split:right",
+      "ctrl+d=ignore"
+    ],
+    "background-blur": true,
+    "window-height": 50,
+    "window-width": 130
+  },
+  "kitty": {
+    "strip_trailing_spaces": "smart",
+    "scrollback_lines": 20000,
+    "tab_bar_style": "powerline",
+    "tab_bar_edge": "top",
+    "cursor_shape": "block",
+    "shell_integration": "no-cursor",
+    "cursor_trail": 1,
+    "cursor_trail_decay": "0.1 0.2",
+    "cursor_trail_start_threshold": 2
+  },
+  "fuzzel": {
+    "border": {
+      "width": 1,
+      "radius": 10
+    }
+  },
+  "starship": {
+    "add_newline": true,
+    "format": "$username$hostname$directory$git_branch$git_state$git_status$line_break$character",
+    "right_format": "$jobs$nix_shell$python$cmd_duration",
+    "username": {
+      "show_always": false,
+      "format": "[$user]($style)",
+      "style_user": "muted",
+      "style_root": "red"
+    },
+    "hostname": {
+      "ssh_only": true,
+      "ssh_symbol": "󰣀 ",
+      "format": "[@$hostname ]($style)",
+      "style": "muted"
+    },
+    "directory": {
+      "style": "bold blue",
+      "truncation_length": 3,
+      "truncate_to_repo": true,
+      "read_only": " 󰌾",
+      "read_only_style": "red"
+    },
+    "git_branch": {
+      "symbol": "󰘬 ",
+      "format": "[$symbol$branch]($style)",
+      "style": "muted"
+    },
+    "git_status": {
+      "format": "[[(*$conflicted$untracked$modified$staged$renamed$deleted)](rose) ($ahead_behind$stashed)]($style)",
+      "style": "cyan",
+      "conflicted": "​",
+      "untracked": "​",
+      "modified": "​",
+      "staged": "​",
+      "renamed": "​",
+      "deleted": "​",
+      "stashed": "≡",
+      "ahead": "⇡${count}",
+      "behind": "⇣${count}",
+      "diverged": "⇕⇡${ahead_count}⇣${behind_count}"
+    },
+    "git_state": {
+      "format": "\\([$state( $progress_current/$progress_total)]($style)\\)",
+      "style": "orange"
+    },
+    "nix_shell": {
+      "symbol": "󱄅 ",
+      "format": "[$symbol$state]($style) ",
+      "impure_msg": "nix",
+      "pure_msg": "nix*",
+      "style": "cyan"
+    },
+    "cmd_duration": {
+      "min_time": 2000,
+      "format": "[󰔟 $duration]($style)",
+      "style": "yellow"
+    },
+    "jobs": {
+      "symbol": "✦",
+      "format": "[$symbol$number]($style) ",
+      "style": "purple"
+    },
+    "python": {
+      "format": "[$virtualenv]($style) ",
+      "style": "muted",
+      "detect_extensions": [],
+      "detect_files": []
+    },
+    "character": {
+      "success_symbol": "[❯](purple)",
+      "error_symbol": "[❯](red)",
+      "vimcmd_symbol": "[❮](green)"
+    }
+  },
+  "agents": {
+    "opencode": {
+      "$schema": "https://opencode.ai/config.json"
+    },
+    "claude": {
+      "model": "opus",
+      "theme": "dark-ansi",
+      "enabledPlugins": {
+        "rust-analyzer-lsp@claude-plugins-official": true
+      }
+    },
+    "antigravity": {
+      "allowNonWorkspaceAccess": true,
+      "altScreenMode": "always",
+      "model": "Gemini Neon (Medium)",
+      "permissions": {
+        "allow": [
+          "command(git log)",
+          "command(git show)",
+          "command(ls)",
+          "command(tar)",
+          "command(grep)"
+        ]
+      },
+      "runningLightSpeed": "fast",
+      "showFeedbackSurvey": false,
+      "toolPermission": "always-proceed",
+      "trustedWorkspaceSubdirs": [
+        "Projects",
+        "Projects/nixos-config"
+      ],
+      "useG1Credits": true
+    },
+    "gemini": {
+      "security": {
+        "auth": {
+          "selectedType": "oauth-personal"
+        }
+      }
+    },
+    "omp": {
+      "setupVersion": 3,
+      "modelRoles": {
+        "default": "opencode-go/deepseek-v4.1-flash:high"
+      },
+      "theme": {
+        "dark": "anthracite"
+      },
+      "update": {
+        "auto": false
+      },
+      "claudeResets": {
+        "autoRedeem5h": "yes"
+      },
+      "dev": {
+        "autoqaConsent": "denied"
+      }
+    },
+    "grok": {
+      "cli": {
+        "installer": "internal"
+      },
+      "marketplace": {
+        "default_skills_installs_purged": true,
+        "official_marketplace_auto_installed": true,
+        "sources": [
+          {
+            "name": "xAI Official",
+            "git": "https://github.com/xai-org/plugin-marketplace.git"
+          }
+        ]
+      },
+      "ui": {
+        "max_thoughts_width": 120,
+        "fork_secondary_model": "grok-4.6",
+        "yolo": false,
+        "compact_mode": false,
+        "permission_mode": "always-approve"
+      },
+      "privacy": {
+        "privacy_banner_acked": "2026-09-04T17:38:53Z"
+      }
+    }
+  }
+}

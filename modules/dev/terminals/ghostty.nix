@@ -1,18 +1,12 @@
 { ... }:
+let
+  ghosttyCfg = (builtins.fromJSON (builtins.readFile ../../../config/generated/apps.json)).ghostty;
+in
 {
   den.aspects.ghostty.hjem = {
     rum.programs.ghostty = {
       enable = true;
-      settings = {
-        keybind = [
-          "ctrl+z=close_surface"
-          "ctrl+n=new_split:right"
-          "ctrl+d=ignore"
-        ];
-        background-blur = true;
-        window-height = 50;
-        window-width = 130;
-      };
+      settings = ghosttyCfg;
     };
   };
 }

@@ -6,34 +6,10 @@
 }:
 let
   user = config.identity.username;
+  hostData = (builtins.fromJSON (builtins.readFile ../../../config/generated/hosts.json)).vm;
 in
 {
-  den.hosts.x86_64-linux.vm = {
-    hostName = "nixos-vm";
-    compositor = "umbriel";
-    isVm = true;
-    # The host compositor owns Super, so the VM uses Alt as Mod.
-    # Disable the hardware cursor plane to avoid QEMU virgl's flipped/double cursor.
-    umbriel = {
-      modKey = "Alt";
-      hardwareCursor = false;
-    };
-    niri = {
-      modKey = "Alt";
-      disableCursorPlane = true;
-    };
-    # Kept for quick swapping back to Hyprland in the VM.
-    hyprland = {
-      mod = "ALT";
-      monitor = ''
-        hl.monitor({
-            output = "",
-            mode = "1920x1080@60",
-            position = "auto",
-            scale = 1,
-        })
-      '';
-    };
+  den.hosts.x86_64-linux.vm = hostData // {
     users.${user} = { };
   };
 

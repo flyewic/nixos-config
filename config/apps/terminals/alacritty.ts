@@ -1,0 +1,44 @@
+import type { AlacrittyAppConfig } from "../../types/terminals.ts";
+
+export const alacritty = {
+  general: {
+    live_config_reload: true,
+  },
+  window: {
+    dimensions: { columns: 100, lines: 30 },
+    padding: { x: 8, y: 8 },
+    dynamic_padding: true,
+    decorations: "None",
+    opacity: 0.8,
+    blur: true,
+    class: { instance: "Alacritty", general: "Alacritty" },
+  },
+  scrolling: {
+    history: 20000,
+    multiplier: 3,
+  },
+  font: {
+    normal: { style: "Regular" },
+    bold: { style: "Bold" },
+    italic: { style: "Italic" },
+    bold_italic: { style: "Bold Italic" },
+  },
+  selection: {
+    semantic_escape_chars: ",│`|:\"' ()[]{}<>\t",
+    save_to_clipboard: true,
+  },
+  cursor: {
+    style: { shape: "Block", blinking: "Off" },
+    unfocused_hollow: true,
+  },
+  mouse: {
+    hide_when_typing: true,
+    bindings: [
+      {
+        mouse: "Middle",
+        mods: "None",
+        action: "PasteSelection",
+      },
+    ],
+  },
+} satisfies AlacrittyAppConfig;

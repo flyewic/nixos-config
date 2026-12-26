@@ -1,4 +1,7 @@
 { ... }:
+let
+  footCfg = (builtins.fromJSON (builtins.readFile ../../../config/generated/apps.json)).foot;
+in
 {
   den.aspects.foot = {
     nixos = {
@@ -8,21 +11,7 @@
     hjem = {
       rum.programs.foot = {
         enable = true;
-        settings = {
-          main = {
-            pad = "8x8";
-          };
-          scrollback = {
-            lines = 20000;
-          };
-          cursor = {
-            style = "block";
-            blink = "no";
-          };
-          mouse = {
-            hide-when-typing = "yes";
-          };
-        };
+        settings = footCfg;
       };
     };
   };

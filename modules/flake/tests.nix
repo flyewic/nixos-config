@@ -272,14 +272,14 @@ in
             touch $out
           '';
 
-      # 4. Type-check and unit-test the TypeScript repo tooling under `tools/`.
+      # 4. Type-check and unit-test the TypeScript config & tooling (`config/` + `tools/`).
       checks.tools-typecheck =
         pkgs.runCommandLocal "tools-typecheck"
           {
             nativeBuildInputs = [ pkgs.typescript ];
           }
           ''
-            tsc --noEmit -p ${self}/tools/tsconfig.json
+            tsc --noEmit -p ${self}/tsconfig.json
             touch $out
           '';
 
@@ -291,6 +291,17 @@ in
           ''
             export HOME="$TMPDIR"
             bun test ${self}/tools/tests
+            touch $out
+          '';
+
+      # 5. Assert `config/generated/*.json` is byte-for-byte in sync with `config/*.ts`.
+      checks.config-sync =
+        pkgs.runCommandLocal "config-sync"
+          {
+            nativeBuildInputs = [ pkgs.bun ];
+          }
+          ''
+            bun run ${self}/tools/src/build-config.ts --check ${self}/config/generated
             touch $out
           '';
     };

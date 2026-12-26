@@ -1,0 +1,60 @@
+{
+  "desktop": {
+    "hostName": "bropor",
+    "timeZone": "Europe/Stockholm",
+    "compositor": "umbriel",
+    "hasNvidia": true
+  },
+  "laptop": {
+    "hostName": "TODO_LAPTOP_HOSTNAME",
+    "compositor": "umbriel",
+    "isLaptop": true,
+    "keyboard": {
+      "layout": "se",
+      "variant": "nodeadkeys"
+    }
+  },
+  "laptop-nvidia": {
+    "hostName": "kolbo",
+    "timeZone": "Europe/Stockholm",
+    "compositor": "umbriel",
+    "isLaptop": true,
+    "hasNvidia": true,
+    "isPrimeOffload": true,
+    "keyboard": {
+      "layout": "se",
+      "variant": "nodeadkeys"
+    },
+    "displays": {
+      "eDP-1": {
+        "primary": true,
+        "width": 3072,
+        "height": 1920,
+        "refresh": 165.002,
+        "position": [
+          0,
+          0
+        ],
+        "scale": 1.5,
+        "vrr": "always"
+      }
+    }
+  },
+  "vm": {
+    "hostName": "nixos-vm",
+    "compositor": "umbriel",
+    "isVm": true,
+    "umbriel": {
+      "modKey": "Alt",
+      "hardwareCursor": false
+    },
+    "niri": {
+      "modKey": "Alt",
+      "disableCursorPlane": true
+    },
+    "hyprland": {
+      "mod": "ALT",
+      "monitor": "hl.monitor({\n    output = \"\",\n    mode = \"1920x1080@60\",\n    position = \"auto\",\n    scale = 1,\n})\n"
+    }
+  }
+}

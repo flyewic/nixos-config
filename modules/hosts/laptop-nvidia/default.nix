@@ -1,31 +1,11 @@
 { config, den, ... }:
 let
   user = config.identity.username;
+  hostData =
+    (builtins.fromJSON (builtins.readFile ../../../config/generated/hosts.json))."laptop-nvidia";
 in
 {
-  den.hosts.x86_64-linux.laptop-nvidia = {
-    hostName = "kolbo";
-    timeZone = "Europe/Stockholm";
-    compositor = "umbriel";
-    isLaptop = true;
-    hasNvidia = true;
-    isPrimeOffload = true;
-    keyboard = {
-      layout = "se";
-      variant = "nodeadkeys";
-    };
-    displays."eDP-1" = {
-      primary = true;
-      width = 3072;
-      height = 1920;
-      refresh = 165.002;
-      position = [
-        0
-        0
-      ];
-      scale = 1.5;
-      vrr = "always";
-    };
+  den.hosts.x86_64-linux.laptop-nvidia = hostData // {
     users.${user} = { };
   };
 
