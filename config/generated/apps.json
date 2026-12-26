@@ -338,5 +338,54 @@
         "privacy_banner_acked": "2026-09-04T17:38:53Z"
       }
     }
+  },
+  "rigg": {
+    "savesDir": "/var/games/saves",
+    "enableBuiltInFixes": true,
+    "enableSteamCompatTool": true,
+    "wireSteamCompatTools": true,
+    "defaultProfiles": [
+      "base"
+    ],
+    "defaultRunner": "ge",
+    "runnerDescription": "GE-Proton (nixpkgs)",
+    "profiles": {
+      "base": {
+        "systemdScope": true
+      },
+      "hud": {
+        "mangohud": true
+      },
+      "hdr": {
+        "gamescope": {
+          "enabled": true,
+          "hdr": true
+        }
+      },
+      "competitive": {
+        "gamescope": {
+          "enabled": true,
+          "extraArgs": [
+            "--immediate-flips"
+          ]
+        }
+      }
+    }
+  },
+  "flatpak": {
+    "packages": [
+      "org.gtk.Gtk3theme.adw-gtk3-dark"
+    ],
+    "filesystems": [
+      "xdg-config/gtk-3.0:ro",
+      "xdg-config/gtk-4.0:ro"
+    ],
+    "update": {
+      "onActivation": false,
+      "auto": {
+        "enable": true,
+        "onCalendar": "weekly"
+      }
+    }
   }
 }

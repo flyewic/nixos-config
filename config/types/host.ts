@@ -1,5 +1,26 @@
 import type { DenHostConfig } from "../../tools/generated/den-host.d.ts";
+import type { RiggProfile } from "./gaming.ts";
 
 export type HostSpec = DenHostConfig & {
   readonly hostName: string;
 };
+
+export interface HostExtras {
+  readonly prime?: {
+    readonly nvidiaBusId: string;
+    readonly intelBusId: string;
+    readonly amdgpuBusId: string;
+  };
+  readonly limineFontScale?: string;
+  readonly lowBatteryKanshiProfile?: string;
+  readonly kanshiConfig?: string;
+  readonly rigg?: {
+    readonly defaultProfiles: readonly string[];
+    readonly profiles: Readonly<Record<string, RiggProfile>>;
+  };
+  readonly vmVariant?: {
+    readonly memorySize: number;
+    readonly cores: number;
+    readonly diskSize: number;
+  };
+}

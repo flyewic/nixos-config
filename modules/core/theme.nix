@@ -5,22 +5,23 @@
   ...
 }:
 let
+  themeCfg = (builtins.fromJSON (builtins.readFile ../../config/generated/core.json)).theme;
   mkKroma = pkgs: {
     enable = true;
-    name = "dark-discord";
-    polarity = "dark";
-    scheme = inputs.kroma.lib.palettes.dark-discord;
+    inherit (themeCfg) name polarity;
+    scheme = inputs.kroma.lib.palettes.${themeCfg.name};
     fonts = {
       monospace = {
-        name = "JetBrainsMono Nerd Font";
+        inherit (themeCfg.fonts.monospace) name;
         package = pkgs.nerd-fonts."jetbrains-mono";
       };
-      sizes.terminal = 13;
+      sizes = {
+        inherit (themeCfg.fonts.sizes) terminal;
+      };
     };
     cursor = {
-      name = "Bibata-Modern-Classic";
+      inherit (themeCfg.cursor) name size;
       package = self.packages.${pkgs.stdenv.hostPlatform.system}.bibata-modern-classic;
-      size = 24;
     };
   };
 in
@@ -45,7 +46,7 @@ in
           hjemIntegration.enable = false;
         };
 
-        services.displayManager.noctalia-greeter.settings.appearance.hide_logo = true;
+        services.displayManager.noctalia-greeter.settings.appearance.hide_logo = themeCfg.greeter.hideLogo;
       };
 
     # type: hjem :: HjemModule

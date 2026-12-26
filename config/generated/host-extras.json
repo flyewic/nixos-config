@@ -1,0 +1,40 @@
+{
+  "laptop-nvidia": {
+    "prime": {
+      "nvidiaBusId": "PCI:1@0:0:0",
+      "intelBusId": "PCI:0@0:2:0",
+      "amdgpuBusId": ""
+    },
+    "limineFontScale": "2x2",
+    "lowBatteryKanshiProfile": "60hz",
+    "rigg": {
+      "defaultProfiles": [
+        "base",
+        "prime"
+      ],
+      "profiles": {
+        "prime": {
+          "unsetEnv": [
+            "VK_DRIVER_FILES",
+            "VK_ICD_FILENAMES",
+            "__EGL_VENDOR_LIBRARY_FILENAMES"
+          ],
+          "env": {
+            "__NV_PRIME_RENDER_OFFLOAD": "1",
+            "__NV_PRIME_RENDER_OFFLOAD_PROVIDER": "NVIDIA-G0",
+            "__GLX_VENDOR_LIBRARY_NAME": "nvidia",
+            "__VK_LAYER_NV_optimus": "NVIDIA_only"
+          }
+        }
+      }
+    },
+    "kanshiConfig": "profile 165hz {\n  output \"California Institute of Technology 0x1418 *\" enable mode 3072x1920@165.002Hz position 0,0 scale 1.5 adaptive_sync on\n}\n\nprofile 60hz {\n  output \"California Institute of Technology 0x1418 *\" enable mode 3072x1920@60.001Hz position 0,0 scale 1.5 adaptive_sync on\n}\n"
+  },
+  "vm": {
+    "vmVariant": {
+      "memorySize": 8192,
+      "cores": 8,
+      "diskSize": 8192
+    }
+  }
+}

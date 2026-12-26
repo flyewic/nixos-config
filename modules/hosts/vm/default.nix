@@ -7,6 +7,7 @@
 let
   user = config.identity.username;
   hostData = (builtins.fromJSON (builtins.readFile ../../../config/generated/hosts.json)).vm;
+  extras = (builtins.fromJSON (builtins.readFile ../../../config/generated/host-extras.json)).vm;
 in
 {
   den.hosts.x86_64-linux.vm = hostData // {
@@ -48,10 +49,7 @@ in
         };
 
       # QEMU/KVM with virgl GL acceleration.
-      virtualisation.vmVariant.virtualisation = {
-        memorySize = 8192;
-        cores = 8;
-        diskSize = 8192;
+      virtualisation.vmVariant.virtualisation = extras.vmVariant // {
         graphics = true;
         qemu.options = [
           "-vga"

@@ -6,6 +6,7 @@
 }:
 let
   user = config.identity.username;
+  riggCfg = (builtins.fromJSON (builtins.readFile ../../config/generated/apps.json)).rigg;
   selectPrimaryDisplay =
     displays:
     let
@@ -42,7 +43,7 @@ in
 
               systemd.tmpfiles.rules = [
                 "d /var/games 0755 ${user} users -"
-                "d /var/games/saves 0755 ${user} users -"
+                "d ${riggCfg.savesDir} 0755 ${user} users -"
               ];
 
               programs.rigg = {
@@ -51,38 +52,24 @@ in
                 umuPackage = pkgs.umu-launcher;
                 winetricksPackage = pkgs.winetricks;
                 ludusaviPackage = pkgs.ludusavi;
-                savesDir = "/var/games/saves";
-                enableBuiltInFixes = true;
-                enableSteamCompatTool = true;
-                wireSteamCompatTools = true;
-                defaultProfiles = lib.mkDefault [ "base" ];
-                defaultRunner = "ge";
+                inherit (riggCfg)
+                  savesDir
+                  enableBuiltInFixes
+                  enableSteamCompatTool
+                  wireSteamCompatTools
+                  defaultRunner
+                  profiles
+                  ;
+                defaultProfiles = lib.mkDefault riggCfg.defaultProfiles;
 
                 display = lib.mkIf (primary != null) {
                   inherit (primary) width height hdr;
                   refresh = builtins.floor (primary.refresh + 0.5);
                 };
 
-                runners.ge = {
+                runners.${riggCfg.defaultRunner} = {
                   package = pkgs.proton-ge-bin;
-                  description = "GE-Proton (nixpkgs)";
-                };
-
-                profiles = {
-                  base = {
-                    systemdScope = true;
-                  };
-                  hud.mangohud = true;
-                  hdr.gamescope = {
-                    enabled = true;
-                    hdr = true;
-                  };
-                  competitive = {
-                    gamescope = {
-                      enabled = true;
-                      extraArgs = [ "--immediate-flips" ];
-                    };
-                  };
+                  description = riggCfg.runnerDescription;
                 };
               };
             };
@@ -99,7 +86,7 @@ in
           programs.rigg = {
             enable = true;
             linkSteamCompatTools = true;
-            runners.ge.package = pkgs.proton-ge-bin;
+            runners.${riggCfg.defaultRunner}.package = pkgs.proton-ge-bin;
           };
         }
         // lib.optionalAttrs (options ? agents) {

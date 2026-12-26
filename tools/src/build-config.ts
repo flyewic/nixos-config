@@ -2,6 +2,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { argv, exit } from "node:process";
 import { apps } from "../../config/apps/index.ts";
+import { core } from "../../config/core/index.ts";
+import { hostExtras } from "../../config/hosts/extras.ts";
 import { hosts } from "../../config/hosts/index.ts";
 import { identity } from "../../config/identity.ts";
 
@@ -9,6 +11,8 @@ export function renderArtifacts(): Readonly<Record<string, string>> {
   return {
     "identity.json": `${JSON.stringify(identity, null, 2)}\n`,
     "hosts.json": `${JSON.stringify(hosts, null, 2)}\n`,
+    "host-extras.json": `${JSON.stringify(hostExtras, null, 2)}\n`,
+    "core.json": `${JSON.stringify(core, null, 2)}\n`,
     "apps.json": `${JSON.stringify(apps, null, 2)}\n`,
   };
 }
