@@ -5,6 +5,7 @@
     includes = with den.aspects; [
       preset-dev-cli
       zed
+      vscode
       foot
       alacritty
       herdr
