@@ -21,7 +21,13 @@
           };
         }
         // lib.optionalAttrs (options ? kroma) {
-          kroma.targets.noctalia.extraConfig.plugins.enabled = [ "mullvad/mullvad" ];
+          kroma.targets.noctalia.extraConfig = {
+            plugins.enabled = [ "mullvad/mullvad" ];
+            plugin_settings."mullvad/mullvad" = {
+              panel_open_near_click = true;
+              panel_placement = "attached";
+            };
+          };
         };
       };
   };

@@ -1,0 +1,81 @@
+id = "screen-recorder/screen-recorder"
+name = "Screen Recorder"
+version = "0.1.0"
+plugin_api = 63
+author = "screen-recorder"
+license = "MIT"
+dependencies = ["gpu-screen-recorder", "slurp"]
+tags = ["recording", "video", "screen"]
+icon = "video"
+description = "Record the screen with gpu-screen-recorder (start, pause, resume, stop)."
+
+[[setting]]
+key = "directory"
+type = "folder"
+label_key = "settings.directory.label"
+default = "~/Videos/Recordings"
+
+[[setting]]
+key = "video_source"
+type = "select"
+label_key = "settings.video_source.label"
+default = "focused"
+options = [
+  { value = "focused", label_key = "settings.video_source.options.focused" },
+  { value = "region", label_key = "settings.video_source.options.region" },
+  { value = "portal", label_key = "settings.video_source.options.portal" },
+]
+
+[[setting]]
+key = "audio_source"
+type = "select"
+label_key = "settings.audio_source.label"
+default = "default_output"
+options = [
+  { value = "default_output", label_key = "settings.audio_source.options.default_output" },
+  { value = "default_input", label_key = "settings.audio_source.options.default_input" },
+  { value = "both", label_key = "settings.audio_source.options.both" },
+  { value = "none", label_key = "settings.audio_source.options.none" },
+]
+
+[[setting]]
+key = "frame_rate"
+type = "int"
+label_key = "settings.frame_rate.label"
+default = 60
+min = 1
+max = 240
+
+[[setting]]
+key = "video_codec"
+type = "select"
+label_key = "settings.video_codec.label"
+default = "h264"
+options = [
+  { value = "h264", label_key = "settings.video_codec.options.h264" },
+  { value = "hevc", label_key = "settings.video_codec.options.hevc" },
+  { value = "av1", label_key = "settings.video_codec.options.av1" },
+]
+
+[[setting]]
+key = "show_cursor"
+type = "bool"
+label_key = "settings.show_cursor.label"
+default = true
+
+[[service]]
+id = "service"
+entry = "service.luau"
+
+[[widget]]
+id = "bar"
+entry = "widget.luau"
+
+[widget.actions]
+middle = "none"
+
+[[panel]]
+id = "panel"
+entry = "panel.luau"
+width = 340
+height = 390

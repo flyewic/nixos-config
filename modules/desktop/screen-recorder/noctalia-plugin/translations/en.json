@@ -1,0 +1,38 @@
+{
+  "settings": {
+    "directory": {
+      "label": "Output Directory"
+    },
+    "video_source": {
+      "label": "Default Capture Source",
+      "options": {
+        "focused": "Focused Monitor",
+        "region": "Region (slurp)",
+        "portal": "Portal"
+      }
+    },
+    "audio_source": {
+      "label": "Default Audio Source",
+      "options": {
+        "default_output": "System Audio",
+        "default_input": "Microphone",
+        "both": "System + Mic",
+        "none": "No Audio"
+      }
+    },
+    "frame_rate": {
+      "label": "Frame Rate"
+    },
+    "video_codec": {
+      "label": "Video Codec",
+      "options": {
+        "h264": "H.264",
+        "hevc": "HEVC (H.265)",
+        "av1": "AV1"
+      }
+    },
+    "show_cursor": {
+      "label": "Show Cursor"
+    }
+  }
+}

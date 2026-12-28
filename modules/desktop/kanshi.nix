@@ -68,7 +68,13 @@ in
           };
         }
         // lib.optionalAttrs (options ? kroma) {
-          kroma.targets.noctalia.extraConfig.plugins.enabled = [ "kanshi/kanshi" ];
+          kroma.targets.noctalia.extraConfig = {
+            plugins.enabled = [ "kanshi/kanshi" ];
+            plugin_settings."kanshi/kanshi" = {
+              panel_open_near_click = true;
+              panel_placement = "attached";
+            };
+          };
         };
       };
   };

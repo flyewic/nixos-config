@@ -46,7 +46,13 @@
           };
         }
         // lib.optionalAttrs (options ? kroma) {
-          kroma.targets.noctalia.extraConfig.plugins.enabled = [ "klang/klang" ];
+          kroma.targets.noctalia.extraConfig = {
+            plugins.enabled = [ "klang/klang" ];
+            plugin_settings."klang/klang" = {
+              panel_open_near_click = true;
+              panel_placement = "attached";
+            };
+          };
         }
         // lib.optionalAttrs (options ? agents) {
           agents.skillPackages = [ self.packages.${pkgs.stdenv.hostPlatform.system}.klang ];

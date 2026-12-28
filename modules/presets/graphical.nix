@@ -4,6 +4,7 @@
     includes = with den.aspects; [
       pipewire
       noctalia
+      screen-recorder
       kanshi
       theme
       keymaps
