@@ -6,19 +6,7 @@
 }:
 let
   user = config.identity.username;
-  # type: selectPrimaryDisplay :: { _: HostDisplay } -> HostDisplay | null
-  selectPrimaryDisplay =
-    displays:
-    let
-      entries = lib.attrValues displays;
-      primaries = lib.filter (d: d.primary) entries;
-    in
-    if primaries != [ ] then
-      builtins.head primaries
-    else if entries != [ ] then
-      builtins.head entries
-    else
-      null;
+  inherit (config.flake.lib) Display;
 in
 {
   flake-file.inputs.rigg = {
@@ -35,7 +23,7 @@ in
           ...
         }:
         let
-          primary = selectPrimaryDisplay (host.displays or { });
+          primary = Display.primary (host.displays or { });
         in
         {
           # type: nixos :: NixosModule
@@ -68,7 +56,7 @@ in
 
                 display = lib.mkIf (primary != null) {
                   inherit (primary) width height hdr;
-                  refresh = builtins.floor (primary.refresh + 0.5);
+                  refresh = Display.refreshInt primary;
                 };
 
                 runners.ge = {

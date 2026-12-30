@@ -140,16 +140,9 @@ in
       ) hosts;
       byAlias = lib.concatMapAttrs (
         name: host:
-        lib.optionalAttrs
-          (
-            (hasHjemUser host)
-            && host.hostName != null
-            && host.hostName != name
-            && !(lib.hasPrefix "TODO" host.hostName)
-          )
-          {
-            "hjem-relink-${host.hostName}" = byCanonical."hjem-relink-${name}";
-          }
+        lib.optionalAttrs ((hasHjemUser host) && flakeConfig.flake.lib.Host.hasAlias name host) {
+          "hjem-relink-${host.hostName}" = byCanonical."hjem-relink-${name}";
+        }
       ) hosts;
     in
     {

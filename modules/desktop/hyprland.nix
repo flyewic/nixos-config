@@ -1,23 +1,18 @@
-{ lib, ... }:
+{ config, lib, ... }:
 let
+  inherit (config.flake.lib) Display;
+
   # type: renderMonitors :: { _: HostDisplay } -> string
   renderMonitors =
     displays:
     lib.concatStringsSep "\n\n" (
-      lib.mapAttrsToList (
-        name: d:
-        let
-          x = toString (builtins.elemAt d.position 0);
-          y = toString (builtins.elemAt d.position 1);
-        in
-        ''
-          hl.monitor({
-              output = "${name}",
-              mode = "${toString d.width}x${toString d.height}@${toString d.refresh}",
-              position = "${x}x${y}",
-              scale = ${toString d.scale},
-          })''
-      ) displays
+      lib.mapAttrsToList (name: d: ''
+        hl.monitor({
+            output = "${name}",
+            mode = "${Display.mode d}",
+            position = "${Display.pos "x" d}",
+            scale = ${toString d.scale},
+        })'') displays
     );
 in
 {
@@ -43,7 +38,7 @@ in
     includes = [
       (
         {
-          # type: host :: DenHost
+          # type: host :: { displays: { _: HostDisplay }, hyprland: { mod: string, monitor: string | null, ... }, ... }
           host,
           ...
         }:

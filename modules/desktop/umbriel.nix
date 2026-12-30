@@ -1,6 +1,7 @@
 { config, lib, ... }:
 let
   user = config.identity.username;
+  inherit (config.flake.lib) Display;
 
   # type: renderMonitors :: { _: HostDisplay } -> string
   renderMonitors =
@@ -9,7 +10,7 @@ let
       lib.mapAttrsToList (
         name: d:
         let
-          pos = "[${toString (builtins.elemAt d.position 0)}, ${toString (builtins.elemAt d.position 1)}]";
+          pos = "[${Display.pos ", " d}]";
           umbrielVrr =
             if d.vrr == "off" then
               "disabled"
@@ -19,7 +20,7 @@ let
               d.vrr;
           lines = [
             "[output.${name}]"
-            ''mode = "${toString d.width}x${toString d.height}@${toString d.refresh}"''
+            ''mode = "${Display.mode d}"''
             "position = ${pos}"
             "scale = ${toString d.scale}"
           ]
@@ -57,7 +58,7 @@ in
     includes = [
       (
         {
-          # type: host :: DenHost
+          # type: host :: { displays: { _: HostDisplay }, umbriel: { modKey: string, hardwareCursor: bool, ... }, ... }
           host,
           ...
         }:

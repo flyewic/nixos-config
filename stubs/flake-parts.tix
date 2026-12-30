@@ -8,7 +8,10 @@ module flakeParts {
       aspects: { _: any },
       ...
     },
-    flake: { ... },
+    flake: {
+      lib: FlakeLib,
+      ...
+    },
     ...
   };
   val inputs :: { ... };

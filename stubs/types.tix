@@ -30,6 +30,30 @@ type HostDisplay = {
   ...
 };
 
+type DisplayLib = {
+  mode: HostDisplay -> string,
+  x: HostDisplay -> int,
+  y: HostDisplay -> int,
+  pos: string -> HostDisplay -> string,
+  refreshInt: HostDisplay -> int,
+  primary: { _: HostDisplay } -> HostDisplay | null,
+  ...
+};
+
+type HostLib = {
+  hasAlias: string -> DenHost -> bool,
+  effectiveName: DenHost -> string,
+  effectiveTimeZone: Identity -> DenHost -> string,
+  compositorAspects: { _: any } -> DenHost -> [any],
+  ...
+};
+
+type FlakeLib = {
+  Display: DisplayLib,
+  Host: HostLib,
+  ...
+};
+
 type DenHost = {
   name: string,
   hostName: string | null,
@@ -43,21 +67,6 @@ type DenHost = {
   keyboard: {
     layout: string,
     variant: string,
-    ...
-  },
-  umbriel: {
-    modKey: string,
-    hardwareCursor: bool,
-    ...
-  },
-  niri: {
-    modKey: string | null,
-    disableCursorPlane: bool,
-    ...
-  },
-  hyprland: {
-    mod: string,
-    monitor: string | null,
     ...
   },
   users: { _: { userName: string, ... } },

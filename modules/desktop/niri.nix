@@ -1,5 +1,7 @@
-{ lib, ... }:
+{ config, lib, ... }:
 let
+  inherit (config.flake.lib) Display;
+
   # type: renderMonitors :: { _: HostDisplay } -> string
   renderMonitors =
     displays:
@@ -7,8 +9,6 @@ let
       lib.mapAttrsToList (
         name: d:
         let
-          x = toString (builtins.elemAt d.position 0);
-          y = toString (builtins.elemAt d.position 1);
           vrrLine =
             if d.vrr == "always" then
               [ "    variable-refresh-rate" ]
@@ -18,9 +18,9 @@ let
               [ ];
           lines = [
             ''output "${name}" {''
-            "    mode \"${toString d.width}x${toString d.height}@${toString d.refresh}\""
+            "    mode \"${Display.mode d}\""
             "    scale ${toString d.scale}"
-            "    position x=${x} y=${y}"
+            "    position x=${toString (Display.x d)} y=${toString (Display.y d)}"
           ]
           ++ vrrLine
           ++ [ "}" ];
@@ -52,7 +52,7 @@ in
     includes = [
       (
         {
-          # type: host :: DenHost
+          # type: host :: { displays: { _: HostDisplay }, niri: { modKey: string | null, disableCursorPlane: bool, ... }, ... }
           host,
           ...
         }:

@@ -1,10 +1,11 @@
-{ lib, ... }:
+{ config, lib, ... }:
 let
+  inherit (config.flake.lib) Display;
+
   # type: renderOutput :: string -> HostDisplay -> string
   renderOutput =
     name: d:
     let
-      pos = "${toString (builtins.elemAt d.position 0)},${toString (builtins.elemAt d.position 1)}";
       vrr =
         if d.vrr == null then
           ""
@@ -13,7 +14,7 @@ let
         else
           " adaptive_sync on";
     in
-    "  output ${name} enable mode ${toString d.width}x${toString d.height}@${toString d.refresh}Hz position ${pos} scale ${toString d.scale}${vrr}";
+    "  output ${name} enable mode ${Display.mode d}Hz position ${Display.pos "," d} scale ${toString d.scale}${vrr}";
 
   # type: renderDefaultProfile :: { _: HostDisplay } -> string
   renderDefaultProfile =

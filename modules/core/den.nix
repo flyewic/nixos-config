@@ -6,6 +6,102 @@
   ...
 }:
 let
+  # Dual-purpose Display type: passes directly to `lib.types.attrsOf Display`
+  # via structural subtyping while exposing display formatting/selection helpers.
+  Display =
+    lib.types.submodule {
+      options = {
+        primary = lib.mkOption {
+          type = lib.types.bool;
+          default = false;
+          description = "Mark this monitor as the primary gaming display (used by rigg/gamescope).";
+        };
+        width = lib.mkOption {
+          type = lib.types.ints.u32;
+          description = "Horizontal resolution in pixels.";
+        };
+        height = lib.mkOption {
+          type = lib.types.ints.u32;
+          description = "Vertical resolution in pixels.";
+        };
+        refresh = lib.mkOption {
+          type = lib.types.number;
+          description = "Refresh rate in Hz (e.g. 165 or 165.002).";
+        };
+        position = lib.mkOption {
+          type = lib.types.addCheck (lib.types.listOf lib.types.int) (p: builtins.length p == 2);
+          default = [
+            0
+            0
+          ];
+          description = "Output [x y] position in logical layout coordinates.";
+        };
+        scale = lib.mkOption {
+          type = lib.types.number;
+          default = 1;
+          description = "Compositor output scale factor.";
+        };
+        vrr = lib.mkOption {
+          type = lib.types.nullOr (
+            lib.types.enum [
+              "off"
+              "on-demand"
+              "always"
+            ]
+          );
+          default = null;
+          description = "Variable refresh rate mode for compositors.";
+        };
+        hdr = lib.mkOption {
+          type = lib.types.bool;
+          default = false;
+          description = "Whether this display supports HDR.";
+        };
+      };
+    }
+    // {
+      # type: mode :: HostDisplay -> string
+      mode = d: "${toString d.width}x${toString d.height}@${toString d.refresh}";
+      # type: x :: HostDisplay -> int
+      x = d: builtins.elemAt d.position 0;
+      # type: y :: HostDisplay -> int
+      y = d: builtins.elemAt d.position 1;
+      # type: pos :: string -> HostDisplay -> string
+      pos =
+        sep: d:
+        "${toString (builtins.elemAt d.position 0)}${sep}${toString (builtins.elemAt d.position 1)}";
+      # type: refreshInt :: HostDisplay -> int
+      refreshInt = d: builtins.floor (d.refresh + 0.5);
+      # type: primary :: { _: HostDisplay } -> HostDisplay | null
+      primary =
+        displays:
+        let
+          entries = lib.attrValues displays;
+          primaries = lib.filter (d: d.primary) entries;
+        in
+        if primaries != [ ] then
+          builtins.head primaries
+        else if entries != [ ] then
+          builtins.head entries
+        else
+          null;
+    };
+
+  Host = {
+    # type: hasAlias :: string -> DenHost -> bool
+    hasAlias =
+      name: host: host.hostName != null && host.hostName != name && !(lib.hasPrefix "TODO" host.hostName);
+    # type: effectiveName :: DenHost -> string
+    effectiveName = host: if host.hostName != null then host.hostName else host.name;
+    # type: effectiveTimeZone :: Identity -> DenHost -> string
+    effectiveTimeZone =
+      identity: host: if host.timeZone != null then host.timeZone else identity.timeZone;
+    # type: compositorAspects :: { _: any } -> DenHost -> [any]
+    compositorAspects =
+      aspects: host:
+      lib.optional (host.compositor != null && aspects ? ${host.compositor}) aspects.${host.compositor};
+  };
+
   hostFields = {
     options = {
       timeZone = lib.mkOption {
@@ -45,58 +141,7 @@ let
       };
 
       displays = lib.mkOption {
-        type = lib.types.attrsOf (
-          lib.types.submodule {
-            options = {
-              primary = lib.mkOption {
-                type = lib.types.bool;
-                default = false;
-                description = "Mark this monitor as the primary gaming display (used by rigg/gamescope).";
-              };
-              width = lib.mkOption {
-                type = lib.types.ints.u32;
-                description = "Horizontal resolution in pixels.";
-              };
-              height = lib.mkOption {
-                type = lib.types.ints.u32;
-                description = "Vertical resolution in pixels.";
-              };
-              refresh = lib.mkOption {
-                type = lib.types.number;
-                description = "Refresh rate in Hz (e.g. 165 or 165.002).";
-              };
-              position = lib.mkOption {
-                type = lib.types.addCheck (lib.types.listOf lib.types.int) (p: builtins.length p == 2);
-                default = [
-                  0
-                  0
-                ];
-                description = "Output [x y] position in logical layout coordinates.";
-              };
-              scale = lib.mkOption {
-                type = lib.types.number;
-                default = 1;
-                description = "Compositor output scale factor.";
-              };
-              vrr = lib.mkOption {
-                type = lib.types.nullOr (
-                  lib.types.enum [
-                    "off"
-                    "on-demand"
-                    "always"
-                  ]
-                );
-                default = null;
-                description = "Variable refresh rate mode for compositors.";
-              };
-              hdr = lib.mkOption {
-                type = lib.types.bool;
-                default = false;
-                description = "Whether this display supports HDR.";
-              };
-            };
-          }
-        );
+        type = lib.types.attrsOf Display;
         default = { };
         description = "Host monitor definitions shared across compositors (umbriel/niri/hyprland) and rigg.";
       };
@@ -124,9 +169,7 @@ let
   hostDefaults =
     { host, ... }:
     {
-      includes = lib.optional (
-        host.compositor != null && den.aspects ? ${host.compositor}
-      ) den.aspects.${host.compositor};
+      includes = Host.compositorAspects den.aspects host;
 
       # type: nixos :: NixosModule
       nixos =
@@ -159,10 +202,8 @@ let
               }
             ];
 
-          networking.hostName = lib.mkDefault (if host.hostName != null then host.hostName else host.name);
-          time.timeZone = lib.mkDefault (
-            if host.timeZone != null then host.timeZone else flakeConfig.identity.timeZone
-          );
+          networking.hostName = lib.mkDefault (Host.effectiveName host);
+          time.timeZone = lib.mkDefault (Host.effectiveTimeZone flakeConfig.identity host);
           # Allow declarative files to replace stale unmanaged files.
           hjem.clobberByDefault = true;
         };
@@ -184,10 +225,8 @@ let
         splice = {
           prefix = lib.mkDefault "nixos";
           vars = {
-            hostName = lib.mkDefault (if host.hostName != null then host.hostName else host.name);
-            timeZone = lib.mkDefault (
-              if host.timeZone != null then host.timeZone else flakeConfig.identity.timeZone
-            );
+            hostName = lib.mkDefault (Host.effectiveName host);
+            timeZone = lib.mkDefault (Host.effectiveTimeZone flakeConfig.identity host);
             compositor = lib.mkDefault host.compositor;
             isVm = lib.mkDefault host.isVm;
             isLaptop = lib.mkDefault host.isLaptop;
@@ -207,9 +246,7 @@ let
   userCompositor =
     { host, ... }:
     {
-      includes = lib.optional (
-        host.compositor != null && den.aspects ? ${host.compositor}
-      ) den.aspects.${host.compositor};
+      includes = Host.compositorAspects den.aspects host;
     };
 in
 {
@@ -237,17 +274,19 @@ in
     hostDefaults
   ];
 
+  flake.lib = {
+    inherit Display Host;
+  };
+
   # Expose hostname aliases (e.g. `kolbo` -> `laptop-nvidia`, `bropor` -> `desktop`)
   # so bare `nh os switch` and `nixos-rebuild switch --flake .` resolve the current machine.
   flake.nixosConfigurations = lib.concatMapAttrs (
     _arch: hosts:
     lib.concatMapAttrs (
       name: host:
-      lib.optionalAttrs
-        (host.hostName != null && host.hostName != name && !(lib.hasPrefix "TODO" host.hostName))
-        {
-          ${host.hostName} = config.flake.nixosConfigurations.${name};
-        }
+      lib.optionalAttrs (Host.hasAlias name host) {
+        ${host.hostName} = config.flake.nixosConfigurations.${name};
+      }
     ) hosts
   ) config.den.hosts;
 }

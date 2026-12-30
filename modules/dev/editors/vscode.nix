@@ -9,7 +9,6 @@
         environment.systemPackages = [ pkgs.vscode ];
       };
 
-    # type: hjem :: HjemModule
     hjem = {
       chord.targets.vscode.enable = true;
     };
