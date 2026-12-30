@@ -79,7 +79,10 @@ in
           kroma.targets.noctalia = {
             manageConfig = true;
             extraConfig = {
-              shell.setup_wizard_enabled = false;
+              shell = {
+                setup_wizard_enabled = false;
+                animation.speed = 1.3;
+              };
               idle.behavior = {
                 lock = {
                   enabled = true;
