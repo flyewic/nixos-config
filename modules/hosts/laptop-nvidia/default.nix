@@ -1,6 +1,30 @@
 { config, den, ... }:
 let
   user = config.identity.username;
+  Display = config.flake.lib.Display;
+  edp1 = {
+    primary = true;
+    width = 3072;
+    height = 1920;
+    refresh = 165.002;
+    position = [
+      0
+      0
+    ];
+    scale = 1.5;
+    vrr = "always";
+    hdr = false;
+  };
+  edp1LowPower = edp1 // {
+    refresh = 60.001;
+  };
+  edp1Criteria = "California Institute of Technology 0x1418 *";
+  mkKanshiOutput =
+    d:
+    let
+      adaptiveSync = if d.vrr != null && d.vrr != "off" then "on" else "off";
+    in
+    ''output "${edp1Criteria}" enable mode ${Display.mode d}Hz position ${Display.pos "," d} scale ${builtins.toJSON d.scale} adaptive_sync ${adaptiveSync}'';
 in
 {
   den.hosts.x86_64-linux.laptop-nvidia = {
@@ -14,18 +38,7 @@ in
       layout = "se";
       variant = "nodeadkeys";
     };
-    displays."eDP-1" = {
-      primary = true;
-      width = 3072;
-      height = 1920;
-      refresh = 165.002;
-      position = [
-        0
-        0
-      ];
-      scale = 1.5;
-      vrr = "always";
-    };
+    displays."eDP-1" = edp1;
     users.${user} = { };
   };
 
@@ -85,11 +98,11 @@ in
 
     hjem.xdg.config.files."kanshi/config".text = ''
       profile 165hz {
-        output "California Institute of Technology 0x1418 *" enable mode 3072x1920@165.002Hz position 0,0 scale 1.5 adaptive_sync on
+        ${mkKanshiOutput edp1}
       }
 
       profile 60hz {
-        output "California Institute of Technology 0x1418 *" enable mode 3072x1920@60.001Hz position 0,0 scale 1.5 adaptive_sync on
+        ${mkKanshiOutput edp1LowPower}
       }
     '';
   };

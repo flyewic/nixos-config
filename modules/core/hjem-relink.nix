@@ -8,8 +8,33 @@
 }:
 let
   flakeConfig = config;
+
+  # type: mkHjemManifest :: { pkgs: Pkgs, hjemLib: any, name: string, hjemUser: any } -> Derivation
+  mkHjemManifest =
+    {
+      pkgs,
+      hjemLib,
+      name,
+      hjemUser,
+    }:
+    pkgs.writeText name (
+      builtins.toJSON {
+        version = 3;
+        files =
+          lib.concatMap
+            (filesAttr: map hjemLib.fileToJson (lib.filter (x: x.enable) (builtins.attrValues filesAttr)))
+            [
+              hjemUser.files
+              hjemUser.xdg.cache.files
+              hjemUser.xdg.config.files
+              hjemUser.xdg.data.files
+              hjemUser.xdg.state.files
+            ];
+      }
+    );
 in
 {
+  flake.lib.mkHjemManifest = mkHjemManifest;
   # Config-only Hjem relinker (`malm run relink` / `malm run watch-config`).
   # Aspects register their own reload hooks under `hjemRelink.hooks.<name>` in
   # the `hjem` scope so standalone evaluation never touches `nixosConfigurations`.
@@ -83,21 +108,12 @@ in
             else
               lib.showWarnings hjemUser.warnings hjemUser;
           hjemPrefix = ".backup-";
-          hjemManifest = unfreePkgs.writeText "manifest-${checkedHjemUser.user}.json" (
-            builtins.toJSON {
-              version = 3;
-              files =
-                lib.concatMap
-                  (filesAttr: map hjemLib.fileToJson (lib.filter (x: x.enable) (builtins.attrValues filesAttr)))
-                  [
-                    checkedHjemUser.files
-                    checkedHjemUser.xdg.cache.files
-                    checkedHjemUser.xdg.config.files
-                    checkedHjemUser.xdg.data.files
-                    checkedHjemUser.xdg.state.files
-                  ];
-            }
-          );
+          hjemManifest = mkHjemManifest {
+            pkgs = unfreePkgs;
+            inherit hjemLib;
+            name = "manifest-${checkedHjemUser.user}.json";
+            hjemUser = checkedHjemUser;
+          };
 
           hooks = checkedHjemUser.hjemRelink.hooks;
           hookList = lib.mapAttrsToList (name: h: {

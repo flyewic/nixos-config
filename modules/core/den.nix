@@ -25,7 +25,7 @@ let
           description = "Vertical resolution in pixels.";
         };
         refresh = lib.mkOption {
-          type = lib.types.number;
+          type = lib.types.addCheck lib.types.number (n: n > 0);
           description = "Refresh rate in Hz (e.g. 165 or 165.002).";
         };
         position = lib.mkOption {
@@ -37,7 +37,7 @@ let
           description = "Output [x y] position in logical layout coordinates.";
         };
         scale = lib.mkOption {
-          type = lib.types.number;
+          type = lib.types.addCheck lib.types.number (n: n > 0);
           default = 1;
           description = "Compositor output scale factor.";
         };
@@ -61,7 +61,7 @@ let
     }
     // {
       # type: mode :: HostDisplay -> string
-      mode = d: "${toString d.width}x${toString d.height}@${toString d.refresh}";
+      mode = d: "${toString d.width}x${toString d.height}@${builtins.toJSON d.refresh}";
       # type: x :: HostDisplay -> int
       x = d: builtins.elemAt d.position 0;
       # type: y :: HostDisplay -> int
@@ -111,7 +111,14 @@ let
       };
 
       compositor = lib.mkOption {
-        type = lib.types.nullOr lib.types.str;
+        type = lib.types.nullOr (
+          lib.types.enum [
+            "umbriel"
+            "niri"
+            "hyprland"
+            "river"
+          ]
+        );
         default = null;
         description = "Wayland compositor aspect to enable on this host.";
       };
@@ -200,6 +207,10 @@ let
                 assertion = host.isPrimeOffload == (osConfig.hardware.nvidia.prime.offload.enable or false);
                 message = "Host '${host.name}' has isPrimeOffload = ${lib.boolToString host.isPrimeOffload}, which does not match hardware.nvidia.prime.offload.enable.";
               }
+              {
+                assertion = builtins.length (lib.filter (d: d.primary) (lib.attrValues host.displays)) <= 1;
+                message = "Host '${host.name}' marks more than one display as primary.";
+              }
             ];
 
           networking.hostName = lib.mkDefault (Host.effectiveName host);
@@ -250,43 +261,149 @@ let
     };
 in
 {
-  flake-file.inputs.nix-splice = {
-    url = "github:flyewic/nix-splice";
-    inputs.nixpkgs.follows = "nixpkgs";
+  options.flake.lib = lib.mkOption {
+    type = lib.types.lazyAttrsOf lib.types.raw;
+    default = { };
+    description = "Shared pure Nix helper functions exposed on flake.lib.";
   };
 
-  den.default.nixos.system.stateVersion = lib.mkDefault config.identity.stateVersion;
+  config = {
+    flake-file.inputs.nix-splice = {
+      url = "github:flyewic/nix-splice";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
-  # Every user uses hjem by default and receives `hjem` configs projected from
-  # the host's aspect tree (`den.batteries.host-aspects`), so each aspect is
-  # included once and wires both NixOS and hjem.
-  den.schema.user.classes = lib.mkDefault [ "hjem" ];
-  den.schema.user.includes = [
-    den.batteries.host-aspects
-    userCompositor
-    userHjemDefaults
-  ];
+    den.default.nixos.system.stateVersion = lib.mkDefault config.identity.stateVersion;
 
-  # Hosts accept typed metadata and receive user-provided NixOS configs.
-  den.schema.host.imports = [ hostFields ];
-  den.schema.host.includes = [
-    den.batteries.mutual-provider
-    hostDefaults
-  ];
+    # Every user uses hjem by default and receives `hjem` configs projected from
+    # the host's aspect tree (`den.batteries.host-aspects`), so each aspect is
+    # included once and wires both NixOS and hjem.
+    den.schema.user.classes = lib.mkDefault [ "hjem" ];
+    den.schema.user.includes = [
+      den.batteries.host-aspects
+      userCompositor
+      userHjemDefaults
+    ];
 
-  flake.lib = {
-    inherit Display Host;
+    # Hosts accept typed metadata and receive user-provided NixOS configs.
+    den.schema.host.imports = [ hostFields ];
+    den.schema.host.includes = [
+      den.batteries.mutual-provider
+      hostDefaults
+    ];
+
+    flake.lib = {
+      inherit Display Host;
+    };
+
+    configTests.core-den =
+      { ... }:
+      let
+        sampleDisplay = {
+          primary = true;
+          width = 3072;
+          height = 1920;
+          refresh = 165.002;
+          position = [
+            1920
+            0
+          ];
+          scale = 1.5;
+          vrr = "always";
+          hdr = false;
+        };
+        secondaryDisplay = sampleDisplay // {
+          primary = false;
+          width = 1920;
+          height = 1080;
+          refresh = 60.0;
+          position = [
+            0
+            0
+          ];
+        };
+        sampleHost = {
+          name = "laptop-nvidia";
+          hostName = "kolbo";
+          timeZone = null;
+          compositor = "umbriel";
+          isVm = false;
+          isLaptop = true;
+          hasNvidia = true;
+          isPrimeOffload = true;
+          displays = { };
+          keyboard = config.identity.keyboard;
+          users = { };
+        };
+      in
+      {
+        displayFormatting = {
+          expr = {
+            mode = Display.mode sampleDisplay;
+            x = Display.x sampleDisplay;
+            y = Display.y sampleDisplay;
+            pos = Display.pos "," sampleDisplay;
+            refreshInt = Display.refreshInt sampleDisplay;
+          };
+          expected = {
+            mode = "3072x1920@165.002";
+            x = 1920;
+            y = 0;
+            pos = "1920,0";
+            refreshInt = 165;
+          };
+        };
+
+        displayPrimarySelection = {
+          expr = {
+            withPrimary = Display.primary {
+              a = secondaryDisplay;
+              b = sampleDisplay;
+            };
+            fallbackFirst = Display.primary { a = secondaryDisplay; };
+            empty = Display.primary { };
+          };
+          expected = {
+            withPrimary = sampleDisplay;
+            fallbackFirst = secondaryDisplay;
+            empty = null;
+          };
+        };
+
+        hostHelpers = {
+          expr = {
+            hasAlias = Host.hasAlias "laptop-nvidia" sampleHost;
+            sameNameNotAlias = Host.hasAlias "kolbo" sampleHost;
+            todoNotAlias = Host.hasAlias "laptop" (sampleHost // { hostName = "TODO-laptop"; });
+            effectiveName = Host.effectiveName sampleHost;
+            effectiveNameFallback = Host.effectiveName (sampleHost // { hostName = null; });
+            effectiveTimeZone = Host.effectiveTimeZone config.identity sampleHost;
+            compositorAspects = Host.compositorAspects { umbriel = "ok"; } sampleHost;
+            missingCompositor = Host.compositorAspects { } sampleHost;
+          };
+          expected = {
+            hasAlias = true;
+            sameNameNotAlias = false;
+            todoNotAlias = false;
+            effectiveName = "kolbo";
+            effectiveNameFallback = "laptop-nvidia";
+            effectiveTimeZone = config.identity.timeZone;
+            compositorAspects = [ "ok" ];
+            missingCompositor = [ ];
+          };
+        };
+      };
+
+    # Expose hostname aliases (e.g. `kolbo` -> `laptop-nvidia`, `bropor` -> `desktop`)
+    # so bare `nh os switch` and `nixos-rebuild switch --flake .` resolve the current machine.
+    flake.nixosConfigurations = lib.concatMapAttrs (
+      _arch: hosts:
+      lib.concatMapAttrs (
+        name: host:
+        lib.optionalAttrs (Host.hasAlias name host) {
+          ${host.hostName} = config.flake.nixosConfigurations.${name};
+        }
+      ) hosts
+    ) config.den.hosts;
   };
-
-  # Expose hostname aliases (e.g. `kolbo` -> `laptop-nvidia`, `bropor` -> `desktop`)
-  # so bare `nh os switch` and `nixos-rebuild switch --flake .` resolve the current machine.
-  flake.nixosConfigurations = lib.concatMapAttrs (
-    _arch: hosts:
-    lib.concatMapAttrs (
-      name: host:
-      lib.optionalAttrs (Host.hasAlias name host) {
-        ${host.hostName} = config.flake.nixosConfigurations.${name};
-      }
-    ) hosts
-  ) config.den.hosts;
 }

@@ -51,6 +51,12 @@ type HostLib = {
 type FlakeLib = {
   Display: DisplayLib,
   Host: HostLib,
+  mkHjemManifest: {
+    pkgs: Pkgs,
+    hjemLib: any,
+    name: string,
+    hjemUser: any,
+  } -> Derivation,
   ...
 };
 

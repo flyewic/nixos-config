@@ -3,6 +3,7 @@
 module flakeParts {
   val config :: {
     identity: Identity,
+    configTests: { _: any },
     den: {
       hosts: { _: { _: DenHost } },
       aspects: { _: any },
