@@ -7,6 +7,7 @@
     goofcord
     signal
     zen
+    helium
     telegram-desktop
     thunderbird
     kdeconnect

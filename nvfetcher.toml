@@ -10,3 +10,7 @@ fetch.url = "https://github.com/flyewic/klang/releases/download/v$ver/klang-v$ve
 src.github = "ful1e5/Bibata_Cursor"
 src.prefix = "v"
 fetch.url = "https://github.com/ful1e5/Bibata_Cursor/releases/download/v$ver/Bibata-Modern-Classic.tar.xz"
+
+[helium]
+src.github = "imputnet/helium-linux"
+fetch.url = "https://github.com/imputnet/helium-linux/releases/download/$ver/helium-$ver-x86_64.AppImage"

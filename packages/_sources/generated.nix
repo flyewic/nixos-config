@@ -14,6 +14,14 @@
       sha256 = "sha256-fTSVhk5bvvAvXnfedgspBZA7Y8cUlaeO9jBtGaO1Vtg=";
     };
   };
+  helium = {
+    pname = "helium";
+    version = "0.23.4.1";
+    src = fetchurl {
+      url = "https://github.com/imputnet/helium-linux/releases/download/0.23.4.1/helium-0.23.4.1-x86_64.AppImage";
+      sha256 = "sha256-6ZR36v3U5pecXNxpZRzKapBGi9h7g8PgeKO6KVoDaZs=";
+    };
+  };
   klang = {
     pname = "klang";
     version = "0.3.2";
